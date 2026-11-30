@@ -363,7 +363,7 @@ function abrirFicha(id){
     <div class="field"><label>WhatsApp <span class="muted">(pra Zélia falar com ele)</span></label>${phoneFieldHTML('e-wa', f.whatsapp||'')}</div>
     <div class="grid2">
       <div class="field"><label>Cargo / função</label><input id="e-cargo" class="txt" maxlength="60" value="${esc(f.cargo||'')}" placeholder="Ex.: Vendedor(a)"></div>
-      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Loja"></div>
+      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Vendas"></div>
       <div class="field"><label>Matrícula</label><input id="e-matricula" class="txt" maxlength="40" value="${esc(f.matricula||'')}"></div>
       <div class="field"><label>PIS / NIS</label><input id="e-pis" class="txt" inputmode="numeric" maxlength="20" value="${esc(f.pis_nis||'')}"></div>
       <div class="field"><label>Tipo de contrato <span class="muted">(Sentinela)</span></label><select id="e-contrato" class="txt">
