@@ -176,6 +176,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="nav-i" onclick="openPrecos()"><span class="ni">🧮</span> Tabela de preços</div>
     <div class="nav-i" onclick="abrirSimulador()"><span class="ni">🎬</span> Simulador</div>
     <div class="nav-i" onclick="reiniciarDemo()"><span class="ni">🔄</span> Reiniciar demo</div>
+    <div class="nav-i" onclick="simularBatida()"><span class="ni">⏱️</span> Simular batida</div>
     <div class="nav-i" data-s="financeiro"><span class="ni">💳</span> Financeiro</div>
     <div class="nav-i" data-s="funil"><span class="ni">🎯</span> Funil de Leads <span class="tag" id="tag-fun">–</span></div>
     <div class="spacer"></div>
@@ -579,6 +580,12 @@ async function reiniciarDemo(){
   try{
     var d=await api('admin-demo-reiniciar',{});
     toast((d&&d.ok)?'Demonstração reiniciada ✅':'Não consegui reiniciar 🙈');
+  }catch(e){ toast('Sem conexão.'); }
+}
+async function simularBatida(){
+  try{
+    var d=await api('admin-demo-batida',{});
+    toast((d&&d.ok)?('⏱️ '+(d.nome||'Funcionário')+' bateu o ponto agora — atualize a Visão do dia no painel!'):'Não consegui simular 🙈');
   }catch(e){ toast('Sem conexão.'); }
 }
 
