@@ -175,6 +175,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="nav-i" onclick="openCortesia()"><span class="ni">🎁</span> Nova degustação</div>
     <div class="nav-i" onclick="openPrecos()"><span class="ni">🧮</span> Tabela de preços</div>
     <div class="nav-i" onclick="abrirSimulador()"><span class="ni">🎬</span> Simulador</div>
+    <div class="nav-i" onclick="reiniciarDemo()"><span class="ni">🔄</span> Reiniciar demo</div>
     <div class="nav-i" data-s="financeiro"><span class="ni">💳</span> Financeiro</div>
     <div class="nav-i" data-s="funil"><span class="ni">🎯</span> Funil de Leads <span class="tag" id="tag-fun">–</span></div>
     <div class="spacer"></div>
@@ -570,6 +571,14 @@ async function abrirSimulador(){
     localStorage.setItem('zelia_painel_empresa',d.empresa||'Padaria Pão Quente');
     toast('Abrindo o simulador 🎬');
     window.open('/painel/','_blank');
+  }catch(e){ toast('Sem conexão.'); }
+}
+async function reiniciarDemo(){
+  if(!confirm('Reiniciar a demonstração? Restaura os exemplos (funcionários, atrasos, faltas) com datas de hoje.')) return;
+  toast('Reiniciando a demonstração… 🔄');
+  try{
+    var d=await api('admin-demo-reiniciar',{});
+    toast((d&&d.ok)?'Demonstração reiniciada ✅':'Não consegui reiniciar 🙈');
   }catch(e){ toast('Sem conexão.'); }
 }
 
