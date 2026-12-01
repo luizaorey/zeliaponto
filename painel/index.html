@@ -169,9 +169,14 @@
         <input id="lf-nome" class="txt" maxlength="60" placeholder="Só o nome do lugar (ex.: Makro Boutique)" oninput="atualizarPreview()"></div>
 
       <label class="lf-lbl">Onde fica <span class="muted" style="font-weight:600">— busque o endereço ou arraste o mapa até o pino</span></label>
-      <div class="lf-busca-row">
-        <input id="lf-busca" class="txt" placeholder="Buscar cidade, bairro ou endereço…" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarEndereco();}">
-        <button class="btn small" type="button" id="lf-busca-btn" onclick="buscarEndereco()">Buscar</button>
+      <div class="lf-busca-wrap">
+        <div class="lf-busca-row">
+          <input id="lf-busca" class="txt" placeholder="Buscar rua, número, bairro, cidade…" autocomplete="off"
+                 oninput="buscaSugerir()" onblur="setTimeout(fecharBusca,180)"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();buscarEndereco();}else if(event.key==='Escape'){fecharBusca();}">
+          <button class="btn small" type="button" id="lf-busca-btn" onclick="buscarEndereco()">Buscar</button>
+        </div>
+        <div id="lf-busca-res" class="lf-busca-res" hidden></div>
       </div>
       <div class="map-box">
         <div id="map"></div>

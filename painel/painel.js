@@ -623,6 +623,7 @@ function initMap(){
     L.control.layers({ "Satélite": sat, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
     CIRCLE = L.circle([0,0], { radius:200, color:"#FF7A3C", fillColor:"#FF7A3C", fillOpacity:.14, weight:3 }).addTo(MAP);
     // modelo pino-central: o local é SEMPRE o centro do mapa; arrastar o mapa reposiciona.
+    MAP.on("movestart", () => { if (typeof fecharBusca === "function") fecharBusca(); });
     MAP.on("move", () => { if (CIRCLE) CIRCLE.setLatLng(MAP.getCenter()); });
     MAP.on("moveend", () => { if (!LF) return; const c = MAP.getCenter(); LF.lat = c.lat; LF.lon = c.lng; });
     // garante que os tiles carreguem assim que o container ganha tamanho real (evita mapa cinza)
@@ -664,26 +665,89 @@ function usarMinhaLocalizacao(){
     setPino(p.coords.latitude, p.coords.longitude, 17);
   }, () => toast("Não consegui pegar o GPS."), { enableHighAccuracy:true, timeout:12000 });
 }
-// Busca por nome (cidade/bairro/endereço) via Nominatim (OpenStreetMap) — grátis, sem chave, só leitura.
+// Busca de endereço via Nominatim (OpenStreetMap) — grátis, sem chave, só leitura.
+// Autocomplete: mostra várias opções pra escolher, e prioriza o que está perto da região do mapa.
+let BUSCA_T = null, BUSCA_ARR = [], BUSCA_SEQ = 0;
+
+function urlBusca(q, limit){
+  let u = "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=" + limit +
+          "&countrycodes=br&accept-language=pt-BR&q=" + encodeURIComponent(q);
+  // viewbox = região que o mapa já mostra → o Nominatim dá preferência (sem travar) ao que está perto.
+  try {
+    if (MAP){ const b = MAP.getBounds();
+      u += "&viewbox=" + [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(n=>n.toFixed(5)).join(",") + "&bounded=0";
+    }
+  } catch(e){}
+  return u;
+}
+// Monta o rótulo bonito: linha 1 = rua+número (ou bairro/cidade), linha 2 = resto.
+function rotuloEndereco(hit){
+  const a = hit.address || {};
+  const rua = a.road || a.pedestrian || a.cycleway || a.footway || "";
+  const num = a.house_number ? ", " + a.house_number : "";
+  const bairro = a.suburb || a.neighbourhood || a.quarter || a.village || "";
+  const cidade = a.city || a.town || a.municipality || "";
+  const uf = a.state_code || a.state || "";
+  let main = rua ? (rua + num) : (bairro || cidade || (hit.name || (hit.display_name||"").split(",")[0]));
+  const subParts = [];
+  if (rua && bairro) subParts.push(bairro);
+  if (cidade) subParts.push(cidade);
+  if (uf) subParts.push(uf);
+  let sub = subParts.join(" · ");
+  if (!sub) sub = (hit.display_name||"").split(",").slice(1,4).join(",").trim();
+  return { main, sub };
+}
+function fecharBusca(){
+  const box = $("lf-busca-res"); if (box){ box.hidden = true; box.innerHTML = ""; }
+}
+function renderBusca(arr){
+  const box = $("lf-busca-res"); if (!box) return;
+  BUSCA_ARR = arr || [];
+  if (!BUSCA_ARR.length){ box.innerHTML = `<div class="bres-msg">Nada encontrado. Tente rua + cidade (ex.: "Rua Chile, Salvador").</div>`; box.hidden = false; return; }
+  box.innerHTML = BUSCA_ARR.map((h,i)=>{ const r = rotuloEndereco(h);
+    return `<button type="button" onmousedown="event.preventDefault()" onclick="escolherEndereco(${i})">`
+         + `<div class="bres-main">${esc(r.main)}</div>` + (r.sub ? `<div class="bres-sub">${esc(r.sub)}</div>` : ``)
+         + `</button>`; }).join("");
+  box.hidden = false;
+}
+async function fetchBusca(q, limit){
+  const r = await fetch(urlBusca(q, limit), { headers: { "Accept": "application/json" } });
+  const arr = await r.json();
+  return Array.isArray(arr) ? arr : [];
+}
+// Autocomplete enquanto digita (com debounce — não martela o serviço).
+function buscaSugerir(){
+  const q = ($("lf-busca").value || "").trim();
+  if (BUSCA_T) clearTimeout(BUSCA_T);
+  if (q.length < 4){ fecharBusca(); return; }
+  const box = $("lf-busca-res");
+  if (box){ box.innerHTML = `<div class="bres-msg">Procurando…</div>`; box.hidden = false; }
+  const seq = ++BUSCA_SEQ;
+  BUSCA_T = setTimeout(async () => {
+    try { const arr = await fetchBusca(q, 6); if (seq === BUSCA_SEQ) renderBusca(arr); }
+    catch(e){ if (seq === BUSCA_SEQ && box){ box.innerHTML = `<div class="bres-msg">Sem conexão pra buscar agora.</div>`; } }
+  }, 420);
+}
+function escolherEndereco(i){
+  const hit = BUSCA_ARR[i]; if (!hit) return;
+  fecharBusca();
+  setPino(parseFloat(hit.lat), parseFloat(hit.lon), 17);
+  const r = rotuloEndereco(hit);
+  toast("📍 " + r.main + " — arraste o mapa se precisar afinar.");
+}
+// Botão "Buscar" / Enter: pega a 1ª sugestão já listada, ou busca na hora se ainda não há lista.
 async function buscarEndereco(){
   const q = ($("lf-busca").value || "").trim();
   if (q.length < 3){ toast("Digite ao menos 3 letras."); return; }
+  if (BUSCA_ARR.length){ escolherEndereco(0); return; }
   const btn = $("lf-busca-btn"); if (btn) btn.disabled = true;
-  toast("Buscando endereço…");
   try {
-    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=0&countrycodes=br&accept-language=pt-BR&q=" + encodeURIComponent(q);
-    const r = await fetch(url, { headers: { "Accept": "application/json" } });
-    const arr = await r.json();
-    if (!Array.isArray(arr) || !arr.length){ toast("Não encontrei esse endereço. Tente ser mais específico (cidade + rua)."); return; }
-    const hit = arr[0];
-    setPino(parseFloat(hit.lat), parseFloat(hit.lon), 16);
-    const nome = hit.display_name ? hit.display_name.split(",").slice(0, 3).join(",") : "Local encontrado";
-    toast("📍 " + nome + " — ajuste o pino se precisar.");
-  } catch (e) {
-    toast("Não consegui buscar agora. Confira a internet e tente de novo.");
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+    const arr = await fetchBusca(q, 6);
+    if (!arr.length){ toast("Não encontrei esse endereço. Tente rua + cidade."); return; }
+    if (arr.length === 1){ BUSCA_ARR = arr; escolherEndereco(0); }
+    else renderBusca(arr);
+  } catch(e){ toast("Não consegui buscar agora. Confira a internet e tente de novo."); }
+  finally { if (btn) btn.disabled = false; }
 }
 function abrirColarCoord(){
   const lat0 = (LF && LF.lat != null) ? (+LF.lat).toFixed(6) : "";
