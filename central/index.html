@@ -177,6 +177,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="nav-i" onclick="abrirSimulador()"><span class="ni">🎬</span> Simulador</div>
     <div class="nav-i" onclick="reiniciarDemo()"><span class="ni">🔄</span> Reiniciar demo</div>
     <div class="nav-i" onclick="simularBatida()"><span class="ni">⏱️</span> Simular batida</div>
+    <div class="nav-i" onclick="openApresentar()"><span class="ni">📲</span> Apresentar Zélia</div>
     <div class="nav-i" data-s="financeiro"><span class="ni">💳</span> Financeiro</div>
     <div class="nav-i" data-s="funil"><span class="ni">🎯</span> Funil de Leads <span class="tag" id="tag-fun">–</span></div>
     <div class="spacer"></div>
@@ -256,6 +257,18 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="tablewrap"><table><thead><tr><th>Funcionários</th><th style="text-align:right">Valor / mês</th></tr></thead><tbody id="prec-table"></tbody></table></div>
     <p style="font-size:12px;color:var(--cinza);margin-top:10px">Até 5 = R$49 fixo · 6 a 30 = R$9,99/func · 31 a 50 = R$8,99/func · 51+ = R$7,99/func</p>
     <div class="modal-actions"><button class="mbtn-ok" onclick="closeModal('modal-precos')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- MODAL APRESENTAR ZÉLIA -->
+<div class="modal" id="modal-apresentar">
+  <div class="modal-card">
+    <h3>📲 Apresentar a Zélia</h3>
+    <p>A Zélia (secretária) manda uma mensagem de apresentação no WhatsApp da pessoa, na hora. Ótimo pra fechar na reunião.</p>
+    <label class="fld">Nome da pessoa<input id="apr-nome" maxlength="60" placeholder="Ex.: João"></label>
+    <label class="fld">WhatsApp<input id="apr-tel" inputmode="numeric" placeholder="(71) 99999-9999"></label>
+    <div class="auth-err" id="apr-err"></div>
+    <div class="modal-actions"><button class="mbtn-cancel" onclick="closeModal('modal-apresentar')">Cancelar</button><button class="mbtn-ok" id="apr-ok" onclick="enviarApresentacao()">Enviar apresentação</button></div>
   </div>
 </div>
 
@@ -587,6 +600,24 @@ async function simularBatida(){
     var d=await api('admin-demo-batida',{});
     toast((d&&d.ok)?('⏱️ '+(d.nome||'Funcionário')+' bateu o ponto agora — atualize a Visão do dia no painel!'):'Não consegui simular 🙈');
   }catch(e){ toast('Sem conexão.'); }
+}
+function openApresentar(){
+  document.getElementById('apr-nome').value='';document.getElementById('apr-tel').value='';
+  document.getElementById('apr-err').classList.remove('on');
+  document.getElementById('modal-apresentar').classList.add('on');
+}
+async function enviarApresentacao(){
+  var b=document.getElementById('apr-ok'),e=document.getElementById('apr-err');e.classList.remove('on');
+  var nome=document.getElementById('apr-nome').value.trim(),tel=document.getElementById('apr-tel').value.replace(/\D/g,'');
+  if(!nome){e.textContent='Informe o nome.';e.classList.add('on');return;}
+  if(tel.length<10){e.textContent='WhatsApp inválido.';e.classList.add('on');return;}
+  b.disabled=true;b.innerHTML='<span class="spin"></span>';
+  try{
+    var d=await api('admin-demo-apresentar',{nome:nome,telefone:tel});
+    if(d&&d.ok){closeModal('modal-apresentar');toast('📲 Zélia enviou a apresentação!');}
+    else{e.textContent='Não consegui enviar. Confira o número.';e.classList.add('on');}
+  }catch(err){e.textContent='Sem conexão.';e.classList.add('on');}
+  finally{b.disabled=false;b.textContent='Enviar apresentação';}
 }
 
 // ---------- BOOT ----------
