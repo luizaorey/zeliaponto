@@ -620,8 +620,12 @@ function initMap(){
       { maxZoom:19, attribution:"© OpenStreetMap" });
     const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { maxZoom:19, attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics" });
-    sat.addTo(MAP); // default: satélite (o dono reconhece o telhado da loja)
-    L.control.layers({ "Satélite": sat, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
+    // camadas de NOMES (transparentes) por cima do satélite: ruas/rodovias + bairros/lugares
+    const vias = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
+    const lugares = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
+    const hibrido = L.layerGroup([sat, vias, lugares]); // satélite + nomes
+    hibrido.addTo(MAP); // default: satélite com nomes (o dono reconhece o telhado E lê a rua)
+    L.control.layers({ "Satélite + nomes": hibrido, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
     CIRCLE = L.circle([0,0], { radius:200, color:"#FF7A3C", fillColor:"#FF7A3C", fillOpacity:.14, weight:3 }).addTo(MAP);
     // modelo pino-central: o local é SEMPRE o centro do mapa; arrastar o mapa reposiciona.
     MAP.on("movestart", () => { if (typeof fecharBusca === "function") fecharBusca(); });
