@@ -570,7 +570,8 @@ async function salvarConfigDia(){
 /* ---------- LOCAIS ---------- */
 let LOCAIS = [], LF = null, MAP = null, CIRCLE = null;
 function formatRaio(m){ m = Math.round(m); return m < 1000 ? `${m} m` : `${(m/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})} km`; }
-const fraseRecusa = nome => `Você está fora da área de trabalho. Registre na ${nome || "{nome}"}. Aproxime-se do local para registrar o ponto.`;
+// Espelha EXATAMENTE a mensagem do backend (geofence_seq.js): com nome mostra "Registre na X.", sem nome omite.
+const fraseRecusa = nome => `Você está fora da área de trabalho.${nome ? ` Registre na ${nome}.` : ""} Aproxime-se do local para registrar o ponto.`;
 
 function irLocais(){ go("s-locais"); carregarLocais(); }
 function voltarLocais(){ go("s-locais"); carregarLocais(); }
