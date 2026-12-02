@@ -264,14 +264,15 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
 <div class="modal" id="modal-apresentar">
   <div class="modal-card">
     <h3>📲 Apresentar a Zélia</h3>
-    <p>A Zélia (secretária) manda uma mensagem de apresentação no WhatsApp da pessoa, na hora. Ótimo pra fechar na reunião.</p>
-    <label class="fld">Nome da pessoa<input id="apr-nome" maxlength="60" placeholder="Ex.: João"></label>
-    <label class="fld">WhatsApp<input id="apr-tel" inputmode="numeric" placeholder="(71) 99999-9999"></label>
+    <p>Mostre o QR Code pro cliente apontar a câmera — ou mande o link. Quando ele tocar e enviar o "oi", a <b>Zélia se apresenta sozinha</b> no WhatsApp dele, na hora. ✨</p>
+    <div id="apr-qr" style="display:flex;justify-content:center;padding:14px;background:#fff;border:1px solid var(--linha);border-radius:14px;margin:6px 0 14px"></div>
+    <label class="fld">Link pra mandar pro cliente<input id="apr-link" readonly onclick="this.select()" style="font-size:13px"></label>
     <div class="auth-err" id="apr-err"></div>
-    <div class="modal-actions"><button class="mbtn-cancel" onclick="closeModal('modal-apresentar')">Cancelar</button><button class="mbtn-ok" id="apr-ok" onclick="enviarApresentacao()">Enviar apresentação</button></div>
+    <div class="modal-actions"><button class="mbtn-cancel" onclick="closeModal('modal-apresentar')">Fechar</button><button class="mbtn-ok" onclick="copiarAprLink()">Copiar link</button></div>
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 var API='https://giantfalcon-n8n.cloudfy.live/webhook/';
 var TOKEN=sessionStorage.getItem('central_token')||'';
@@ -601,23 +602,23 @@ async function simularBatida(){
     toast((d&&d.ok)?('⏱️ '+(d.nome||'Funcionário')+' bateu o ponto agora — atualize a Visão do dia no painel!'):'Não consegui simular 🙈');
   }catch(e){ toast('Sem conexão.'); }
 }
+// Apresentar = o PROSPECT manda o 1º "oi" (opt-in) → abre janela 24h → a Secretária (Meta) se apresenta sozinha e entrega.
+var APR_NUM='557197185971'; // Zélia secretária (Meta), confirmado via Graph API
+var APR_TXT='Oi! Quero conhecer a Zélia 😊';
+var APR_LINK='https://wa.me/'+APR_NUM+'?text='+encodeURIComponent(APR_TXT);
 function openApresentar(){
-  document.getElementById('apr-nome').value='';document.getElementById('apr-tel').value='';
   document.getElementById('apr-err').classList.remove('on');
+  document.getElementById('apr-link').value=APR_LINK;
+  var box=document.getElementById('apr-qr');box.innerHTML='';
+  try{new QRCode(box,{text:APR_LINK,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});}
+  catch(e){box.innerHTML='<div style="font-size:13px;color:var(--cinza)">QR indisponível — use o link abaixo.</div>';}
   document.getElementById('modal-apresentar').classList.add('on');
 }
-async function enviarApresentacao(){
-  var b=document.getElementById('apr-ok'),e=document.getElementById('apr-err');e.classList.remove('on');
-  var nome=document.getElementById('apr-nome').value.trim(),tel=document.getElementById('apr-tel').value.replace(/\D/g,'');
-  if(!nome){e.textContent='Informe o nome.';e.classList.add('on');return;}
-  if(tel.length<10){e.textContent='WhatsApp inválido.';e.classList.add('on');return;}
-  b.disabled=true;b.innerHTML='<span class="spin"></span>';
-  try{
-    var d=await api('admin-demo-apresentar',{nome:nome,telefone:tel});
-    if(d&&d.ok){closeModal('modal-apresentar');toast('📲 Zélia enviou a apresentação!');}
-    else{e.textContent='Não consegui enviar. Confira o número.';e.classList.add('on');}
-  }catch(err){e.textContent='Sem conexão.';e.classList.add('on');}
-  finally{b.disabled=false;b.textContent='Enviar apresentação';}
+function copiarAprLink(){
+  var i=document.getElementById('apr-link');i.select();
+  var done=function(){toast('🔗 Link copiado!');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(i.value).then(done,function(){try{document.execCommand('copy');done();}catch(e){}});}
+  else{try{document.execCommand('copy');done();}catch(e){}}
 }
 
 // ---------- BOOT ----------
