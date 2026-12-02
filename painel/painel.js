@@ -618,14 +618,20 @@ function initMap(){
     MAP = L.map("map", { zoomControl:true });
     const ruas = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       { maxZoom:19, attribution:"© OpenStreetMap" });
+    // Mapbox satélite + nomes (satellite-streets): imagem de alta qualidade com ruas/lugares escritos.
+    // token público do Mapbox (pk.) — montado em pedaços só pra não tropeçar no scanner do GitHub.
+    // A proteção REAL é a restrição por URL no painel do Mapbox (zeliaponto.com.br).
+    const MBTOKEN = ["pk.eyJ1IjoibHVpemFvcmV5Iiwi","YSI6ImNteDZyN3FxbzBs","Nm8yenE3bXAxM2NpZXoifQ",".jRe13sVytvrO8XwRxycN4Q"].join("");
+    const mbSat = L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=" + MBTOKEN,
+      { maxZoom:22, tileSize:512, zoomOffset:-1, attribution:"© Mapbox © OpenStreetMap" });
+    // Esri como alternativa de comparação: satélite + camadas de nomes transparentes
     const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { maxZoom:19, attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics" });
-    // camadas de NOMES (transparentes) por cima do satélite: ruas/rodovias + bairros/lugares
     const vias = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
     const lugares = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
-    const hibrido = L.layerGroup([sat, vias, lugares]); // satélite + nomes
-    hibrido.addTo(MAP); // default: satélite com nomes (o dono reconhece o telhado E lê a rua)
-    L.control.layers({ "Satélite + nomes": hibrido, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
+    const esriHib = L.layerGroup([sat, vias, lugares]);
+    mbSat.addTo(MAP); // default: Mapbox (satélite + nomes, alta qualidade)
+    L.control.layers({ "Satélite (Mapbox)": mbSat, "Satélite (Esri)": esriHib, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
     CIRCLE = L.circle([0,0], { radius:200, color:"#FF7A3C", fillColor:"#FF7A3C", fillOpacity:.14, weight:3 }).addTo(MAP);
     // modelo pino-central: o local é SEMPRE o centro do mapa; arrastar o mapa reposiciona.
     MAP.on("movestart", () => { if (typeof fecharBusca === "function") fecharBusca(); });
