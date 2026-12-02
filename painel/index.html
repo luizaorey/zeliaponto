@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B2A33">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="painel.css?v=31">
+<link rel="stylesheet" href="painel.css?v=32">
 <title>Zélia · Painel</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZeliaPonto">
@@ -189,7 +189,7 @@
       </div>
 
       <div class="field" style="margin-top:16px"><label>Raio da cerca: <b id="lf-raio-txt">200 m</b></label>
-        <input id="lf-raio" type="range" min="20" max="5000" step="10" value="200" class="slider" oninput="atualizarRaio()"></div>
+        <input id="lf-raio" type="range" min="10" max="5000" step="5" value="200" class="slider" oninput="atualizarRaio()"></div>
 
       <label class="lf-lbl" style="margin-top:8px">Modo</label>
       <div class="segbtn">
@@ -334,6 +334,6 @@
 <div id="modal-bg" class="modal-bg"><div id="modal" class="modal"></div></div>
 <div id="toast" class="toast"></div>
 
-<script src="painel.js?v=31"></script>
+<script src="painel.js?v=32"></script>
 </body>
 </html>
