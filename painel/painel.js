@@ -1030,6 +1030,7 @@ function phoneValido(idp){ // avisos amigáveis, trava só o que é claramente i
   return { ok:true, canonical: pais+local };
 }
 let CFGc = [], JOR3 = null, HORF = null;
+function toggleContadorCanal(){ const d = parseInt((($("cfg-ct-dia")||{}).value) || "0", 10); const w = $("cfg-ct-canal-wrap"); if (w) w.style.display = d > 0 ? "" : "none"; }
 async function carregarConfig(){
   $("cfg-loading").style.display = "block"; $("cfg-form").style.display = "none"; $("cfg-err").textContent = "";
   let d; try { d = await apiGet(EP.configLer); } catch(e){ return; }
@@ -1044,6 +1045,12 @@ async function carregarConfig(){
   $("cfg-ct-esc").value = ct.escritorio || "";
   $("cfg-ct-email").value = ct.email || "";
   $("cfg-ct-wa").innerHTML = phoneFieldHTML('ctwa', ct.whatsapp || "");
+  // envio automático do fechamento pro contador: dia do mês + canal
+  const diaSel = $("cfg-ct-dia");
+  if (diaSel && diaSel.options.length <= 1){ for (let dd=1; dd<=28; dd++){ const o=document.createElement("option"); o.value=String(dd); o.textContent="Todo dia "+dd+" do mês"; diaSel.appendChild(o); } }
+  if (diaSel) diaSel.value = String(ct.envio_dia || 0);
+  $("cfg-ct-canal").value = ct.envio_canal || "email";
+  toggleContadorCanal();
   HORF = horarioToUI(CFG.horario_funcionamento); renderHorario();
   $("cfg-semloc").checked = CFG.permitir_sem_localizacao !== false;
   $("cfg-fora").checked = CFG.alerta_fora_raio !== false;
@@ -1155,7 +1162,14 @@ async function salvarConfig(){
   if (!ctWa.ok){ err.textContent = "WhatsApp do contador: " + ctWa.msg; return; }
   const ctEmail = $("cfg-ct-email").value.trim();
   if (ctEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctEmail)){ err.textContent = "E-mail do contador inválido."; return; }
-  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWa.canonical || "" };
+  const ctWaCanon = ctWa.canonical || "";
+  const envioDia = parseInt($("cfg-ct-dia").value, 10) || 0;
+  const envioCanal = $("cfg-ct-canal").value || "email";
+  if (envioDia > 0){
+    if ((envioCanal === "email" || envioCanal === "ambos") && !ctEmail){ err.textContent = "Pra enviar o fechamento por e-mail, cadastre o e-mail do contador."; return; }
+    if ((envioCanal === "whatsapp" || envioCanal === "ambos") && !ctWaCanon){ err.textContent = "Pra enviar o fechamento por WhatsApp, cadastre o WhatsApp do contador."; return; }
+  }
+  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWaCanon, envio_dia: envioDia, envio_canal: envioCanal };
   const tol = parseInt($("cfg-tol").value, 10);
   const extraH = parseFloat($("cfg-extra").value);
   const payload = {

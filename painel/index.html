@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B2A33">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="painel.css?v=33">
+<link rel="stylesheet" href="painel.css?v=34">
 <title>Zélia · Painel</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZeliaPonto">
@@ -261,11 +261,19 @@
 
         <div class="cfg-sec">
           <h3>Contador</h3>
-          <p class="cfg-hint">Opcional. Com o contato salvo, você pede em linguagem natural ("Zélia, avisa o contador que…") e ela despacha por você.</p>
+          <p class="cfg-hint">Opcional. Com o contato salvo, você pede em linguagem natural ("Zélia, avisa o contador que…") e ela despacha por você. Pode também deixar o <b>fechamento do mês saindo sozinho</b> no dia que você escolher.</p>
           <div class="field"><label>Nome do contador</label><input id="cfg-ct-nome" class="txt" maxlength="60" placeholder="Nome"></div>
           <div class="field"><label>Escritório <span class="muted">(opcional)</span></label><input id="cfg-ct-esc" class="txt" maxlength="60" placeholder="Nome do escritório"></div>
           <div class="field"><label>E-mail</label><input id="cfg-ct-email" class="txt" type="email" inputmode="email" placeholder="contador@escritorio.com"></div>
           <div class="field"><label>WhatsApp</label><div id="cfg-ct-wa"></div></div>
+          <div class="field"><label>Enviar o fechamento automático</label>
+            <select id="cfg-ct-dia" class="txt" onchange="toggleContadorCanal()"><option value="0">Não enviar automático</option></select></div>
+          <div class="field" id="cfg-ct-canal-wrap" style="display:none"><label>Por onde enviar</label>
+            <select id="cfg-ct-canal" class="txt">
+              <option value="email">E-mail</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="ambos">E-mail e WhatsApp</option>
+            </select></div>
         </div>
 
         <div class="cfg-sec">
@@ -334,6 +342,6 @@
 <div id="modal-bg" class="modal-bg"><div id="modal" class="modal"></div></div>
 <div id="toast" class="toast"></div>
 
-<script src="painel.js?v=33"></script>
+<script src="painel.js?v=34"></script>
 </body>
 </html>
