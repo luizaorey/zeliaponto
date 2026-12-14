@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zélia · Vendedor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#14A673;--wpp:#25D366;--verde-esc:#0C4B35;--verde-claro:#E6F5EE;--ambar:#F6A93B;--ambar-cl:#FFF4E0;
+--vermelho:#E5533D;--verm-cl:#FCEBE7;--azul:#3B82C4;--azul-cl:#E7F0F8;--bg:#F3F6F4;--card:#fff;--texto:#1C2926;
+--cinza:#6B7B74;--linha:#E7ECE9;--sidebar:#0C4B35;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--texto);-webkit-font-smoothing:antialiased}
+.nun{font-family:'Nunito',sans-serif}
+/* ---------- LOGIN / TROCA ---------- */
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--bg);z-index:50;padding:16px}
+.overlay.on{display:flex}
+.login-card{background:#fff;border-radius:22px;padding:30px 26px;width:100%;max-width:360px;box-shadow:0 18px 50px -24px rgba(12,75,53,.45);text-align:center}
+.login-card .ava{width:64px;height:64px;border-radius:50%;background:var(--verde);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.login-card h1{font-size:22px;color:var(--verde-esc);margin-bottom:2px}
+.login-card p{color:var(--cinza);font-size:14px;margin-bottom:18px}
+.fld{display:block;text-align:left;margin-bottom:12px;font-size:13px;color:var(--cinza)}
+.fld input{width:100%;margin-top:5px;padding:13px 14px;border:1.5px solid var(--linha);border-radius:12px;font-size:16px;font-family:inherit}
+.fld input:focus{outline:none;border-color:var(--verde)}
+.btn{width:100%;background:var(--verde);color:#fff;border:none;border-radius:13px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito'}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.sm{width:auto;padding:9px 16px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--verde);border:1.5px solid var(--linha)}
+.erro{color:var(--vermelho);font-size:13px;min-height:18px;margin:2px 0 8px;font-weight:600}
+/* ---------- APP ---------- */
+.shell{display:none;min-height:100vh}
+.shell.on{display:flex}
+.side{width:230px;background:var(--sidebar);color:#cfe6db;display:flex;flex-direction:column;padding:20px 14px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand .dot{width:38px;height:38px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand b{font-family:'Nunito';font-size:20px;color:#fff;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#7fb7a1}
+.nav-s{font-size:10px;letter-spacing:1.5px;color:#5f947f;padding:14px 10px 6px}
+.nav-i{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:600;color:#cfe6db;margin-bottom:2px}
+.nav-i:hover{background:#0f5a40}
+.nav-i.on{background:var(--verde);color:#fff}
+.nav-i .ni{font-size:17px;width:20px;text-align:center}
+.side .foot{margin-top:auto}
+.main{flex:1;min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--linha);padding:16px 30px;display:flex;justify-content:space-between;align-items:center}
+.topbar h2{font-family:'Nunito';font-size:22px;color:var(--verde-esc)}
+.topbar .sub{color:var(--cinza);font-size:13px;margin-top:1px}
+.who{text-align:right;font-size:13px}.who b{color:var(--texto)}.who small{color:var(--cinza)}
+.wrap{padding:26px 30px 60px;max-width:980px}
+.screen{display:none}.screen.on{display:block}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 10px 30px -22px rgba(12,75,53,.5)}
+.card .lbl{font-size:13px;color:var(--cinza);font-weight:600}
+.card .val{font-family:'Nunito';font-size:30px;font-weight:900;margin-top:6px;line-height:1}
+.card.a .val{color:var(--verde)} .card.b .val{color:var(--texto)} .card.c .val{color:var(--ambar)}
+.card .hint{font-size:12px;color:var(--cinza);margin-top:7px}
+.note{background:var(--verde-claro);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--verde-esc);margin:16px 0 22px}
+.sec-h{font-family:'Nunito';font-size:17px;color:var(--verde-esc);margin:6px 2px 12px;font-weight:800}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -24px rgba(12,75,53,.5)}
+th,td{text-align:left;padding:13px 16px;font-size:14px;border-bottom:1px solid var(--linha)}
+th{background:#fafcfb;font-size:12px;letter-spacing:.3px;color:var(--cinza);text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td.r,th.r{text-align:right}
+.tp{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:11px;white-space:nowrap}
+.tp.primeira{background:var(--azul-cl);color:var(--azul)} .tp.rec{background:var(--verde-claro);color:var(--verde-esc)}
+.bg{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.bg.areceber{background:var(--ambar-cl);color:#b8860b} .bg.pago{background:var(--verde-claro);color:var(--verde)} .bg.canc{background:#eef0ef;color:#8a9490}
+.val-c{font-weight:800;color:var(--verde)}
+.emp{font-weight:700}
+.ph{background:#fff;border-radius:18px;padding:40px 24px;text-align:center;color:var(--cinza);box-shadow:0 10px 30px -24px rgba(12,75,53,.5)}
+.ph .ic{font-size:40px}.ph h3{font-family:'Nunito';color:var(--verde-esc);margin:10px 0 4px;font-size:18px}
+.loading{text-align:center;color:var(--cinza);padding:30px;font-size:14px}
+@media(max-width:760px){.side{display:none}.cards{grid-template-columns:1fr}.wrap{padding:18px 16px 50px}.topbar{padding:14px 16px}}
+</style></head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="overlay on">
+  <div class="login-card">
+    <div class="ava">🤝</div>
+    <h1 class="nun">Painel do Vendedor</h1>
+    <p>Entre com o login e a senha que o Luizão te passou.</p>
+    <label class="fld">Seu login<input id="lg-login" autocomplete="username" placeholder="seu login"></label>
+    <label class="fld">Senha<input id="lg-senha" type="password" autocomplete="current-password" placeholder="sua senha" onkeydown="if(event.key==='Enter')entrar()"></label>
+    <div class="erro" id="lg-erro"></div>
+    <button class="btn" id="lg-btn" onclick="entrar()">Entrar</button>
+    <p style="margin:14px 0 0;font-size:12px;color:var(--cinza)">No 1º acesso você troca a senha provisória pela sua.</p>
+  </div>
+</div>
+
+<!-- TROCA DE SENHA (1º acesso) -->
+<div id="troca" class="overlay">
+  <div class="login-card">
+    <div class="ava">🔑</div>
+    <h1 class="nun">Crie sua senha</h1>
+    <p>É seu primeiro acesso. Escolha uma senha só sua (mín. 6 caracteres).</p>
+    <label class="fld">Nova senha<input id="tr-s1" type="password" autocomplete="new-password" placeholder="nova senha"></label>
+    <label class="fld">Repita a senha<input id="tr-s2" type="password" autocomplete="new-password" placeholder="repita" onkeydown="if(event.key==='Enter')trocar()"></label>
+    <div class="erro" id="tr-erro"></div>
+    <button class="btn" id="tr-btn" onclick="trocar()">Salvar e entrar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="shell" id="app">
+  <aside class="side">
+    <div class="brand"><div class="dot">🤝</div><div><b class="nun">Zélia</b><small>VENDEDOR</small></div></div>
+    <div class="nav-s">MINHA OPERAÇÃO</div>
+    <div class="nav-i on" data-s="carteira"><span class="ni">💰</span> Carteira</div>
+    <div class="nav-i" data-s="empresas"><span class="ni">🏢</span> Minhas empresas</div>
+    <div class="nav-s">VENDER</div>
+    <div class="nav-i" data-s="fechar"><span class="ni">💳</span> Fechar venda</div>
+    <div class="nav-i" data-s="tool"><span class="ni">🎁</span> Degustação (15 dias)</div>
+    <div class="nav-i" data-s="tool"><span class="ni">🎬</span> Simulador</div>
+    <div class="nav-i" data-s="tool"><span class="ni">📲</span> Apresentar Zélia</div>
+    <div class="foot"><div class="nav-i" onclick="sair()"><span class="ni">↩</span> Sair</div></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div><h2 class="nun" id="t-tit">Minha Carteira</h2><div class="sub" id="t-sub">Suas comissões, em tempo real</div></div>
+      <div class="who"><b id="who-nome">—</b><br><small>Vendedor Zélia</small></div>
+    </div>
+    <div class="wrap">
+
+      <!-- CARTEIRA -->
+      <section class="screen on" id="s-carteira">
+        <div class="cards">
+          <div class="card a"><div class="lbl">A receber</div><div class="val" id="c-areceber">R$ 0,00</div><div class="hint">o Luizão faz o repasse</div></div>
+          <div class="card b"><div class="lbl">Já recebido</div><div class="val" id="c-recebido">R$ 0,00</div><div class="hint">pago e confirmado</div></div>
+          <div class="card c"><div class="lbl">Entrou este mês</div><div class="val" id="c-mes">R$ 0,00</div><div class="hint" id="c-mes-ref"></div></div>
+        </div>
+        <div class="note">💡 Assim que o cliente paga no Mercado Pago, sua comissão <b>cai aqui na hora</b>. A <b>1ª mensalidade de cada contrato é 100% sua</b>; a partir da 2ª, você ganha <b>10% todo mês</b> enquanto o cliente ficar. O Luizão faz o repasse e dá baixa — aí você confirma que recebeu.</div>
+        <div class="sec-h">Minhas comissões</div>
+        <div id="c-tabela"><div class="loading">carregando…</div></div>
+      </section>
+
+      <!-- MINHAS EMPRESAS -->
+      <section class="screen" id="s-empresas">
+        <div class="sec-h">Empresas que eu trouxe</div>
+        <div id="e-tabela"><div class="loading">carregando…</div></div>
+      </section>
+
+      <!-- FECHAR VENDA -->
+      <section class="screen" id="s-fechar">
+        <div class="note">💳 Pro cliente que <b>já quer fechar na hora</b>. Você gera o link de pagamento aqui mesmo — ele paga no <b>cartão ou Pix</b> na frente de você.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px">
+          <div class="card" style="grid-column:1/2">
+            <div class="sec-h" style="margin-top:0">Dados do cliente</div>
+            <label class="fld">Nome da empresa<input id="fv-nome" placeholder="Ex.: Padaria do Zé"></label>
+            <label class="fld">Quantos funcionários<input id="fv-func" type="number" value="10" oninput="calcFV()"></label>
+            <label class="fld">WhatsApp do cliente<input id="fv-wa" placeholder="(71) 99999-9999"></label>
+            <div style="background:var(--verde-claro);border-radius:12px;padding:12px 14px;margin:6px 0 14px">
+              <div style="font-size:12px;color:var(--cinza)">Mensalidade</div>
+              <div class="nun" id="fv-preco" style="font-size:26px;font-weight:900;color:var(--verde-esc)">R$ 99,90<span style="font-size:13px;font-weight:600;color:var(--cinza)">/mês</span></div>
+              <div style="font-size:12px;color:var(--cinza)" id="fv-det">10 funcionários × R$ 9,99</div>
+            </div>
+            <button class="btn" onclick="gerarFV()">Gerar link de pagamento</button>
+          </div>
+          <div class="card" style="grid-column:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" id="fv-result">
+            <div class="ic" style="font-size:38px">🔗</div>
+            <h3 class="nun" style="color:var(--verde-esc);margin:8px 0 2px">Link aparece aqui</h3>
+            <p style="color:var(--cinza);font-size:13px">Preencha e toque em "Gerar link de pagamento".</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS placeholder -->
+      <section class="screen" id="s-tool">
+        <div class="ph"><div class="ic">🧰</div><h3 class="nun">As mesmas ferramentas do painel do Luizão</h3>
+        <p>Aqui o vendedor terá <b>Nova degustação</b>, <b>Simulador</b> e <b>Apresentar a Zélia</b> — igual à Central, mas tudo que ele vender já cai carimbado como venda dele. <br><br><i>(em breve — próxima fase)</i></p></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "https://giantfalcon-n8n.cloudfy.live/webhook";
+const LS_TOKEN = "zv_token", LS_NOME = "zv_nome";
+
+async function post(path, body){
+  const r = await fetch(API + "/" + path, {
+    method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body||{})
+  });
+  try { return await r.json(); } catch(e){ return { ok:false, erro:"sem resposta" }; }
+}
+function brl(v){ return 'R$ '+(Number(v)||0).toFixed(2).replace('.',','); }
+function tok(){ return localStorage.getItem(LS_TOKEN) || ""; }
+function show(id){ ['login','troca'].forEach(x=>document.getElementById(x).classList.remove('on')); document.getElementById('app').classList.remove('on');
+  if(id==='app') document.getElementById('app').classList.add('on'); else document.getElementById(id).classList.add('on'); }
+
+/* ---------- LOGIN ---------- */
+async function entrar(){
+  const login=document.getElementById('lg-login').value.trim();
+  const senha=document.getElementById('lg-senha').value;
+  const erro=document.getElementById('lg-erro'); erro.textContent="";
+  if(!login||!senha){ erro.textContent="Preencha login e senha."; return; }
+  const btn=document.getElementById('lg-btn'); btn.disabled=true; btn.textContent="Entrando…";
+  const r=await post("vend-login",{login,senha});
+  btn.disabled=false; btn.textContent="Entrar";
+  if(!r.ok){ erro.textContent="Login ou senha incorretos."; return; }
+  localStorage.setItem(LS_TOKEN,r.token); localStorage.setItem(LS_NOME,r.nome||"");
+  if(r.senha_provisoria){ show('troca'); setTimeout(()=>document.getElementById('tr-s1').focus(),100); }
+  else abrirApp();
+}
+/* ---------- TROCA DE SENHA ---------- */
+async function trocar(){
+  const s1=document.getElementById('tr-s1').value, s2=document.getElementById('tr-s2').value;
+  const erro=document.getElementById('tr-erro'); erro.textContent="";
+  if(s1.length<6){ erro.textContent="Mínimo de 6 caracteres."; return; }
+  if(s1!==s2){ erro.textContent="As senhas não são iguais."; return; }
+  if(s1==='123'){ erro.textContent="Escolha uma senha diferente de 123."; return; }
+  const btn=document.getElementById('tr-btn'); btn.disabled=true; btn.textContent="Salvando…";
+  const r=await post("vend-trocar-senha",{token:tok(),nova_senha:s1});
+  btn.disabled=false; btn.textContent="Salvar e entrar";
+  if(!r.ok){ erro.textContent = r.erro==='senha_fraca' ? "Senha muito fraca." : "Sessão expirou, entre de novo."; if(r.erro!=='senha_fraca') show('login'); return; }
+  abrirApp();
+}
+/* ---------- APP ---------- */
+function abrirApp(){
+  document.getElementById('who-nome').textContent = localStorage.getItem(LS_NOME) || "Vendedor";
+  show('app'); nav('carteira'); carregarCarteira(); carregarEmpresas();
+}
+function sair(){ localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_NOME); show('login');
+  document.getElementById('lg-senha').value=""; }
+
+function nav(s){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
+  document.getElementById('s-'+s).classList.add('on');
+  const t={carteira:['Minha Carteira','Suas comissões, em tempo real'],empresas:['Minhas empresas','Clientes que você trouxe'],fechar:['Fechar venda','Gere o link e feche na hora'],tool:['Vender','Suas ferramentas de venda']};
+  document.getElementById('t-tit').textContent=t[s][0]; document.getElementById('t-sub').textContent=t[s][1];
+}
+document.querySelectorAll('.nav-i[data-s]').forEach(el=>el.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-i').forEach(x=>x.classList.remove('on')); el.classList.add('on'); nav(el.dataset.s);
+}));
+
+/* ---------- CARTEIRA ---------- */
+async function carregarCarteira(){
+  const r=await post("vend-carteira",{token:tok()});
+  if(!r.ok){ sair(); return; }
+  document.getElementById('c-areceber').textContent=brl(r.a_receber);
+  document.getElementById('c-recebido').textContent=brl(r.recebido);
+  document.getElementById('c-mes').textContent=brl(r.entrou_mes);
+  const mref=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  document.getElementById('c-mes-ref').textContent=mref;
+  const box=document.getElementById('c-tabela');
+  const cs=r.comissoes||[];
+  if(!cs.length){ box.innerHTML='<div class="ph"><div class="ic">🌱</div><h3 class="nun">Sua primeira venda vem aí!</h3><p>Quando um cliente seu pagar, a comissão aparece aqui na hora.</p></div>'; return; }
+  const statusBg={a_pagar:['areceber','a receber'],pago:['pago','pago ✓'],cancelado:['canc','cancelado']};
+  let h='<table><thead><tr><th>Empresa</th><th>Quando</th><th>Tipo</th><th class="r">Pagamento</th><th class="r">Sua comissão</th><th>Status</th></tr></thead><tbody>';
+  for(const c of cs){
+    const prim=c.tipo==='primeira';
+    const sb=statusBg[c.status]||['canc',c.status];
+    h+=`<tr><td class="emp">${esc(c.empresa)}</td><td>${esc(c.quando||'')}</td>`
+     +`<td><span class="tp ${prim?'primeira':'rec'}">${prim?'1ª venda · 100%':'mensal · 10%'}</span></td>`
+     +`<td class="r">${brl(c.valor_pagamento)}</td><td class="r val-c">${brl(c.valor_comissao)}</td>`
+     +`<td><span class="bg ${sb[0]}">${sb[1]}</span></td></tr>`;
+  }
+  h+='</tbody></table>'; box.innerHTML=h;
+}
+/* ---------- EMPRESAS ---------- */
+async function carregarEmpresas(){
+  const r=await post("vend-empresas",{token:tok()});
+  if(!r.ok) return;
+  const box=document.getElementById('e-tabela'); const es=r.empresas||[];
+  if(!es.length){ box.innerHTML='<div class="ph"><div class="ic">🏢</div><h3 class="nun">Nenhuma empresa ainda</h3><p>As empresas que você fechar vão aparecer aqui.</p></div>'; return; }
+  const sit={ativa:['pago','ativa'],suspenso:['areceber','suspensa'],cancelou:['canc','cancelou'],inativa:['canc','inativa']};
+  let h='<table><thead><tr><th>Empresa</th><th>Entrou em</th><th class="r">Func.</th><th>Situação</th></tr></thead><tbody>';
+  for(const e of es){ const s=sit[e.situacao]||['canc',e.situacao];
+    h+=`<tr><td class="emp">${esc(e.nome)}</td><td>${esc(e.entrou||'')}</td><td class="r">${e.qtd_funcionarios||0}</td><td><span class="bg ${s[0]}">${s[1]}</span></td></tr>`;
+  }
+  h+='</tbody></table>'; box.innerHTML=h;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- FECHAR VENDA (Fase 3: link MP real) ---------- */
+function calcFV(){
+  const n=parseInt(document.getElementById('fv-func').value,10)||0;
+  const per= n<=30?9.99: n<=50?8.99:7.99;
+  const val=Math.max(49, n*per);
+  document.getElementById('fv-preco').innerHTML=brl(val)+'<span style="font-size:13px;font-weight:600;color:var(--cinza)">/mês</span>';
+  document.getElementById('fv-det').textContent = n>0 ? (n+' funcionários × '+brl(per)) : 'mínimo R$ 49,00';
+}
+function gerarFV(){
+  const box=document.getElementById('fv-result');
+  box.innerHTML='<div class="ic" style="font-size:38px">🛠️</div>'
+   +'<h3 class="nun" style="color:var(--verde-esc);margin:8px 0 6px">Em breve</h3>'
+   +'<p style="color:var(--cinza);font-size:13px">O link de pagamento na hora entra na próxima fase (Mercado Pago). O cálculo da mensalidade já está valendo.</p>';
+}
+
+/* ---------- INÍCIO ---------- */
+(async function(){
+  if(tok()){
+    const r=await post("vend-carteira",{token:tok()});
+    if(r.ok){ abrirApp(); return; }
+    localStorage.removeItem(LS_TOKEN);
+  }
+  show('login');
+})();
+</script>
+</body></html>
