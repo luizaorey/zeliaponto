@@ -19,31 +19,17 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:'Inter',system-ui,sans-serif;
-    background:var(--cream); color:var(--ink);
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   .wrap{max-width:720px;margin:0 auto;padding:0 20px}
   h1,h2,h3,.disp{font-family:'Poppins',sans-serif;line-height:1.12;letter-spacing:-.02em}
   section{position:relative}
-  .tag{display:inline-flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:600;
-    font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
-    padding:7px 13px;border-radius:100px}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:100px}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    background:
-      radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.18), transparent 60%),
-      radial-gradient(140% 100% at 15% 15%, var(--g1), var(--g2) 52%, var(--g3) 100%);
-    color:#fff;padding:26px 0 120px;position:relative;overflow:hidden;
-    border-radius:0 0 34px 34px;
-  }
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;
-    background:var(--cream);clip-path:ellipse(75% 100% at 50% 100%);}
+  /* HERO */
+  .hero{background:radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.18), transparent 60%),radial-gradient(140% 100% at 15% 15%, var(--g1), var(--g2) 52%, var(--g3) 100%);color:#fff;padding:26px 0 120px;position:relative;overflow:hidden;border-radius:0 0 34px 34px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--cream);clip-path:ellipse(75% 100% at 50% 100%)}
   .brandrow{display:flex;align-items:center;gap:12px}
   .brandrow .av{width:46px;height:46px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.18);flex:0 0 auto}
   .brandrow b{font-family:'Poppins';font-weight:700;font-size:19px;letter-spacing:-.01em}
@@ -51,61 +37,72 @@
   .hero .tag{background:rgba(255,255,255,.16);color:#fff;margin-top:30px;backdrop-filter:blur(4px)}
   .hero h1{font-size:clamp(33px,8.6vw,46px);font-weight:800;margin:16px 0 0}
   .hero h1 .u{color:#FFE2B0}
-  .hero p.sub{font-size:clamp(16px,4.2vw,18.5px);opacity:.95;margin-top:16px;max-width:30ch;font-weight:400}
+  .hero p.sub{font-size:clamp(16px,4.2vw,18.5px);opacity:.95;margin-top:16px;max-width:31ch;font-weight:400}
   .heroart{display:flex;justify-content:center;margin-top:30px;position:relative;z-index:2}
-  .heroart .ring{width:188px;height:188px;border-radius:50%;
-    background:rgba(255,255,255,.12);display:grid;place-items:center;
-    box-shadow:0 20px 50px -18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.22)}
+  .heroart .ring{width:188px;height:188px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.22)}
   .heroart svg{width:160px;height:160px;border-radius:50%}
   .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px;position:relative;z-index:2}
-  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-    color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:100px;font-family:'Poppins'}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:100px;font-family:'Poppins'}
 
-  /* ---------- generic blocks ---------- */
   .block{padding:40px 0}
   .kicker{color:var(--g3);font-weight:700}
   h2.sec{font-size:clamp(25px,6.4vw,33px);font-weight:800;margin:10px 0 0;color:var(--ink)}
   .lead{color:var(--muted);font-size:16.5px;margin-top:12px}
 
-  .exp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;
-    box-shadow:var(--shadow);margin-top:6px}
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);margin-top:20px}
   .exp .q{font-family:'Poppins';font-weight:700;font-size:20px;line-height:1.3;color:var(--gink)}
   .exp .q .hl{background:linear-gradient(transparent 60%,#ffe3b0 0);padding:0 2px}
   .exp p{color:var(--muted);margin-top:14px;font-size:15.5px}
+  .platline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .platline span{display:inline-flex;align-items:center;gap:7px;background:#e7f6ef;color:var(--g3);font-family:'Poppins';font-weight:600;font-size:13px;padding:8px 14px;border-radius:100px}
 
-  /* ---------- phone mockup ---------- */
-  .phonewrap{display:flex;justify-content:center;margin-top:28px}
-  .phone{width:270px;background:#0b1512;border-radius:36px;padding:10px;
-    box-shadow:0 30px 60px -24px rgba(12,75,53,.6),inset 0 0 0 2px #26332e;position:relative}
+  /* registro card */
+  .regcard{max-width:340px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;gap:13px;align-items:center}
+  .regcard .ic{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;flex:0 0 auto}
+  .regcard b{font-family:'Poppins';font-size:14.5px;color:var(--ink);display:block}
+  .regcard span.d{font-size:12.3px;color:var(--muted)}
+  .regcard .ok{font-family:'Poppins';font-weight:800;color:var(--g3);font-size:20px;flex:0 0 auto}
+
+  /* phone / whatsapp */
+  .phonewrap{display:flex;justify-content:center;margin-top:24px}
+  .phone{width:270px;background:#0b1512;border-radius:36px;padding:10px;box-shadow:0 30px 60px -24px rgba(12,75,53,.6),inset 0 0 0 2px #26332e;position:relative}
   .phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:84px;height:6px;background:#26332e;border-radius:10px;z-index:3}
   .screen{background:#E6DED3;border-radius:28px;overflow:hidden}
   .wa-top{background:var(--g2);color:#fff;display:flex;align-items:center;gap:10px;padding:16px 14px 11px}
   .wa-top .a{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
   .wa-top b{font-family:'Poppins';font-weight:600;font-size:14.5px;display:block;line-height:1.1}
   .wa-top small{font-size:11px;opacity:.9}
-  .wa-body{padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px;
-    background-image:radial-gradient(rgba(20,166,115,.06) 1px,transparent 1px);background-size:16px 16px}
-  .bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+  .wa-body{padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px;background-image:radial-gradient(rgba(20,166,115,.06) 1px,transparent 1px);background-size:16px 16px}
+  .bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
   .bub .t{display:block;font-size:9.5px;color:#8a978f;text-align:right;margin-top:3px}
   .me{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:4px}
   .ze{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
   .ze .nm{font-family:'Poppins';font-weight:700;font-size:10.5px;color:var(--g3);display:block;margin-bottom:1px}
 
-  /* ---------- features ---------- */
+  /* features */
   .feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
   @media(max-width:460px){.feats{grid-template-columns:1fr}}
   .feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow-sm)}
-  .feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;
-    background:linear-gradient(135deg,var(--g1),var(--g3))}
+  .feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,var(--g1),var(--g3))}
   .feat .ic.o{background:linear-gradient(135deg,#ffc266,var(--orange-d))}
   .feat .ic svg{width:25px;height:25px}
-  .feat h3{font-size:16px;font-weight:700;color:var(--ink)}
-  .feat p{font-size:13.6px;color:var(--muted);margin-top:6px}
-  .feat .plus{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--g3);
-    font-family:'Poppins';background:#e7f6ef;padding:3px 9px;border-radius:100px}
+  .feat h3{font-size:15.5px;font-weight:700;color:var(--ink)}
+  .feat p{font-size:13.4px;color:var(--muted);margin-top:6px}
+  .feat .plus{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--g3);font-family:'Poppins';background:#e7f6ef;padding:3px 9px;border-radius:100px}
 
-  /* ---------- price (cliente) ---------- */
-  .price{background:var(--gink);color:#fff;border-radius:26px;padding:28px 24px;margin-top:8px;text-align:center;box-shadow:var(--shadow)}
+  /* bonus band */
+  .bonus{background:radial-gradient(120% 90% at 85% 0%, rgba(28,189,132,.16), transparent 55%),linear-gradient(160deg,#ecfaf4,#ffffff);border:1px solid #cfeede;border-radius:28px;padding:28px 22px;box-shadow:var(--shadow);margin-top:6px}
+  .bonus .tag{background:#d8f3e7;color:var(--g3)}
+  .bonus h2{font-size:clamp(23px,6vw,30px);font-weight:800;margin-top:14px;color:var(--gink)}
+  .bonus .lead{color:#4f6b5f}
+  .zlist{display:grid;gap:9px;margin-top:20px}
+  .zrow{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--ink)}
+  .zrow .c{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--g2);display:grid;place-items:center;margin-top:1px}
+  .zrow .c svg{width:13px;height:13px}
+  .zrow b{font-weight:700}
+
+  /* price */
+  .price{background:var(--gink);color:#fff;border-radius:26px;padding:28px 24px;margin-top:20px;text-align:center;box-shadow:var(--shadow)}
   .price .tag{background:rgba(255,255,255,.14);color:#fff}
   .price .big{font-family:'Poppins';font-weight:800;font-size:46px;margin-top:16px;line-height:1}
   .price .big small{font-size:17px;font-weight:600;opacity:.85}
@@ -114,25 +111,20 @@
   .price .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
   .price .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:100px;padding:7px 13px;font-size:12.5px;font-weight:600;font-family:'Poppins'}
 
-  /* ---------- GANHOS (destaque) ---------- */
-  .earn{background:
-      radial-gradient(120% 90% at 85% 0%, rgba(246,169,59,.22), transparent 55%),
-      linear-gradient(160deg,#fff 0%,#fff6e8 100%);
-    border:1px solid #f1e4cb;border-radius:28px;padding:28px 22px;box-shadow:var(--shadow);margin-top:6px}
+  /* earn */
+  .earn{background:radial-gradient(120% 90% at 85% 0%, rgba(246,169,59,.22), transparent 55%),linear-gradient(160deg,#fff 0%,#fff6e8 100%);border:1px solid #f1e4cb;border-radius:28px;padding:28px 22px;box-shadow:var(--shadow);margin-top:6px}
   .earn .tag{background:#ffedd1;color:var(--orange-d)}
   .earn h2{font-size:clamp(24px,6.2vw,31px);font-weight:800;margin-top:14px;color:var(--gink)}
   .earn .lead{color:#7a6a4e}
   .deal{display:grid;gap:12px;margin-top:20px}
   .dcard{display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid #f0e6d2;border-radius:18px;padding:16px 15px;box-shadow:var(--shadow-sm)}
-  .dcard .n{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    font-family:'Poppins';font-weight:800;font-size:16px;color:#fff}
+  .dcard .n{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:'Poppins';font-weight:800;font-size:16px;color:#fff}
   .dcard.one .n{background:linear-gradient(135deg,var(--orange),var(--orange-d))}
   .dcard.two .n{background:linear-gradient(135deg,var(--g1),var(--g3))}
   .dcard h3{font-size:16.5px;font-weight:700;color:var(--ink)}
   .dcard h3 b{color:var(--orange-d)}
   .dcard.two h3 b{color:var(--g3)}
   .dcard p{font-size:14px;color:var(--muted);margin-top:4px}
-
   .sim{margin-top:18px;background:var(--gink);color:#fff;border-radius:20px;padding:20px 18px}
   .sim .lbl{font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.75;font-weight:600;font-family:'Poppins'}
   .sim .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.16)}
@@ -141,22 +133,20 @@
   .sim .line b{font-family:'Poppins';font-weight:800;font-size:20px}
   .sim .line b.o{color:#FFD79A}
   .sim .note{font-size:12.5px;opacity:.72;margin-top:12px;line-height:1.5}
-
-  .carteira{display:flex;gap:13px;align-items:flex-start;margin-top:16px;background:#fff;border:1px dashed #e6c893;border-radius:16px;padding:15px 15px}
+  .carteira{display:flex;gap:13px;align-items:flex-start;margin-top:16px;background:#fff;border:1px dashed #e6c893;border-radius:16px;padding:15px}
   .carteira .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ffc266,var(--orange-d));display:grid;place-items:center}
   .carteira p{font-size:13.6px;color:#6f6042}
   .carteira b{color:var(--gink)}
 
-  /* ---------- passos ---------- */
+  /* steps */
   .steps{margin-top:22px;position:relative}
   .steps::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--orange));opacity:.35}
   .step{display:flex;gap:16px;align-items:flex-start;padding:10px 0;position:relative}
-  .step .d{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--g2);
-    display:grid;place-items:center;font-family:'Poppins';font-weight:800;color:var(--g3);font-size:17px;z-index:1;box-shadow:var(--shadow-sm)}
+  .step .d{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--g2);display:grid;place-items:center;font-family:'Poppins';font-weight:800;color:var(--g3);font-size:17px;z-index:1;box-shadow:var(--shadow-sm)}
   .step h3{font-size:16.5px;font-weight:700;margin-top:7px}
   .step p{font-size:14px;color:var(--muted);margin-top:3px}
 
-  /* ---------- tools ---------- */
+  /* tools */
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
   @media(max-width:460px){.tools{grid-template-columns:1fr}}
   .tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm)}
@@ -164,18 +154,13 @@
   .tool b{font-family:'Poppins';font-size:14.5px;color:var(--ink);display:block}
   .tool small{font-size:12.8px;color:var(--muted);display:block;margin-top:2px}
 
-  /* ---------- CTA ---------- */
-  .cta{background:
-      radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.16), transparent 55%),
-      linear-gradient(160deg,var(--g2),var(--g3));
-    color:#fff;border-radius:28px;padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
+  /* cta */
+  .cta{background:radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.16), transparent 55%),linear-gradient(160deg,var(--g2),var(--g3));color:#fff;border-radius:28px;padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
   .cta .av{width:64px;height:64px;border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .cta h2{font-size:clamp(24px,6.4vw,32px);font-weight:800;margin-top:14px}
   .cta p{opacity:.94;margin-top:12px;font-size:16px;max-width:34ch;margin-left:auto;margin-right:auto}
   .btns{display:flex;flex-direction:column;gap:11px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    font-family:'Poppins';font-weight:700;font-size:16px;text-decoration:none;
-    padding:15px 22px;border-radius:100px;transition:transform .15s ease}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Poppins';font-weight:700;font-size:16px;text-decoration:none;padding:15px 22px;border-radius:100px;transition:transform .15s ease}
   .btn:active{transform:scale(.97)}
   .btn.wa{background:#fff;color:var(--g3)}
   .btn.site{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
@@ -187,226 +172,216 @@
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
+<!-- HERO -->
 <header class="hero">
   <div class="wrap">
     <div class="brandrow">
       <svg class="av" viewBox="0 0 400 400" aria-label="Zélia">
-        <defs>
-          <radialGradient id="hb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient>
-          <linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient>
-        </defs>
+        <defs><radialGradient id="hb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient><linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient></defs>
         <rect width="400" height="400" fill="url(#hb)"/><circle cx="200" cy="212" r="150" fill="#fff" opacity=".06"/>
-        <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/>
-        <path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/>
-        <path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/>
-        <path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
+        <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
         <path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="url(#hh)"/>
-        <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/>
-        <circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
-        <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
+        <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
         <ellipse cx="176" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/>
         <g fill="none" stroke="#0C4B35" stroke-width="4" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/><path d="M198 197 C200 194 200 194 202 197"/><path d="M156 195 L146 198"/><path d="M244 195 L254 198"/></g>
-        <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
+        <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
         <path d="M138 196 C132 150 158 108 200 108 C242 108 268 150 262 196 C258 178 250 160 236 152 C244 168 244 184 240 196 C236 176 224 158 200 158 C176 158 164 176 160 196 C156 184 156 168 164 152 C150 160 142 178 138 196 Z" fill="url(#hh)"/>
       </svg>
-      <div><b>Zélia Ponto</b><small>A secretária que cuida do ponto da loja</small></div>
+      <div><b>Zélia Ponto</b><small>Controle de ponto com reconhecimento facial</small></div>
     </div>
 
     <span class="tag">🤝 Material do parceiro vendedor</span>
     <h1>Venda a <span class="u">Zélia</span> e ganhe todo mês, pra sempre.</h1>
-    <p class="sub">Leia com calma. Aqui tá tudo: o que a Zélia faz, quanto custa e quanto <b>você</b> ganha em cada loja.</p>
+    <p class="sub">Leia com calma. Aqui tá tudo: o que é o app, o que ele faz, quanto custa e quanto <b>você</b> ganha em cada empresa.</p>
 
     <div class="heroart">
       <div class="ring">
         <svg viewBox="0 0 400 400" aria-label="Zélia personagem">
-          <defs>
-            <radialGradient id="b2" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient>
-            <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient>
-          </defs>
+          <defs><radialGradient id="b2" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient></defs>
           <rect width="400" height="400" fill="url(#b2)"/><circle cx="200" cy="212" r="150" fill="#fff" opacity=".06"/>
-          <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/>
-          <path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/>
-          <path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/>
-          <path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
+          <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
           <path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="url(#h2)"/>
-          <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/>
-          <circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
+          <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
           <ellipse cx="164" cy="222" rx="16" ry="10" fill="#e79a8a" opacity=".35"/><ellipse cx="236" cy="222" rx="16" ry="10" fill="#e79a8a" opacity=".35"/>
-          <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="176" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/>
-          <circle cx="179" cy="195" r="2.6" fill="#fff"/><circle cx="227" cy="195" r="2.6" fill="#fff"/>
+          <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="176" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><circle cx="179" cy="195" r="2.6" fill="#fff"/><circle cx="227" cy="195" r="2.6" fill="#fff"/>
           <g fill="none" stroke="#0C4B35" stroke-width="4" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/><path d="M198 197 C200 194 200 194 202 197"/><path d="M156 195 L146 198"/><path d="M244 195 L254 198"/></g>
-          <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
+          <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
           <path d="M138 196 C132 150 158 108 200 108 C242 108 268 150 262 196 C258 178 250 160 236 152 C244 168 244 184 240 196 C236 176 224 158 200 158 C176 158 164 176 160 196 C156 184 156 168 164 152 C150 160 142 178 138 196 Z" fill="url(#h2)"/>
         </svg>
       </div>
     </div>
     <div class="pills">
-      <span class="pill">🤳 Ponto por selfie</span>
-      <span class="pill">💬 Você acompanha no zap</span>
-      <span class="pill">💚 Parece gente</span>
+      <span class="pill">🤳 Reconhecimento facial</span>
+      <span class="pill">📱 iPhone e Android</span>
+      <span class="pill">📊 Painel + relatórios</span>
     </div>
   </div>
 </header>
 
-<!-- ============ O QUE É ============ -->
+<!-- O QUE É -->
 <section class="block">
   <div class="wrap reveal">
     <span class="kicker">O que você está vendendo</span>
-    <h2 class="sec">Não é um sistema. É uma funcionária.</h2>
-    <p class="lead">Esse é o segredo da venda. O lojista não quer "mais um app". Ele quer alguém que resolva o ponto pra ele. A Zélia é essa pessoa.</p>
-    <div class="exp" style="margin-top:20px">
-      <div class="q">A Zélia é a <span class="hl">secretária de ponto</span> da loja. O funcionário registra entrada, saída e almoço num <b>app</b>, com selfie e localização. A Zélia organiza tudo e <b>avisa o patrão no WhatsApp</b> quando algo precisa de atenção.</div>
-      <p>Sem relógio de parede caro, sem planilha, sem dor de cabeça. O funcionário usa o app grátis no próprio celular; o dono só acompanha pelo WhatsApp. É por isso que a gente diz: <b>a Zélia não parece uma máquina — parece gente cuidando da loja.</b></p>
+    <h2 class="sec">Um app de ponto completo. Com a Zélia junto.</h2>
+    <p class="lead">A Zélia não é "mais um app". É um sistema de ponto de verdade — e ainda vem com uma secretária no WhatsApp pra cuidar do dono. Entenda o que é:</p>
+    <div class="exp">
+      <div class="q">A <span class="hl">Zélia é um aplicativo de controle de ponto</span>. Os funcionários batem o ponto por <b>reconhecimento facial</b>, no próprio celular ou num aparelho fixo na empresa. O <b>proprietário gerencia tudo</b> num painel: quem chegou, atrasos, horas e o fechamento do mês.</div>
+      <p>E tem um <b>bônus</b>: além do app, o dono ganha a <b>Zélia no WhatsApp</b> — ela avisa, resume o dia e responde a ele. Por isso a gente diz que a Zélia não parece uma máquina: <b>parece gente cuidando da empresa.</b></p>
+      <div class="platline">
+        <span>📱 Baixa no iPhone e no Android</span>
+        <span>🔒 Dentro da LGPD</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ MOCKUP WHATSAPP ============ -->
+<!-- COMO O FUNCIONÁRIO BATE -->
 <section class="block" style="padding-top:8px">
   <div class="wrap reveal">
-    <span class="kicker">Como é no dia a dia</span>
-    <h2 class="sec">O funcionário registra. Você acompanha.</h2>
-    <p class="lead">O ponto é batido no app, com selfie e localização. A Zélia te manda tudo no WhatsApp — você nem abre sistema.</p>
-
-    <div style="max-width:330px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;gap:13px;align-items:center">
-      <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;flex:0 0 auto">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.4-2h7.2L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
-      </div>
+    <span class="kicker">O coração do app</span>
+    <h2 class="sec">O funcionário bate o ponto só olhando.</h2>
+    <p class="lead">Cadastra o rosto uma vez e pronto: bate entrada, almoço e saída olhando pra câmera. Nada de bater pelo colega, nada de digitar.</p>
+    <div class="regcard">
+      <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="11" r="2.2"/><path d="M8.3 16.2c.6-1.5 2-2.4 3.7-2.4s3.1.9 3.7 2.4"/></svg></div>
       <div style="flex:1;min-width:0">
-        <b style="font-family:'Poppins';font-size:14.5px;color:var(--ink);display:block">João registrou a entrada</b>
-        <span style="font-size:12.5px;color:var(--muted)">🤳 rosto confere &nbsp;·&nbsp; 📍 na empresa &nbsp;·&nbsp; ⏰ 08:01</span>
+        <b>João registrou a entrada</b>
+        <span class="d">🤳 rosto confere &nbsp;·&nbsp; 📍 na empresa &nbsp;·&nbsp; ⏰ 08:01</span>
       </div>
-      <span style="font-family:'Poppins';font-weight:800;color:var(--g3);font-size:20px;flex:0 0 auto">✓</span>
+      <span class="ok">✓</span>
     </div>
-    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px">⬇️ e na mesma hora cai no seu WhatsApp</div>
-
-    <div class="phonewrap">
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="screen">
-          <div class="wa-top">
-            <svg class="a" viewBox="0 0 400 400"><defs><radialGradient id="wb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient></defs><rect width="400" height="400" fill="url(#wb)"/><path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/><path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="#3a2a23"/><path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><g fill="none" stroke="#0C4B35" stroke-width="5" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/></g><ellipse cx="176" cy="198" rx="8" ry="9" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8" ry="9" fill="#3a2a23"/><path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-            <div><b>Zélia</b><small>online agora</small></div>
-          </div>
-          <div class="wa-body">
-            <div class="bub ze"><span class="nm">Zélia</span>Bom dia, Seu Jorge! ☀️ Já começou o movimento, vou te avisando os pontos.<span class="t">08:00</span></div>
-            <div class="bub ze"><span class="nm">Zélia</span>📸 <b>João</b> registrou entrada às <b>08:01</b> — rosto confere, 📍 na empresa ✓<span class="t">08:01</span></div>
-            <div class="bub ze"><span class="nm">Zélia</span>🤳 <b>Maria</b> entrou às <b>08:04</b>, tudo certo.<span class="t">08:04</span></div>
-            <div class="bub ze" style="background:#fff7e8;border:1px solid #f3e0b8"><span class="nm" style="color:#e58f1c">Zélia · aviso</span>⚠️ O <b>Pedro</b> ainda não voltou do almoço. Quer que eu dê um toque nele?<span class="t">13:20</span></div>
-            <div class="bub me">Pode dar 👍<span class="t">13:21</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:14px;max-width:44ch;margin-left:auto;margin-right:auto">
+      🔒 A foto do rosto <b>não fica guardada</b> — vira um código protegido no aparelho. E se faltar internet, o ponto é salvo no celular e sincroniza sozinho depois.
+    </p>
   </div>
 </section>
 
-<!-- ============ TUDO QUE A ZÉLIA FAZ ============ -->
+<!-- O PACOTE (FEATURES) -->
 <section class="block" style="background:linear-gradient(180deg,transparent,var(--cream2) 20%,var(--cream2) 80%,transparent);border-radius:30px">
   <div class="wrap reveal">
-    <span class="kicker">O pacote completo</span>
-    <h2 class="sec">Tudo que a Zélia faz</h2>
-    <p class="lead">Decore esses pontos. Cada um resolve uma dor que o lojista sente na pele.</p>
+    <span class="kicker">Tudo que vem no pacote</span>
+    <h2 class="sec">O que a empresa leva</h2>
+    <p class="lead">Decore esses pontos — é o que o proprietário está comprando.</p>
     <div class="feats">
       <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.4-2h7.2L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/></svg></div>
-        <h3>Ponto por selfie</h3>
-        <p>O funcionário bate entrada, saída e almoço no app, com foto e localização. Nada de bater pelo colega.</p>
-        <span class="plus">no celular dele, grátis</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="11" r="2.2"/><path d="M8.3 16.2c.6-1.5 2-2.4 3.7-2.4s3.1.9 3.7 2.4"/></svg></div>
+        <h3>Reconhecimento facial</h3>
+        <p>Bate o ponto olhando pra câmera. Anti-fraude e seguro — a foto não fica guardada.</p>
+        <span class="plus">tem selfie de reserva</span>
       </div>
       <div class="feat">
-        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-        <h3>Ponto Fixo na loja</h3>
-        <p>Um tablet no balcão. O funcionário bate o ponto <b>só olhando</b> — reconhece pelo rosto.</p>
-        <span class="plus">sem equipamento caro</span>
+        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>GPS com cerca virtual</h3>
+        <p>Se o dono quiser, o ponto só vale dentro da empresa. Ele marca o local e o raio no mapa.</p>
       </div>
       <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
-        <h3>Você acompanha no WhatsApp</h3>
-        <p>A Zélia te manda alerta de atraso, resumo do dia e avisos. Sem abrir sistema nenhum.</p>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M10.5 18h3"/></svg></div>
+        <h3>Ponto Fixo na empresa</h3>
+        <p>Um tablet no balcão onde todos batem só olhando. Pra quem não usa o celular no trabalho.</p>
+        <span class="plus">opcional</span>
       </div>
       <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5-2 6-2 6h18s-2-1-2-6a7 7 0 0 0-7-7Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
-        <h3>Sentinela Trabalhista</h3>
-        <p>Avisa antes do problema: férias vencendo, hora extra demais, descanso, feriado...</p>
-        <span class="plus">evita processo</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg></div>
+        <h3>Painel do proprietário</h3>
+        <p>Visão do dia: quem chegou, faltou, atrasou ou tá em hora extra. Aprova ajustes e abonos.</p>
       </div>
       <div class="feat">
-        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Dentro da lei e na LGPD</h3>
-        <p>Cada ponto guarda rosto, hora e local. Relatório organizado pro contador, com segurança.</p>
-        <span class="plus">mais seguro que papel</span>
+        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>Fechamento pro contador</h3>
+        <p>No fim do mês sai o relatório de horas em PDF e CSV — pode ir automático pro contador.</p>
+        <span class="plus">banco de horas e extras</span>
       </div>
       <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-7 3"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Nunca deixa cair</h3>
-        <p>A Zélia avisa quando a mensalidade tá pra vencer e cuida da renovação. Cliente não some.</p>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg></div>
+        <h3>Funciona offline</h3>
+        <p>Sem internet? O funcionário bate o ponto mesmo assim — salva no celular e sobe sozinho.</p>
       </div>
     </div>
     <div style="margin-top:14px;text-align:center;font-size:13.5px;color:var(--muted)">
-      E ainda: tira dúvida do patrão no WhatsApp &nbsp;·&nbsp; painel pro fechamento do mês &nbsp;·&nbsp; app no <b style="color:var(--g3)">Google Play</b> e no <b style="color:var(--g3)">iPhone</b>
+      E ainda: espelho de ponto, solicitação de ajuste/abono com atestado, e <b style="color:var(--g3)">zero equipamento caro</b> — roda no celular que o funcionário já tem.
     </div>
   </div>
 </section>
 
-<!-- ============ PREÇO (CLIENTE) ============ -->
+<!-- BÔNUS: ZÉLIA NO WHATSAPP -->
 <section class="block">
   <div class="wrap reveal">
-    <span class="kicker">Quanto custa pro cliente</span>
-    <h2 class="sec">Barato de vender.</h2>
-    <p class="lead">O preço é tão justo que o lojista nem pensa duas vezes. E quanto mais funcionário ele tem, mais ele paga — e maior sua comissão.</p>
-    <div class="price">
-      <span class="tag">💵 Preço simples</span>
-      <div class="big"><span class="u">R$ 9,99</span><small> / funcionário / mês</small></div>
-      <div class="min">Mínimo de <b>R$ 49/mês</b> por loja — cabe em qualquer bolso.</div>
-      <div class="row">
-        <span>Sem taxa de adesão</span>
-        <span>Sem fidelidade</span>
-        <span>Degustação grátis</span>
+    <div class="bonus">
+      <span class="tag">🎁 De bônus pro dono</span>
+      <h2>E o proprietário ainda ganha a Zélia no WhatsApp.</h2>
+      <p class="lead">Além de todo o app, o dono tem uma secretária no zap que fica de olho por ele e ainda responde quando ele chama.</p>
+      <div class="phonewrap">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="wa-top">
+              <svg class="a" viewBox="0 0 400 400"><defs><radialGradient id="wb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient></defs><rect width="400" height="400" fill="url(#wb)"/><path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/><path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="#3a2a23"/><path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><g fill="none" stroke="#0C4B35" stroke-width="5" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/></g><ellipse cx="176" cy="198" rx="8" ry="9" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8" ry="9" fill="#3a2a23"/><path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+              <div><b>Zélia</b><small>online agora</small></div>
+            </div>
+            <div class="wa-body">
+              <div class="bub ze"><span class="nm">Zélia</span>Bom dia, Seu Jorge! ☀️ Já começou o movimento.<span class="t">08:00</span></div>
+              <div class="bub ze"><span class="nm">Zélia</span>📊 Resumo de ontem: 6 presentes, 1 atraso, todos dentro do local. 👍<span class="t">08:00</span></div>
+              <div class="bub ze" style="background:#fff7e8;border:1px solid #f3e0b8"><span class="nm" style="color:#e58f1c">Zélia · aviso</span>⚠️ O <b>Pedro</b> bateu o ponto <b>fora do raio</b> da empresa hoje. Quer que eu te mostre onde?<span class="t">08:12</span></div>
+              <div class="bub me">Mostra sim<span class="t">08:13</span></div>
+              <div class="bub ze"><span class="nm">Zélia</span>👉 E lembrando: a <b>Maria</b> faz aniversário sábado. Quer que eu te avise de novo na sexta?<span class="t">08:13</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="zlist">
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Avisa na hora:</b> atraso, batida fora do raio e acúmulo de hora extra.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Resume o dia</b> e manda o <b>fechamento do mês</b> no horário que o dono escolher.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Responde o dono:</b> ele pergunta e pede — "Zélia, avisa o contador que…" — e ela despacha.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Fica de olho na lei:</b> férias, descanso, feriado e a nova regra 5x2 — avisa antes de virar problema.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ QUANTO VOCÊ GANHA ============ -->
+<!-- PREÇO -->
+<section class="block">
+  <div class="wrap reveal">
+    <span class="kicker">Quanto custa pra empresa</span>
+    <h2 class="sec">Barato de vender.</h2>
+    <p class="lead">O preço é tão justo que o proprietário nem pensa duas vezes. E quanto mais funcionário ele tem, mais ele paga — e maior a sua comissão.</p>
+    <div class="price">
+      <span class="tag">💵 Preço simples</span>
+      <div class="big"><span class="u">R$ 9,99</span><small> / funcionário / mês</small></div>
+      <div class="min">Mínimo de <b>R$ 49/mês</b> por empresa — cabe em qualquer bolso.</div>
+      <div class="row">
+        <span>Sem equipamento</span>
+        <span>Cancela quando quiser</span>
+        <span>Sem multa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GANHOS -->
 <section class="block" id="ganhos">
   <div class="wrap reveal">
     <div class="earn">
       <span class="tag">🤑 A parte boa</span>
       <h2>Agora, quanto <u style="text-decoration-color:var(--orange)">você</u> ganha.</h2>
       <p class="lead">A Zélia tem o melhor plano de comissão que você já viu. Presta atenção:</p>
-
       <div class="deal">
         <div class="dcard one">
           <div class="n">1ª</div>
-          <div>
-            <h3>A 1ª mensalidade é <b>100% sua</b></h3>
-            <p>Fechou uma loja nova? A primeira mensalidade inteira cai pra você. Todo cliente novo é um bônus na hora.</p>
-          </div>
+          <div><h3>A 1ª mensalidade é <b>100% sua</b></h3><p>Fechou com uma empresa nova? A primeira mensalidade inteira cai pra você. Todo cliente novo é um bônus na hora.</p></div>
         </div>
         <div class="dcard two">
           <div class="n">%</div>
-          <div>
-            <h3>Depois, <b>10% todo mês</b> — pra sempre</h3>
-            <p>A partir da 2ª mensalidade, você ganha 10% todo mês, enquanto aquela loja for cliente. Você para de vender e continua recebendo.</p>
-          </div>
+          <div><h3>Depois, <b>10% todo mês</b> — pra sempre</h3><p>A partir da 2ª mensalidade, você ganha 10% todo mês, enquanto aquela empresa for cliente. Você para de vender e continua recebendo.</p></div>
         </div>
       </div>
-
       <div class="sim">
-        <div class="lbl">Exemplo: uma loja com 10 funcionários</div>
-        <div class="line"><span>Mensalidade da loja (10 × R$ 9,99)</span><b>R$ 99,90</b></div>
+        <div class="lbl">Exemplo: uma empresa com 10 funcionários</div>
+        <div class="line"><span>Mensalidade da empresa (10 × R$ 9,99)</span><b>R$ 99,90</b></div>
         <div class="line"><span>1º mês — <b style="font-weight:600">100% seu</b></span><b class="o">R$ 99,90</b></div>
         <div class="line"><span>Todo mês seguinte — 10%</span><b>R$ 9,99</b></div>
-        <div class="note">Traga <b>20 lojas</b> parecidas e sua renda que se repete sozinha passa de <b>R$ 200/mês</b> — fora o 100% de cada loja nova que você fechar. A conta só cresce.</div>
+        <div class="note">Traga <b>20 empresas</b> parecidas e sua renda que se repete sozinha passa de <b>R$ 200/mês</b> — fora o 100% de cada empresa nova que você fechar. A conta só cresce.</div>
       </div>
-
       <div class="carteira">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 7l3-3h12l3 3"/><path d="M16 13h2"/></svg></div>
         <p>Sua comissão vai juntando numa <b>carteira</b>. Quando dá o valor, o Luizão te paga no <b>Pix</b> e você confirma o recebimento no seu painel. Tudo transparente, você acompanha em tempo real.</p>
@@ -415,35 +390,35 @@
   </div>
 </section>
 
-<!-- ============ COMO FUNCIONA ============ -->
+<!-- COMO FUNCIONA -->
 <section class="block">
   <div class="wrap reveal">
     <span class="kicker">Do zero à comissão</span>
     <h2 class="sec">Como funciona na prática</h2>
     <div class="steps">
-      <div class="step"><div class="d">1</div><div><h3>Você apresenta a Zélia</h3><p>Manda esse folder, mostra a telinha do WhatsApp, explica o preço. Simples assim.</p></div></div>
-      <div class="step"><div class="d">2</div><div><h3>O lojista testa de graça</h3><p>Você libera uma degustação na hora pelo seu painel. Ele experimenta sem pagar nada.</p></div></div>
-      <div class="step"><div class="d">3</div><div><h3>Ele gosta e assina</h3><p>Pagou a primeira mensalidade? Pronto — a loja virou cliente e a Zélia assume o ponto.</p></div></div>
+      <div class="step"><div class="d">1</div><div><h3>Você apresenta a Zélia</h3><p>Manda esse folder, mostra o app e a telinha do WhatsApp, explica o preço. Simples assim.</p></div></div>
+      <div class="step"><div class="d">2</div><div><h3>O proprietário testa de graça</h3><p>Você libera uma degustação na hora pelo seu painel. Ele experimenta sem pagar nada.</p></div></div>
+      <div class="step"><div class="d">3</div><div><h3>Ele gosta e assina</h3><p>Pagou a primeira mensalidade? Pronto — a empresa virou cliente e a Zélia assume o ponto.</p></div></div>
       <div class="step"><div class="d">4</div><div><h3>A comissão cai na sua carteira</h3><p>100% no primeiro mês, 10% todo mês depois. Você acompanha tudo no painel do vendedor.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ FERRAMENTAS ============ -->
+<!-- FERRAMENTAS -->
 <section class="block" style="padding-top:8px">
   <div class="wrap reveal">
     <span class="kicker">Você não vende sozinho</span>
     <h2 class="sec">O que você ganha de ferramenta</h2>
     <div class="tools">
       <div class="tool"><span class="e">📊</span><div><b>Painel do vendedor</b><small>Suas vendas, comissões e carteira, tudo num lugar.</small></div></div>
-      <div class="tool"><span class="e">🎁</span><div><b>Degustação grátis</b><small>Libera um teste pro cliente na hora, com um toque.</small></div></div>
-      <div class="tool"><span class="e">🖥️</span><div><b>Demonstração pronta</b><small>Uma loja de exemplo pra mostrar a Zélia funcionando.</small></div></div>
+      <div class="tool"><span class="e">🎁</span><div><b>Degustação grátis</b><small>Libera um teste pra empresa na hora, com um toque.</small></div></div>
+      <div class="tool"><span class="e">🖥️</span><div><b>Demonstração pronta</b><small>Uma empresa de exemplo pra mostrar a Zélia funcionando.</small></div></div>
       <div class="tool"><span class="e">🔗</span><div><b>Link e QR de apresentação</b><small>Pra mandar no grupo, colar na bio ou mostrar pessoalmente.</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ CTA ============ -->
+<!-- CTA -->
 <section class="block">
   <div class="wrap reveal">
     <div class="cta">
@@ -459,7 +434,7 @@
 </section>
 
 <footer>
-  <b>Zélia Ponto</b> — o ponto da loja, no WhatsApp.<br>
+  <b>Zélia Ponto</b> — controle de ponto por reconhecimento facial, no iPhone e no Android.<br>
   Feito com <span class="heart">♥</span> pra quem cuida do próprio negócio.
 </footer>
 
