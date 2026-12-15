@@ -424,15 +424,20 @@ async function loadVendedores(){
   var cards=vendList.map(function(v){
     var ap=Number(v.a_pagar)||0, pend=Number(v.pago_nao_confirmado)||0;
     var nunca=(v.senha_provisoria===true||v.senha_provisoria==='true'||v.senha_provisoria==='t');
+    var inativo=(v.ativo===false||v.ativo==='false'||v.ativo==='f');
     var btn= ap>0 ? '<button class="mbtn-ok" style="padding:8px 14px" onclick="darBaixa(\''+v.id+'\')">💸 Paguei '+brl(ap)+'</button>' : '<span class="muted" style="font-size:13px">nada a pagar</span>';
-    return '<div class="panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">'
-     +'<div style="display:flex;align-items:center;gap:10px"><span class="emp-ini">'+ini(v.nome)+'</span><div><b style="font-size:16px">'+esc(v.nome)+'</b> <span class="muted">@'+esc(v.login)+'</span>'+(nunca?' <span class="badge b-info">não acessou</span>':'')
+    var tgl= inativo
+      ? '<button class="mbtn-ok" style="padding:7px 12px;font-size:13px" onclick="toggleAtivo(\''+v.id+'\',true)">▶️ Ativar</button>'
+      : '<button class="mbtn-cancel" style="padding:7px 12px;font-size:13px" onclick="toggleAtivo(\''+v.id+'\',false)">⏸️ Desativar</button>';
+    return '<div class="panel" style="margin-bottom:12px'+(inativo?';opacity:.62':'')+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">'
+     +'<div style="display:flex;align-items:center;gap:10px"><span class="emp-ini">'+ini(v.nome)+'</span><div><b style="font-size:16px">'+esc(v.nome)+'</b> <span class="muted">@'+esc(v.login)+'</span>'+(inativo?' <span class="badge b-warn">inativo</span>':(nunca?' <span class="badge b-info">não acessou</span>':''))
      +'<div class="muted" style="font-size:12px">'+fone(v.whatsapp)+(v.pix_chave?(' · Pix: '+esc(v.pix_chave)):'')+'</div></div></div>'
      +'<div style="text-align:right">'+btn+(pend>0?'<div class="muted" style="font-size:11px;margin-top:4px">aguardando ele confirmar '+brl(pend)+'</div>':'')+'</div></div>'
-     +'<div style="display:flex;gap:20px;margin-top:12px;flex-wrap:wrap">'
+     +'<div style="display:flex;gap:20px;margin-top:12px;flex-wrap:wrap;align-items:flex-end">'
      +'<div><div class="muted" style="font-size:12px">A pagar</div><b style="color:#F6A93B;font-size:18px">'+brl(ap)+'</b></div>'
      +'<div><div class="muted" style="font-size:12px">Já pago</div><b style="color:#14A673;font-size:18px">'+brl(v.pago)+'</b></div>'
      +'<div><div class="muted" style="font-size:12px">Empresas</div><b style="font-size:18px">'+v.n_empresas+'</b> <span class="muted" style="font-size:12px">('+v.n_ativas+' ativas)</span></div>'
+     +'<div style="margin-left:auto">'+tgl+'</div>'
      +'</div></div>';
   }).join('')||'<div class="emptyp">Nenhum vendedor cadastrado ainda.</div>';
   el.innerHTML=form+'<div class="sec-h"><h2>'+vendList.length+' vendedores</h2><span class="muted" style="font-size:13px">a pagar no total: <b>'+brl(d.a_pagar_total)+'</b></span></div>'+cards;
@@ -447,6 +452,13 @@ async function cadastrarVendedor(){
   try{var r=await api('admin-vendedor-criar',{nome:nome,login:login,senha:senha,whatsapp:wa,pix_chave:pix});}catch(e){return;}
   if(!r.ok){ toast(r.erro==='login_existe'?'Esse login já existe.':'Não consegui cadastrar.'); return; }
   toast('Vendedor criado! 🤝'); loadVendedores();
+}
+async function toggleAtivo(id,novo){
+  var v=vendList.filter(function(x){return x.id===id;})[0]; if(!v) return;
+  if(!novo && !confirm('Desativar '+v.nome+'?\n\nEle perde o acesso ao painel na hora (login bloqueado). A comissão e o histórico ficam guardados, e você reativa quando quiser.')) return;
+  try{var r=await api('admin-vendedor-ativo',{vendedor_id:id,ativo:novo});}catch(e){return;}
+  if(!r.ok){toast('Não consegui mudar.');return;}
+  toast(novo?'Vendedor ativado ✅':'Vendedor desativado ⏸️'); loadVendedores();
 }
 async function darBaixa(id){
   var v=vendList.filter(function(x){return x.id===id;})[0]; if(!v) return;
