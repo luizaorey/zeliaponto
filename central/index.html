@@ -172,6 +172,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="navsec">Negócio</div>
     <div class="nav-i active" data-s="overview"><span class="ni">📊</span> Visão Geral</div>
     <div class="nav-i" data-s="clientes"><span class="ni">🏪</span> Clientes <span class="tag" id="tag-cli">–</span></div>
+    <div class="nav-i" data-s="vendedores"><span class="ni">🤝</span> Vendedores <span class="tag" id="tag-vend">–</span></div>
     <div class="nav-i" onclick="openCortesia()"><span class="ni">🎁</span> Nova degustação</div>
     <div class="nav-i" onclick="openPrecos()"><span class="ni">🧮</span> Tabela de preços</div>
     <div class="nav-i" onclick="abrirSimulador()"><span class="ni">🎬</span> Simulador</div>
@@ -194,6 +195,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="content">
       <section class="screen on" data-screen="overview" id="sc-overview"></section>
       <section class="screen" data-screen="clientes" id="sc-clientes"></section>
+      <section class="screen" data-screen="vendedores" id="sc-vendedores"></section>
       <section class="screen" data-screen="detalhe" id="sc-detalhe"></section>
       <section class="screen" data-screen="financeiro" id="sc-financeiro"></section>
       <section class="screen" data-screen="funil" id="sc-funil"></section>
@@ -278,6 +280,7 @@ var API='https://giantfalcon-n8n.cloudfy.live/webhook/';
 var TOKEN=sessionStorage.getItem('central_token')||'';
 var NOME=sessionStorage.getItem('central_nome')||'Luizão';
 var titles={overview:['Visão Geral','O raio-x do seu negócio, hoje'],clientes:['Clientes','Todas as empresas que usam a Zélia'],
+vendedores:['Vendedores','Quem vende a Zélia e as comissões'],
 detalhe:['Detalhe do Cliente','Ficha completa da empresa'],financeiro:['Financeiro','Pagamentos e receita (Mercado Pago)'],
 funil:['Funil de Leads','Do primeiro oi ao cliente pago'],saude:['Saúde do Sistema','Canais, templates e alertas']};
 var loaded={};
@@ -353,6 +356,7 @@ function show(s){
   window.scrollTo(0,0);
   if(s==='overview')loadOverview();
   if(s==='clientes')loadClientes();
+  if(s==='vendedores')loadVendedores();
   if(s==='financeiro')loadFinanceiro();
   if(s==='funil')loadFunil();
   if(s==='saude')loadSaude();
@@ -400,6 +404,57 @@ async function loadClientes(){
   el.innerHTML='<span class="pricehint">💡 R$9,99/func · mínimo R$49 · degraus 31–50 = R$8,99 · 51–100 = R$7,99</span>'
    +'<div class="sec-h"><h2>'+d.total+' empresas</h2><span class="muted" style="font-size:13px">'+d.ativos+' ativas · '+d.trials+' em teste · '+d.suspensos+' suspensas · MRR '+d.mrr_fmt+'</span></div>'
    +'<div class="tablewrap"><table><thead><tr><th>Empresa</th><th>Dono</th><th>WhatsApp</th><th>Func</th><th>Valor / mês</th><th>Status</th><th>Pagamento</th><th>Entrou em</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+// ---------- VENDEDORES ----------
+var vendList=[];
+function vinp(id,ph,val){return '<input id="'+id+'" placeholder="'+ph+'" value="'+(val||'')+'" style="padding:10px 12px;border:1px solid #dfe7e3;border-radius:10px;font-size:14px;font-family:inherit;width:100%">';}
+async function loadVendedores(){
+  var el=document.getElementById('sc-vendedores');el.innerHTML=loadingHTML();
+  try{var d=await api('admin-vendedores',{});}catch(e){return;}
+  vendList=d.vendedores||[];
+  document.getElementById('tag-vend').textContent=vendList.length;
+  var form='<div class="panel" style="margin-bottom:18px"><div class="att-title">➕ Cadastrar vendedor</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
+   +vinp('nv-nome','Nome')+vinp('nv-login','Login (sem espaço)')
+   +vinp('nv-wa','WhatsApp')+vinp('nv-pix','Chave Pix (p/ repasse)')
+   +vinp('nv-senha','Senha provisória','123')
+   +'<button class="mbtn-ok" onclick="cadastrarVendedor()">Criar vendedor</button></div>'
+   +'<div style="font-size:12px;color:var(--cinza);margin-top:8px">Ele acessa <b>zeliaponto.com.br/vendedor</b> e troca a senha no 1º acesso.</div></div>';
+  var cards=vendList.map(function(v){
+    var ap=Number(v.a_pagar)||0, pend=Number(v.pago_nao_confirmado)||0;
+    var nunca=(v.senha_provisoria===true||v.senha_provisoria==='true'||v.senha_provisoria==='t');
+    var btn= ap>0 ? '<button class="mbtn-ok" style="padding:8px 14px" onclick="darBaixa(\''+v.id+'\')">💸 Paguei '+brl(ap)+'</button>' : '<span class="muted" style="font-size:13px">nada a pagar</span>';
+    return '<div class="panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">'
+     +'<div style="display:flex;align-items:center;gap:10px"><span class="emp-ini">'+ini(v.nome)+'</span><div><b style="font-size:16px">'+esc(v.nome)+'</b> <span class="muted">@'+esc(v.login)+'</span>'+(nunca?' <span class="badge b-info">não acessou</span>':'')
+     +'<div class="muted" style="font-size:12px">'+fone(v.whatsapp)+(v.pix_chave?(' · Pix: '+esc(v.pix_chave)):'')+'</div></div></div>'
+     +'<div style="text-align:right">'+btn+(pend>0?'<div class="muted" style="font-size:11px;margin-top:4px">aguardando ele confirmar '+brl(pend)+'</div>':'')+'</div></div>'
+     +'<div style="display:flex;gap:20px;margin-top:12px;flex-wrap:wrap">'
+     +'<div><div class="muted" style="font-size:12px">A pagar</div><b style="color:#F6A93B;font-size:18px">'+brl(ap)+'</b></div>'
+     +'<div><div class="muted" style="font-size:12px">Já pago</div><b style="color:#14A673;font-size:18px">'+brl(v.pago)+'</b></div>'
+     +'<div><div class="muted" style="font-size:12px">Empresas</div><b style="font-size:18px">'+v.n_empresas+'</b> <span class="muted" style="font-size:12px">('+v.n_ativas+' ativas)</span></div>'
+     +'</div></div>';
+  }).join('')||'<div class="emptyp">Nenhum vendedor cadastrado ainda.</div>';
+  el.innerHTML=form+'<div class="sec-h"><h2>'+vendList.length+' vendedores</h2><span class="muted" style="font-size:13px">a pagar no total: <b>'+brl(d.a_pagar_total)+'</b></span></div>'+cards;
+}
+async function cadastrarVendedor(){
+  var nome=(document.getElementById('nv-nome').value||'').trim();
+  var login=(document.getElementById('nv-login').value||'').trim().toLowerCase();
+  var senha=(document.getElementById('nv-senha').value||'').trim();
+  var wa=(document.getElementById('nv-wa').value||'').trim();
+  var pix=(document.getElementById('nv-pix').value||'').trim();
+  if(!nome||!/^[a-z0-9_.]{3,}$/.test(login)||senha.length<4){toast('Nome, login (só letras/números, mín. 3) e senha (mín. 4).');return;}
+  try{var r=await api('admin-vendedor-criar',{nome:nome,login:login,senha:senha,whatsapp:wa,pix_chave:pix});}catch(e){return;}
+  if(!r.ok){ toast(r.erro==='login_existe'?'Esse login já existe.':'Não consegui cadastrar.'); return; }
+  toast('Vendedor criado! 🤝'); loadVendedores();
+}
+async function darBaixa(id){
+  var v=vendList.filter(function(x){return x.id===id;})[0]; if(!v) return;
+  var ap=Number(v.a_pagar)||0;
+  if(!confirm('Confirmar que você pagou '+brl(ap)+' pro '+v.nome+' por fora (Pix)?\n\nIsso marca as comissões como PAGAS. O vendedor confirma o recebimento no painel dele.')) return;
+  try{var r=await api('admin-vendedor-baixa',{vendedor_id:id});}catch(e){return;}
+  if(!r.ok){toast('Não consegui dar baixa.');return;}
+  toast('Baixa dada: '+brl(r.total)+' ('+r.qtd+' comissões) ✓'); loadVendedores();
 }
 
 // ---------- DETALHE ----------

@@ -247,16 +247,26 @@ async function carregarCarteira(){
   const cs=r.comissoes||[];
   if(!cs.length){ box.innerHTML='<div class="ph"><div class="ic">🌱</div><h3 class="nun">Sua primeira venda vem aí!</h3><p>Quando um cliente seu pagar, a comissão aparece aqui na hora.</p></div>'; return; }
   const statusBg={a_pagar:['areceber','a receber'],pago:['pago','pago ✓'],cancelado:['canc','cancelado']};
+  const aConfirmar=cs.filter(c=>c.status==='pago' && !c.confirmado);
+  let banner='';
+  if(aConfirmar.length){ const tot=aConfirmar.reduce((a,c)=>a+(Number(c.valor_comissao)||0),0);
+    banner='<div class="note" style="background:var(--verde-claro);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>💚 O Luizão te pagou <b>'+brl(tot)+'</b>! Confira no seu Pix e confirme.</span><button class="btn sm" onclick="confirmarRecebi()">Recebi ✓</button></div>';
+  }
   let h='<table><thead><tr><th>Empresa</th><th>Quando</th><th>Tipo</th><th class="r">Pagamento</th><th class="r">Sua comissão</th><th>Status</th></tr></thead><tbody>';
   for(const c of cs){
     const prim=c.tipo==='primeira';
-    const sb=statusBg[c.status]||['canc',c.status];
+    let sb=statusBg[c.status]||['canc',c.status];
+    if(c.status==='pago') sb=['pago', c.confirmado?'pago ✓':'pago · confirmar'];
     h+=`<tr><td class="emp">${esc(c.empresa)}</td><td>${esc(c.quando||'')}</td>`
      +`<td><span class="tp ${prim?'primeira':'rec'}">${prim?'1ª venda · 100%':'mensal · 10%'}</span></td>`
      +`<td class="r">${brl(c.valor_pagamento)}</td><td class="r val-c">${brl(c.valor_comissao)}</td>`
      +`<td><span class="bg ${sb[0]}">${sb[1]}</span></td></tr>`;
   }
-  h+='</tbody></table>'; box.innerHTML=h;
+  h+='</tbody></table>'; box.innerHTML=banner+h;
+}
+async function confirmarRecebi(){
+  const r=await post("vend-confirmar-recebi",{token:tok()});
+  if(r.ok) carregarCarteira();
 }
 /* ---------- EMPRESAS ---------- */
 async function carregarEmpresas(){
