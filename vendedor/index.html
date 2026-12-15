@@ -109,9 +109,9 @@ td.r,th.r{text-align:right}
     <div class="nav-i" data-s="empresas"><span class="ni">🏢</span> Minhas empresas</div>
     <div class="nav-s">VENDER</div>
     <div class="nav-i" data-s="fechar"><span class="ni">💳</span> Fechar venda</div>
-    <div class="nav-i" data-s="tool"><span class="ni">🎁</span> Degustação (15 dias)</div>
-    <div class="nav-i" data-s="tool"><span class="ni">🎬</span> Simulador</div>
-    <div class="nav-i" data-s="tool"><span class="ni">📲</span> Apresentar Zélia</div>
+    <div class="nav-i" data-s="degust"><span class="ni">🎁</span> Degustação (15 dias)</div>
+    <div class="nav-i" data-s="simul"><span class="ni">🎬</span> Simulador</div>
+    <div class="nav-i" data-s="apres"><span class="ni">📲</span> Apresentar Zélia</div>
     <div class="foot"><div class="nav-i" onclick="sair()"><span class="ni">↩</span> Sair</div></div>
   </aside>
   <div class="main">
@@ -164,16 +164,55 @@ td.r,th.r{text-align:right}
         </div>
       </section>
 
-      <!-- TOOLS placeholder -->
-      <section class="screen" id="s-tool">
-        <div class="ph"><div class="ic">🧰</div><h3 class="nun">As mesmas ferramentas do painel do Luizão</h3>
-        <p>Aqui o vendedor terá <b>Nova degustação</b>, <b>Simulador</b> e <b>Apresentar a Zélia</b> — igual à Central, mas tudo que ele vender já cai carimbado como venda dele. <br><br><i>(em breve — próxima fase)</i></p></div>
+      <!-- DEGUSTAÇÃO -->
+      <section class="screen" id="s-degust">
+        <div class="note">🎁 Pro cliente que quer <b>experimentar antes</b>. Cria a conta dele com <b>15 dias grátis</b> — e já entra <b>carimbada como venda sua</b>. Se ele continuar depois do teste, a comissão cai aqui.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px">
+          <div class="card" style="grid-column:1/2">
+            <div class="sec-h" style="margin-top:0">Dados do cliente</div>
+            <label class="fld">Nome da empresa<input id="dg-emp" placeholder="Ex.: Padaria do Zé"></label>
+            <label class="fld">Nome do comerciante<input id="dg-dono" placeholder="Ex.: José da Silva"></label>
+            <label class="fld">WhatsApp do cliente<input id="dg-wa" placeholder="(71) 99999-9999"></label>
+            <label class="fld">Quantos funcionários<input id="dg-func" type="number" value="5"></label>
+            <button class="btn" onclick="gerarDegustacao()">Criar degustação</button>
+          </div>
+          <div class="card" style="grid-column:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" id="dg-result">
+            <div class="ic" style="font-size:38px">🎁</div>
+            <h3 class="nun" style="color:var(--verde-esc);margin:8px 0 2px">Acesso aparece aqui</h3>
+            <p style="color:var(--cinza);font-size:13px">Preencha e toque em "Criar degustação".</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULADOR -->
+      <section class="screen" id="s-simul">
+        <div class="note">🎬 Abre uma loja de <b>mentirinha já cheia de exemplos</b> (a "Padaria Pão Quente") pra você <b>mostrar a Zélia funcionando</b> na frente do cliente, sem mexer em dados de ninguém.</div>
+        <div class="card" style="max-width:520px;text-align:center">
+          <div class="ic" style="font-size:40px">🎬</div>
+          <h3 class="nun" style="color:var(--verde-esc);margin:8px 0 6px">Simulador de demonstração</h3>
+          <p style="color:var(--cinza);font-size:14px;margin-bottom:16px">Abre o painel da loja de exemplo numa aba nova. Mostre o dia a dia, os atrasos, o resumo — tudo pronto.</p>
+          <button class="btn" onclick="abrirSimulador()">Abrir o simulador 🎬</button>
+        </div>
+      </section>
+
+      <!-- APRESENTAR -->
+      <section class="screen" id="s-apres">
+        <div class="note">📲 O cliente <b>escaneia o QR</b> (ou toca no link) e manda um "oi" pra Zélia. Ela se apresenta sozinha no WhatsApp dele e explica tudo — você só mostra.</div>
+        <div class="card" style="max-width:420px;text-align:center">
+          <div id="ap-qr" style="display:flex;justify-content:center;margin:6px 0 14px"></div>
+          <input id="ap-link" readonly style="width:100%;font-size:12px;padding:9px;border:1px solid var(--linha);border-radius:10px;background:#fafcfb;text-align:center">
+          <div style="display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap">
+            <button class="btn sm" onclick="copiarApr()">📋 Copiar link</button>
+            <a class="btn sm ghost" id="ap-abrir" href="#" target="_blank" rel="noopener" style="text-decoration:none">📲 Abrir no WhatsApp</a>
+          </div>
+        </div>
       </section>
 
     </div>
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const API = "https://giantfalcon-n8n.cloudfy.live/webhook";
 const LS_TOKEN = "zv_token", LS_NOME = "zv_nome";
@@ -227,8 +266,9 @@ function sair(){ localStorage.removeItem(LS_TOKEN); localStorage.removeItem(LS_N
 function nav(s){
   document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
   document.getElementById('s-'+s).classList.add('on');
-  const t={carteira:['Minha Carteira','Suas comissões, em tempo real'],empresas:['Minhas empresas','Clientes que você trouxe'],fechar:['Fechar venda','Gere o link e feche na hora'],tool:['Vender','Suas ferramentas de venda']};
+  const t={carteira:['Minha Carteira','Suas comissões, em tempo real'],empresas:['Minhas empresas','Clientes que você trouxe'],fechar:['Fechar venda','Gere o link e feche na hora'],degust:['Degustação','15 dias grátis, carimbado como seu'],simul:['Simulador','Mostre a Zélia funcionando'],apres:['Apresentar Zélia','O cliente escaneia e a Zélia fala com ele']};
   document.getElementById('t-tit').textContent=t[s][0]; document.getElementById('t-sub').textContent=t[s][1];
+  if(s==='apres') renderApresentar();
 }
 document.querySelectorAll('.nav-i[data-s]').forEach(el=>el.addEventListener('click',()=>{
   document.querySelectorAll('.nav-i').forEach(x=>x.classList.remove('on')); el.classList.add('on'); nav(el.dataset.s);
@@ -315,6 +355,60 @@ async function gerarFV(){
    +'<p style="color:var(--cinza);font-size:12px;margin-top:10px">O cliente paga no cartão ou Pix. Caiu → vira sua venda. 🎉</p>';
   const cp=document.getElementById('fv-copy');
   cp.onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(r.link); cp.textContent='✓ Copiado'; };
+}
+
+/* ---------- DEGUSTAÇÃO (Fase 3b: cria trial carimbado) ---------- */
+async function gerarDegustacao(){
+  const emp=document.getElementById('dg-emp').value.trim();
+  const dono=document.getElementById('dg-dono').value.trim();
+  const wa=document.getElementById('dg-wa').value.trim();
+  const func=parseInt(document.getElementById('dg-func').value,10)||0;
+  const box=document.getElementById('dg-result');
+  if(!emp||!dono||wa.replace(/\D/g,'').length<10){ box.innerHTML='<div class="ic" style="font-size:34px">✋</div><h3 class="nun" style="color:var(--vermelho);margin:8px 0 4px">Faltou preencher</h3><p style="color:var(--cinza);font-size:13px">Empresa, comerciante e WhatsApp são obrigatórios.</p>'; return; }
+  box.innerHTML='<div class="loading">criando a degustação…</div>';
+  const r=await post("vend-degustacao",{token:tok(),empresa_nome:emp,dono_nome:dono,whatsapp:wa,qtd_funcionarios:func,dias:15});
+  if(!r.ok){
+    const msg = r.motivo==='whatsapp_existe' ? 'Esse WhatsApp já tem conta na Zélia. Use outro número.' : 'Confira os dados e tente de novo.';
+    box.innerHTML='<div class="ic" style="font-size:34px">😕</div><h3 class="nun" style="color:var(--vermelho);margin:8px 0 4px">Não deu pra criar</h3><p style="color:var(--cinza);font-size:13px">'+msg+'</p>'; return;
+  }
+  const waNum=wa.replace(/\D/g,''); const waFull=waNum.length<=11?'55'+waNum:waNum;
+  const waTxt='Oi! Criei seu acesso de teste da Zélia ('+r.dias+' dias grátis) 🎁\nPainel: zeliaponto.com.br/painel\nLogin: '+r.login+'\nSenha: '+r.senha+'\n(você troca a senha no 1º acesso)';
+  const waLink='https://wa.me/'+waFull+'?text='+encodeURIComponent(waTxt);
+  box.innerHTML='<div class="ic" style="font-size:34px">✅</div>'
+   +'<h3 class="nun" style="color:var(--verde-esc);margin:8px 0 2px">Degustação criada!</h3>'
+   +'<div style="font-size:13px;color:var(--cinza);margin-bottom:10px">'+esc(emp)+' · '+r.dias+' dias grátis</div>'
+   +'<div style="font-size:13px;background:#fafcfb;border:1px solid var(--linha);border-radius:10px;padding:10px;text-align:left;width:100%;box-sizing:border-box">'
+   +'<div>Painel: <b>zeliaponto.com.br/painel</b></div><div>Login: <b style="word-break:break-all">'+esc(r.login)+'</b></div><div>Senha: <b>'+esc(r.senha)+'</b></div></div>'
+   +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center">'
+   +'<a class="btn sm" href="'+esc(waLink)+'" target="_blank" rel="noopener" style="text-decoration:none">📲 Mandar pro cliente</a></div>'
+   +'<p style="color:var(--cinza);font-size:12px;margin-top:10px">Ele troca a senha no 1º acesso. Já é sua venda — se continuar, a comissão cai na carteira. 🎉</p>';
+  carregarEmpresas();
+}
+/* ---------- SIMULADOR ---------- */
+async function abrirSimulador(){
+  const r=await post("vend-demo-entrar",{token:tok()});
+  if(!r.ok||!r.token){ alert('Não consegui abrir o simulador agora. Tente de novo.'); return; }
+  localStorage.setItem('zelia_painel_token',r.token);
+  localStorage.setItem('zelia_painel_nome',r.nome||'');
+  localStorage.setItem('zelia_painel_empresa',r.empresa||'Padaria Pão Quente');
+  window.open('/painel/','_blank');
+}
+/* ---------- APRESENTAR ---------- */
+const APR_NUM='557197185971', APR_TXT='Oi! Quero conhecer a Zélia 😊';
+const APR_LINK='https://wa.me/'+APR_NUM+'?text='+encodeURIComponent(APR_TXT);
+let aprDone=false;
+function renderApresentar(){
+  document.getElementById('ap-link').value=APR_LINK;
+  document.getElementById('ap-abrir').href=APR_LINK;
+  if(aprDone) return;
+  const box=document.getElementById('ap-qr'); box.innerHTML='';
+  try{ new QRCode(box,{text:APR_LINK,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); aprDone=true; }
+  catch(e){ box.innerHTML='<div style="font-size:13px;color:var(--cinza)">QR indisponível — use o link abaixo.</div>'; }
+}
+function copiarApr(){
+  const i=document.getElementById('ap-link');
+  if(navigator.clipboard) navigator.clipboard.writeText(i.value);
+  else { i.select(); try{document.execCommand('copy');}catch(e){} }
 }
 
 /* ---------- INÍCIO ---------- */
