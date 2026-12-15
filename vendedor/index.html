@@ -148,6 +148,7 @@ td.r,th.r{text-align:right}
             <label class="fld">Nome da empresa<input id="fv-nome" placeholder="Ex.: Padaria do Zé"></label>
             <label class="fld">Quantos funcionários<input id="fv-func" type="number" value="10" oninput="calcFV()"></label>
             <label class="fld">WhatsApp do cliente<input id="fv-wa" placeholder="(71) 99999-9999"></label>
+            <label class="fld">E-mail do cliente<input id="fv-email" type="email" placeholder="email@cliente.com"></label>
             <div style="background:var(--verde-claro);border-radius:12px;padding:12px 14px;margin:6px 0 14px">
               <div style="font-size:12px;color:var(--cinza)">Mensalidade</div>
               <div class="nun" id="fv-preco" style="font-size:26px;font-weight:900;color:var(--verde-esc)">R$ 99,90<span style="font-size:13px;font-weight:600;color:var(--cinza)">/mês</span></div>
@@ -280,11 +281,30 @@ function calcFV(){
   document.getElementById('fv-preco').innerHTML=brl(val)+'<span style="font-size:13px;font-weight:600;color:var(--cinza)">/mês</span>';
   document.getElementById('fv-det').textContent = n>0 ? (n+' funcionários × '+brl(per)) : 'mínimo R$ 49,00';
 }
-function gerarFV(){
+async function gerarFV(){
+  const nome=document.getElementById('fv-nome').value.trim();
+  const qtd=parseInt(document.getElementById('fv-func').value,10)||0;
+  const wa=document.getElementById('fv-wa').value.trim();
+  const email=document.getElementById('fv-email').value.trim();
   const box=document.getElementById('fv-result');
-  box.innerHTML='<div class="ic" style="font-size:38px">🛠️</div>'
-   +'<h3 class="nun" style="color:var(--verde-esc);margin:8px 0 6px">Em breve</h3>'
-   +'<p style="color:var(--cinza);font-size:13px">O link de pagamento na hora entra na próxima fase (Mercado Pago). O cálculo da mensalidade já está valendo.</p>';
+  if(!nome||!qtd||!wa){ box.innerHTML='<div class="ic" style="font-size:34px">✋</div><h3 class="nun" style="color:var(--vermelho);margin:8px 0 4px">Faltou preencher</h3><p style="color:var(--cinza);font-size:13px">Preencha nome, funcionários e WhatsApp.</p>'; return; }
+  box.innerHTML='<div class="loading">gerando o link…</div>';
+  const r=await post("vend-fechar-venda",{token:tok(),nome_empresa:nome,qtd,whatsapp:wa,email});
+  if(!r.ok||!r.link){ box.innerHTML='<div class="ic" style="font-size:34px">😕</div><h3 class="nun" style="color:var(--vermelho);margin:8px 0 4px">Não deu pra gerar</h3><p style="color:var(--cinza);font-size:13px">Confira o e-mail do cliente e tente de novo.</p>'; return; }
+  const waNum=wa.replace(/\D/g,''); const waFull=waNum.length<=11?'55'+waNum:waNum;
+  const waLink='https://wa.me/'+waFull+'?text='+encodeURIComponent('Oi! Aqui está o link pra ativar a Zélia na '+nome+' (15 dias grátis): '+r.link);
+  box.innerHTML='<div class="ic" style="font-size:34px">✅</div>'
+   +'<h3 class="nun" style="color:var(--verde-esc);margin:8px 0 4px">Link pronto!</h3>'
+   +'<div style="font-size:13px;color:var(--cinza);margin-bottom:8px">'+esc(nome)+' · '+brl(r.valor)+'/mês</div>'
+   +'<div style="font-size:12px;color:var(--cinza);word-break:break-all;background:#fafcfb;border:1px solid var(--linha);border-radius:10px;padding:8px">'+esc(r.link)+'</div>'
+   +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center">'
+   +'<a class="btn sm" href="'+esc(waLink)+'" target="_blank" rel="noopener" style="text-decoration:none">📲 Enviar no WhatsApp</a>'
+   +'<button class="btn sm ghost" id="fv-copy">📋 Copiar</button>'
+   +'<a class="btn sm ghost" href="'+esc(r.link)+'" target="_blank" rel="noopener" style="text-decoration:none">🔗 Abrir</a>'
+   +'</div>'
+   +'<p style="color:var(--cinza);font-size:12px;margin-top:10px">O cliente paga no cartão ou Pix. Caiu → vira sua venda. 🎉</p>';
+  const cp=document.getElementById('fv-copy');
+  cp.onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(r.link); cp.textContent='✓ Copiado'; };
 }
 
 /* ---------- INÍCIO ---------- */
