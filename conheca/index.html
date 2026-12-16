@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conheça a Zélia</title>
+<meta name="description" content="A Zélia é o controle de ponto por reconhecimento facial para a sua empresa — no iPhone e no Android. O funcionário bate o ponto só olhando e você acompanha tudo, com uma secretária no WhatsApp de bônus.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zélia Ponto">
+<meta property="og:title" content="Conheça a Zélia — o ponto da sua empresa, no automático">
+<meta property="og:description" content="Ponto por reconhecimento facial no celular. O funcionário bate só olhando, você acompanha tudo e ainda ganha a Zélia no WhatsApp. A partir de R$ 49/mês.">
+<meta property="og:url" content="https://zeliaponto.com.br/conheca/">
+<meta property="og:image" content="https://zeliaponto.com.br/conheca/og.jpg">
+<meta property="og:image:secure_url" content="https://zeliaponto.com.br/conheca/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Conheça a Zélia — controle de ponto por reconhecimento facial">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conheça a Zélia — o ponto da sua empresa, no automático">
+<meta name="twitter:description" content="Ponto por reconhecimento facial no celular. O funcionário bate só olhando e você acompanha tudo. A partir de R$ 49/mês.">
+<meta name="twitter:image" content="https://zeliaponto.com.br/conheca/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g1:#1cbd84; --g2:#14A673; --g3:#0f8a5f; --gink:#0C4B35;
+    --orange:#F6A93B; --orange-d:#e58f1c;
+    --cream:#FBF7F0; --cream2:#f3ecdf;
+    --ink:#20302a; --muted:#5b6b63; --line:#e7e0d2;
+    --card:#ffffff;
+    --shadow:0 18px 40px -22px rgba(12,75,53,.45);
+    --shadow-sm:0 8px 22px -14px rgba(12,75,53,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.disp{font-family:'Poppins',sans-serif;line-height:1.12;letter-spacing:-.02em}
+  section{position:relative}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-family:'Poppins';font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:100px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* HERO */
+  .hero{background:radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.18), transparent 60%),radial-gradient(140% 100% at 15% 15%, var(--g1), var(--g2) 52%, var(--g3) 100%);color:#fff;padding:26px 0 120px;position:relative;overflow:hidden;border-radius:0 0 34px 34px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--cream);clip-path:ellipse(75% 100% at 50% 100%)}
+  .brandrow{display:flex;align-items:center;gap:12px}
+  .brandrow .av{width:46px;height:46px;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.18);flex:0 0 auto}
+  .brandrow b{font-family:'Poppins';font-weight:700;font-size:19px;letter-spacing:-.01em}
+  .brandrow small{display:block;font-size:11.5px;opacity:.82;font-weight:500;letter-spacing:.02em}
+  .hero .tag{background:rgba(255,255,255,.16);color:#fff;margin-top:30px;backdrop-filter:blur(4px)}
+  .hero h1{font-size:clamp(33px,8.6vw,46px);font-weight:800;margin:16px 0 0}
+  .hero h1 .u{color:#FFE2B0}
+  .hero p.sub{font-size:clamp(16px,4.2vw,18.5px);opacity:.95;margin-top:16px;max-width:32ch;font-weight:400}
+  .heroart{display:flex;justify-content:center;margin-top:30px;position:relative;z-index:2}
+  .heroart .ring{width:188px;height:188px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.22)}
+  .heroart svg{width:160px;height:160px;border-radius:50%}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px;position:relative;z-index:2}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:100px;font-family:'Poppins'}
+
+  .block{padding:40px 0}
+  .kicker{color:var(--g3);font-weight:700}
+  h2.sec{font-size:clamp(25px,6.4vw,33px);font-weight:800;margin:10px 0 0;color:var(--ink)}
+  .lead{color:var(--muted);font-size:16.5px;margin-top:12px}
+
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);margin-top:20px}
+  .exp .q{font-family:'Poppins';font-weight:700;font-size:20px;line-height:1.3;color:var(--gink)}
+  .exp .q .hl{background:linear-gradient(transparent 60%,#ffe3b0 0);padding:0 2px}
+  .exp p{color:var(--muted);margin-top:14px;font-size:15.5px}
+  .platline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .platline span{display:inline-flex;align-items:center;gap:7px;background:#e7f6ef;color:var(--g3);font-family:'Poppins';font-weight:600;font-size:13px;padding:8px 14px;border-radius:100px}
+
+  /* dores */
+  .pains{display:grid;gap:10px;margin-top:20px}
+  .pain{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow-sm)}
+  .pain .x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#fdeaea;display:grid;place-items:center;margin-top:1px}
+  .pain .x svg{width:14px;height:14px}
+  .pain b{font-family:'Poppins';font-size:14.5px;color:var(--ink)}
+  .pain span{display:block;font-size:13.3px;color:var(--muted);margin-top:2px}
+
+  /* registro card */
+  .regcard{max-width:340px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;gap:13px;align-items:center}
+  .regcard .ic{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;flex:0 0 auto}
+  .regcard b{font-family:'Poppins';font-size:14.5px;color:var(--ink);display:block}
+  .regcard span.d{font-size:12.3px;color:var(--muted)}
+  .regcard .ok{font-family:'Poppins';font-weight:800;color:var(--g3);font-size:20px;flex:0 0 auto}
+
+  /* phone / whatsapp */
+  .phonewrap{display:flex;justify-content:center;margin-top:24px}
+  .phone{width:270px;background:#0b1512;border-radius:36px;padding:10px;box-shadow:0 30px 60px -24px rgba(12,75,53,.6),inset 0 0 0 2px #26332e;position:relative}
+  .phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:84px;height:6px;background:#26332e;border-radius:10px;z-index:3}
+  .screen{background:#E6DED3;border-radius:28px;overflow:hidden}
+  .wa-top{background:var(--g2);color:#fff;display:flex;align-items:center;gap:10px;padding:16px 14px 11px}
+  .wa-top .a{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
+  .wa-top b{font-family:'Poppins';font-weight:600;font-size:14.5px;display:block;line-height:1.1}
+  .wa-top small{font-size:11px;opacity:.9}
+  .wa-body{padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px;background-image:radial-gradient(rgba(20,166,115,.06) 1px,transparent 1px);background-size:16px 16px}
+  .bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+  .bub .t{display:block;font-size:9.5px;color:#8a978f;text-align:right;margin-top:3px}
+  .me{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:4px}
+  .ze{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+  .ze .nm{font-family:'Poppins';font-weight:700;font-size:10.5px;color:var(--g3);display:block;margin-bottom:1px}
+
+  /* features */
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  @media(max-width:460px){.feats{grid-template-columns:1fr}}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow-sm)}
+  .feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,var(--g1),var(--g3))}
+  .feat .ic.o{background:linear-gradient(135deg,#ffc266,var(--orange-d))}
+  .feat .ic svg{width:25px;height:25px}
+  .feat h3{font-size:15.5px;font-weight:700;color:var(--ink)}
+  .feat p{font-size:13.4px;color:var(--muted);margin-top:6px}
+  .feat .plus{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--g3);font-family:'Poppins';background:#e7f6ef;padding:3px 9px;border-radius:100px}
+
+  /* bonus band */
+  .bonus{background:radial-gradient(120% 90% at 85% 0%, rgba(28,189,132,.16), transparent 55%),linear-gradient(160deg,#ecfaf4,#ffffff);border:1px solid #cfeede;border-radius:28px;padding:28px 22px;box-shadow:var(--shadow);margin-top:6px}
+  .bonus .tag{background:#d8f3e7;color:var(--g3)}
+  .bonus h2{font-size:clamp(23px,6vw,30px);font-weight:800;margin-top:14px;color:var(--gink)}
+  .bonus .lead{color:#4f6b5f}
+  .zlist{display:grid;gap:9px;margin-top:20px}
+  .zrow{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--ink)}
+  .zrow .c{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--g2);display:grid;place-items:center;margin-top:1px}
+  .zrow .c svg{width:13px;height:13px}
+  .zrow b{font-weight:700}
+
+  /* price */
+  .price{background:var(--gink);color:#fff;border-radius:26px;padding:28px 24px;margin-top:20px;text-align:center;box-shadow:var(--shadow)}
+  .price .tag{background:rgba(255,255,255,.14);color:#fff}
+  .price .big{font-family:'Poppins';font-weight:800;font-size:46px;margin-top:16px;line-height:1}
+  .price .big small{font-size:17px;font-weight:600;opacity:.85}
+  .price .u{color:#FFD79A}
+  .price .min{margin-top:8px;font-size:14px;opacity:.82}
+  .price .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .price .row span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:100px;padding:7px 13px;font-size:12.5px;font-weight:600;font-family:'Poppins'}
+
+  /* steps */
+  .steps{margin-top:22px;position:relative}
+  .steps::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--orange));opacity:.35}
+  .step{display:flex;gap:16px;align-items:flex-start;padding:10px 0;position:relative}
+  .step .d{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--g2);display:grid;place-items:center;font-family:'Poppins';font-weight:800;color:var(--g3);font-size:17px;z-index:1;box-shadow:var(--shadow-sm)}
+  .step h3{font-size:16.5px;font-weight:700;margin-top:7px}
+  .step p{font-size:14px;color:var(--muted);margin-top:3px}
+
+  /* cta */
+  .cta{background:radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.16), transparent 55%),linear-gradient(160deg,var(--g2),var(--g3));color:#fff;border-radius:28px;padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
+  .cta .av{width:64px;height:64px;border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .cta h2{font-size:clamp(24px,6.4vw,32px);font-weight:800;margin-top:14px}
+  .cta p{opacity:.94;margin-top:12px;font-size:16px;max-width:34ch;margin-left:auto;margin-right:auto}
+  .btns{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Poppins';font-weight:700;font-size:16px;text-decoration:none;padding:15px 22px;border-radius:100px;transition:transform .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.wa{background:#fff;color:var(--g3)}
+  .btn.site{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+
+  footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:13px}
+  footer b{color:var(--g3);font-family:'Poppins'}
+  .heart{color:var(--orange-d)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <svg class="av" viewBox="0 0 400 400" aria-label="Zélia">
+        <defs><radialGradient id="hb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient><linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient></defs>
+        <rect width="400" height="400" fill="url(#hb)"/><circle cx="200" cy="212" r="150" fill="#fff" opacity=".06"/>
+        <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
+        <path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="url(#hh)"/>
+        <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
+        <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="176" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/>
+        <g fill="none" stroke="#0C4B35" stroke-width="4" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/><path d="M198 197 C200 194 200 194 202 197"/><path d="M156 195 L146 198"/><path d="M244 195 L254 198"/></g>
+        <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
+        <path d="M138 196 C132 150 158 108 200 108 C242 108 268 150 262 196 C258 178 250 160 236 152 C244 168 244 184 240 196 C236 176 224 158 200 158 C176 158 164 176 160 196 C156 184 156 168 164 152 C150 160 142 178 138 196 Z" fill="url(#hh)"/>
+      </svg>
+      <div><b>Zélia Ponto</b><small>Controle de ponto com reconhecimento facial</small></div>
+    </div>
+
+    <span class="tag">👋 Prazer, eu sou a Zélia</span>
+    <h1>O ponto da sua empresa, agora <span class="u">no automático</span>.</h1>
+    <p class="sub">Seus funcionários batem o ponto só olhando pro celular. Você acompanha tudo de onde estiver — e eu te aviso quando algo precisa de você.</p>
+
+    <div class="heroart">
+      <div class="ring">
+        <svg viewBox="0 0 400 400" aria-label="Zélia personagem">
+          <defs><radialGradient id="b2" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="55%" stop-color="#14A673"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient><linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4C382E"/><stop offset="100%" stop-color="#33241d"/></linearGradient></defs>
+          <rect width="400" height="400" fill="url(#b2)"/><circle cx="200" cy="212" r="150" fill="#fff" opacity=".06"/>
+          <path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M70 400 C74 340 118 316 160 308 L160 400 Z" fill="#eee7da"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/>
+          <path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="url(#h2)"/>
+          <path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><circle cx="140" cy="204" r="14" fill="#E7B490"/><circle cx="260" cy="204" r="14" fill="#E7B490"/>
+          <ellipse cx="164" cy="222" rx="16" ry="10" fill="#e79a8a" opacity=".35"/><ellipse cx="236" cy="222" rx="16" ry="10" fill="#e79a8a" opacity=".35"/>
+          <path d="M158 182 C168 174 186 174 194 180" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M206 180 C214 174 232 174 242 182" stroke="#4C382E" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="176" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8.5" ry="9.5" fill="#3a2a23"/><circle cx="179" cy="195" r="2.6" fill="#fff"/><circle cx="227" cy="195" r="2.6" fill="#fff"/>
+          <g fill="none" stroke="#0C4B35" stroke-width="4" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/><path d="M198 197 C200 194 200 194 202 197"/><path d="M156 195 L146 198"/><path d="M244 195 L254 198"/></g>
+          <path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M182 244 C192 252 208 252 218 244 C208 250 192 250 182 244 Z" fill="#fff"/>
+          <path d="M138 196 C132 150 158 108 200 108 C242 108 268 150 262 196 C258 178 250 160 236 152 C244 168 244 184 240 196 C236 176 224 158 200 158 C176 158 164 176 160 196 C156 184 156 168 164 152 C150 160 142 178 138 196 Z" fill="url(#h2)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">🤳 Reconhecimento facial</span>
+      <span class="pill">📱 iPhone e Android</span>
+      <span class="pill">📊 Painel + relatórios</span>
+    </div>
+  </div>
+</header>
+
+<!-- AS DORES -->
+<section class="block">
+  <div class="wrap reveal">
+    <span class="kicker">Soa familiar?</span>
+    <h2 class="sec">Controlar ponto cansa.</h2>
+    <p class="lead">Caderninho, planilha, folha assinada, um batendo o ponto do outro… e no fim do mês aquela dor de cabeça pra fechar as horas.</p>
+    <div class="pains">
+      <div class="pain">
+        <span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="#d8534f" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        <div><b>"Será que bateu mesmo?"</b><span>Um colega marca pelo outro e você não tem como provar.</span></div>
+      </div>
+      <div class="pain">
+        <span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="#d8534f" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        <div><b>Fechar o mês vira um perrengue</b><span>Somar horas na mão, faltas, extras… e torcer pra não errar.</span></div>
+      </div>
+      <div class="pain">
+        <span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="#d8534f" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        <div><b>Você só descobre o problema depois</b><span>Atraso, hora extra demais, falta — quando vê, já virou custo.</span></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:18px;color:var(--ink);font-weight:600">A Zélia resolve isso tudo — e cuida pra você só olhar. 👇</p>
+  </div>
+</section>
+
+<!-- O QUE É -->
+<section class="block" style="padding-top:8px">
+  <div class="wrap reveal">
+    <span class="kicker">O que é a Zélia</span>
+    <h2 class="sec">Um app de ponto completo. E uma secretária junto.</h2>
+    <div class="exp">
+      <div class="q">A <span class="hl">Zélia é um aplicativo de controle de ponto</span>. Seus funcionários batem o ponto por <b>reconhecimento facial</b>, no próprio celular ou num aparelho fixo na empresa. E <b>você gerencia tudo</b> num painel: quem chegou, atrasos, horas e o fechamento do mês.</div>
+      <p>E tem um <b>bônus</b>: além do app, você ganha a <b>Zélia no WhatsApp</b> — ela te avisa, resume o seu dia e responde quando você chama. Por isso ela não parece um sistema: <b>parece alguém cuidando da sua empresa.</b></p>
+      <div class="platline">
+        <span>📱 Baixa no iPhone e no Android</span>
+        <span>🔒 Dentro da LGPD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO BATE -->
+<section class="block" style="padding-top:8px">
+  <div class="wrap reveal">
+    <span class="kicker">O coração do app</span>
+    <h2 class="sec">O funcionário bate o ponto só olhando.</h2>
+    <p class="lead">Cadastra o rosto uma vez e pronto: bate entrada, almoço e saída olhando pra câmera. Nada de bater pelo colega, nada de digitar.</p>
+    <div class="regcard">
+      <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="11" r="2.2"/><path d="M8.3 16.2c.6-1.5 2-2.4 3.7-2.4s3.1.9 3.7 2.4"/></svg></div>
+      <div style="flex:1;min-width:0">
+        <b>João registrou a entrada</b>
+        <span class="d">🤳 rosto confere &nbsp;·&nbsp; 📍 na empresa &nbsp;·&nbsp; ⏰ 08:01</span>
+      </div>
+      <span class="ok">✓</span>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:14px;max-width:44ch;margin-left:auto;margin-right:auto">
+      🔒 A foto do rosto <b>não fica guardada</b> — vira um código protegido no aparelho. E se faltar internet, o ponto é salvo no celular e sincroniza sozinho depois.
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="block" style="background:linear-gradient(180deg,transparent,var(--cream2) 20%,var(--cream2) 80%,transparent);border-radius:30px">
+  <div class="wrap reveal">
+    <span class="kicker">Tudo que vem no pacote</span>
+    <h2 class="sec">O que você leva</h2>
+    <p class="lead">Um controle de ponto de verdade, sem equipamento caro, rodando no celular que o funcionário já tem.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="11" r="2.2"/><path d="M8.3 16.2c.6-1.5 2-2.4 3.7-2.4s3.1.9 3.7 2.4"/></svg></div>
+        <h3>Reconhecimento facial</h3>
+        <p>Bate o ponto olhando pra câmera. Anti-fraude e seguro — a foto não fica guardada.</p>
+        <span class="plus">tem selfie de reserva</span>
+      </div>
+      <div class="feat">
+        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>GPS com cerca virtual</h3>
+        <p>Se quiser, o ponto só vale dentro da empresa. Você marca o local e o raio no mapa.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M10.5 18h3"/></svg></div>
+        <h3>Ponto Fixo na empresa</h3>
+        <p>Um tablet no balcão onde todos batem só olhando. Pra quem não usa o celular no trabalho.</p>
+        <span class="plus">opcional</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg></div>
+        <h3>Seu painel de controle</h3>
+        <p>Visão do dia: quem chegou, faltou, atrasou ou tá em hora extra. Aprova ajustes e abonos.</p>
+      </div>
+      <div class="feat">
+        <div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>Fechamento pro contador</h3>
+        <p>No fim do mês sai o relatório de horas em PDF e CSV — pode ir automático pro seu contador.</p>
+        <span class="plus">banco de horas e extras</span>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg></div>
+        <h3>Funciona offline</h3>
+        <p>Sem internet? O funcionário bate o ponto mesmo assim — salva no celular e sobe sozinho.</p>
+      </div>
+    </div>
+    <div style="margin-top:14px;text-align:center;font-size:13.5px;color:var(--muted)">
+      E ainda: espelho de ponto, solicitação de ajuste/abono com atestado, e <b style="color:var(--g3)">zero equipamento caro</b> — tudo no celular.
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS: ZÉLIA NO WHATSAPP -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="bonus">
+      <span class="tag">🎁 De bônus pra você</span>
+      <h2>E você ainda ganha a Zélia no seu WhatsApp.</h2>
+      <p class="lead">Além de todo o app, você tem uma secretária no zap que fica de olho por você e responde quando você chama.</p>
+      <div class="phonewrap">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="wa-top">
+              <svg class="a" viewBox="0 0 400 400"><defs><radialGradient id="wb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient></defs><rect width="400" height="400" fill="url(#wb)"/><path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/><path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="#3a2a23"/><path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><g fill="none" stroke="#0C4B35" stroke-width="5" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/></g><ellipse cx="176" cy="198" rx="8" ry="9" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8" ry="9" fill="#3a2a23"/><path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+              <div><b>Zélia</b><small>online agora</small></div>
+            </div>
+            <div class="wa-body">
+              <div class="bub ze"><span class="nm">Zélia</span>Bom dia, Seu Jorge! ☀️ Já começou o movimento.<span class="t">08:00</span></div>
+              <div class="bub ze"><span class="nm">Zélia</span>📊 Resumo de ontem: 6 presentes, 1 atraso, todos dentro do local. 👍<span class="t">08:00</span></div>
+              <div class="bub ze" style="background:#fff7e8;border:1px solid #f3e0b8"><span class="nm" style="color:#e58f1c">Zélia · aviso</span>⚠️ O <b>Pedro</b> bateu o ponto <b>fora do raio</b> da empresa hoje. Quer que eu te mostre onde?<span class="t">08:12</span></div>
+              <div class="bub me">Mostra sim<span class="t">08:13</span></div>
+              <div class="bub ze"><span class="nm">Zélia</span>👉 E lembrando: a <b>Maria</b> faz aniversário sábado. Quer que eu te avise de novo na sexta?<span class="t">08:13</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="zlist">
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Avisa na hora:</b> atraso, batida fora do raio e acúmulo de hora extra.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Resume o dia</b> e manda o <b>fechamento do mês</b> no horário que você escolher.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Responde você:</b> é só perguntar ou pedir — "Zélia, avisa o contador que…" — e ela despacha.</div></div>
+        <div class="zrow"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Fica de olho na lei:</b> férias, descanso, feriado e a nova regra 5x2 — avisa antes de virar problema.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section class="block">
+  <div class="wrap reveal">
+    <span class="kicker">Quanto custa</span>
+    <h2 class="sec">Cabe no bolso de qualquer empresa.</h2>
+    <p class="lead">Sem equipamento, sem instalação, sem pegadinha. Você paga só pelos funcionários que tem.</p>
+    <div class="price">
+      <span class="tag">💵 Preço simples</span>
+      <div class="big"><span class="u">R$ 9,99</span><small> / funcionário / mês</small></div>
+      <div class="min">Com mínimo de <b>R$ 49/mês</b> — menos que um café por dia.</div>
+      <div class="row">
+        <span>Sem equipamento</span>
+        <span>Cancela quando quiser</span>
+        <span>Sem multa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO COMEÇAR -->
+<section class="block">
+  <div class="wrap reveal">
+    <span class="kicker">É rápido</span>
+    <h2 class="sec">Como começar</h2>
+    <div class="steps">
+      <div class="step"><div class="d">1</div><div><h3>Você testa de graça</h3><p>A gente libera a Zélia pra você experimentar sem pagar nada. Sem cartão, sem compromisso.</p></div></div>
+      <div class="step"><div class="d">2</div><div><h3>Os funcionários baixam o app</h3><p>No iPhone ou Android. Cada um cadastra o rosto uma vez — leva um minuto.</p></div></div>
+      <div class="step"><div class="d">3</div><div><h3>Todo mundo bate o ponto</h3><p>Só olhando pra câmera. E você já vê tudo no painel e no WhatsApp, em tempo real.</p></div></div>
+      <div class="step"><div class="d">4</div><div><h3>No fim do mês, fechamento pronto</h3><p>Horas somadas, relatório pro contador. Gostou? Assina e segue — cancela quando quiser.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block">
+  <div class="wrap reveal">
+    <div class="cta">
+      <svg class="av" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="cb" cx="35%" cy="22%" r="90%"><stop offset="0%" stop-color="#1cbd84"/><stop offset="100%" stop-color="#0f8a5f"/></radialGradient></defs><rect width="400" height="400" fill="url(#cb)"/><path d="M70 400 C70 322 128 300 200 300 C272 300 330 322 330 400 Z" fill="#FBF7F0"/><path d="M175 305 L200 340 L225 305 L214 300 L200 322 L186 300 Z" fill="#F6A93B"/><path d="M178 262 C178 300 222 300 222 262 L222 236 L178 236 Z" fill="#D69E77"/><path d="M110 214 C104 128 150 70 200 70 C250 70 296 128 290 214 C286 268 276 300 262 322 C270 250 262 210 246 196 C250 176 240 150 200 150 C160 150 150 176 154 196 C138 210 130 250 138 322 C124 300 114 268 110 214 Z" fill="#3a2a23"/><path d="M138 196 C138 150 162 122 200 122 C238 122 262 150 262 196 C262 244 236 276 200 276 C164 276 138 244 138 196 Z" fill="#E7B490"/><g fill="none" stroke="#0C4B35" stroke-width="5" opacity=".9"><rect x="156" y="184" width="42" height="30" rx="13"/><rect x="202" y="184" width="42" height="30" rx="13"/></g><ellipse cx="176" cy="198" rx="8" ry="9" fill="#3a2a23"/><ellipse cx="224" cy="198" rx="8" ry="9" fill="#3a2a23"/><path d="M176 240 C190 256 210 256 224 240" stroke="#a85a4a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+      <h2>Quer ver a Zélia na sua empresa?</h2>
+      <p>Me chama no WhatsApp que eu libero seu teste grátis na hora e te ajudo a começar. Sem complicação.</p>
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/5571992123439?text=Oi!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Z%C3%A9lia%20e%20quero%20testar%20na%20minha%20empresa%20%F0%9F%98%8A" target="_blank" rel="noopener">💬 Quero testar grátis</a>
+        <a class="btn site" href="https://zeliaponto.com.br" target="_blank" rel="noopener">🌐 Ver o site da Zélia</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Zélia Ponto</b> — controle de ponto por reconhecimento facial, no iPhone e no Android.<br>
+  Feito com <span class="heart">♥</span> pra quem cuida do próprio negócio.
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
