@@ -29,7 +29,12 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
 function openModal(html){ $("modal").innerHTML = html; $("modal-bg").classList.add("show"); }
 function closeModal(){ $("modal-bg").classList.remove("show"); }
-$("modal-bg").addEventListener("click", e => { if (e.target === $("modal-bg")) closeModal(); });
+$("modal-bg").addEventListener("click", e => {
+  if (e.target !== $("modal-bg")) return;                 // só reage ao clique no fundo escuro
+  // Não fecha (nem apaga o que foi digitado) se o modal tiver campos pra preencher — evita perder o cadastro ao clicar fora sem querer.
+  if ($("modal").querySelector("input, textarea, select")) return;
+  closeModal();
+});
 
 function togglePw(btn){
   const inp = btn.parentNode.querySelector("input");
@@ -363,7 +368,7 @@ function abrirFicha(id){
     <div class="field"><label>WhatsApp <span class="muted">(pra Zélia falar com ele)</span></label>${phoneFieldHTML('e-wa', f.whatsapp||'')}</div>
     <div class="grid2">
       <div class="field"><label>Cargo / função</label><input id="e-cargo" class="txt" maxlength="60" value="${esc(f.cargo||'')}" placeholder="Ex.: Vendedor(a)"></div>
-      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Vendas"></div>
+      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Loja"></div>
       <div class="field"><label>Matrícula</label><input id="e-matricula" class="txt" maxlength="40" value="${esc(f.matricula||'')}"></div>
       <div class="field"><label>PIS / NIS</label><input id="e-pis" class="txt" inputmode="numeric" maxlength="20" value="${esc(f.pis_nis||'')}"></div>
       <div class="field"><label>Tipo de contrato <span class="muted">(Sentinela)</span></label><select id="e-contrato" class="txt">
@@ -570,8 +575,7 @@ async function salvarConfigDia(){
 /* ---------- LOCAIS ---------- */
 let LOCAIS = [], LF = null, MAP = null, CIRCLE = null;
 function formatRaio(m){ m = Math.round(m); return m < 1000 ? `${m} m` : `${(m/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})} km`; }
-// Espelha EXATAMENTE a mensagem do backend (geofence_seq.js): com nome mostra "Registre na X.", sem nome omite.
-const fraseRecusa = nome => `Você está fora da área de trabalho.${nome ? ` Registre na ${nome}.` : ""} Aproxime-se do local para registrar o ponto.`;
+const fraseRecusa = nome => `Você está fora da área de trabalho. Registre na ${nome || "{nome}"}. Aproxime-se do local para registrar o ponto.`;
 
 function irLocais(){ go("s-locais"); carregarLocais(); }
 function voltarLocais(){ go("s-locais"); carregarLocais(); }
@@ -618,23 +622,12 @@ function initMap(){
     MAP = L.map("map", { zoomControl:true });
     const ruas = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       { maxZoom:19, attribution:"© OpenStreetMap" });
-    // Mapbox satélite + nomes (satellite-streets): imagem de alta qualidade com ruas/lugares escritos.
-    // token público do Mapbox (pk.) — montado em pedaços só pra não tropeçar no scanner do GitHub.
-    // A proteção REAL é a restrição por URL no painel do Mapbox (zeliaponto.com.br).
-    const MBTOKEN = ["pk.eyJ1IjoibHVpemFvcmV5Iiwi","YSI6ImNteDZyN3FxbzBs","Nm8yenE3bXAxM2NpZXoifQ",".jRe13sVytvrO8XwRxycN4Q"].join("");
-    const mbSat = L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=" + MBTOKEN,
-      { maxZoom:22, tileSize:512, zoomOffset:-1, attribution:"© Mapbox © OpenStreetMap" });
-    // Esri como alternativa de comparação: satélite + camadas de nomes transparentes
     const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { maxZoom:19, attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics" });
-    const vias = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
-    const lugares = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom:19 });
-    const esriHib = L.layerGroup([sat, vias, lugares]);
-    mbSat.addTo(MAP); // default: Mapbox (satélite + nomes, alta qualidade)
-    L.control.layers({ "Satélite (Mapbox)": mbSat, "Satélite (Esri)": esriHib, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
+    sat.addTo(MAP); // default: satélite (o dono reconhece o telhado da loja)
+    L.control.layers({ "Satélite": sat, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
     CIRCLE = L.circle([0,0], { radius:200, color:"#FF7A3C", fillColor:"#FF7A3C", fillOpacity:.14, weight:3 }).addTo(MAP);
     // modelo pino-central: o local é SEMPRE o centro do mapa; arrastar o mapa reposiciona.
-    MAP.on("movestart", () => { if (typeof fecharBusca === "function") fecharBusca(); });
     MAP.on("move", () => { if (CIRCLE) CIRCLE.setLatLng(MAP.getCenter()); });
     MAP.on("moveend", () => { if (!LF) return; const c = MAP.getCenter(); LF.lat = c.lat; LF.lon = c.lng; });
     // garante que os tiles carreguem assim que o container ganha tamanho real (evita mapa cinza)
@@ -676,89 +669,26 @@ function usarMinhaLocalizacao(){
     setPino(p.coords.latitude, p.coords.longitude, 17);
   }, () => toast("Não consegui pegar o GPS."), { enableHighAccuracy:true, timeout:12000 });
 }
-// Busca de endereço via Nominatim (OpenStreetMap) — grátis, sem chave, só leitura.
-// Autocomplete: mostra várias opções pra escolher, e prioriza o que está perto da região do mapa.
-let BUSCA_T = null, BUSCA_ARR = [], BUSCA_SEQ = 0;
-
-function urlBusca(q, limit){
-  let u = "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=" + limit +
-          "&countrycodes=br&accept-language=pt-BR&q=" + encodeURIComponent(q);
-  // viewbox = região que o mapa já mostra → o Nominatim dá preferência (sem travar) ao que está perto.
-  try {
-    if (MAP){ const b = MAP.getBounds();
-      u += "&viewbox=" + [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(n=>n.toFixed(5)).join(",") + "&bounded=0";
-    }
-  } catch(e){}
-  return u;
-}
-// Monta o rótulo bonito: linha 1 = rua+número (ou bairro/cidade), linha 2 = resto.
-function rotuloEndereco(hit){
-  const a = hit.address || {};
-  const rua = a.road || a.pedestrian || a.cycleway || a.footway || "";
-  const num = a.house_number ? ", " + a.house_number : "";
-  const bairro = a.suburb || a.neighbourhood || a.quarter || a.village || "";
-  const cidade = a.city || a.town || a.municipality || "";
-  const uf = a.state_code || a.state || "";
-  let main = rua ? (rua + num) : (bairro || cidade || (hit.name || (hit.display_name||"").split(",")[0]));
-  const subParts = [];
-  if (rua && bairro) subParts.push(bairro);
-  if (cidade) subParts.push(cidade);
-  if (uf) subParts.push(uf);
-  let sub = subParts.join(" · ");
-  if (!sub) sub = (hit.display_name||"").split(",").slice(1,4).join(",").trim();
-  return { main, sub };
-}
-function fecharBusca(){
-  const box = $("lf-busca-res"); if (box){ box.hidden = true; box.innerHTML = ""; }
-}
-function renderBusca(arr){
-  const box = $("lf-busca-res"); if (!box) return;
-  BUSCA_ARR = arr || [];
-  if (!BUSCA_ARR.length){ box.innerHTML = `<div class="bres-msg">Nada encontrado. Tente rua + cidade (ex.: "Rua Chile, Salvador").</div>`; box.hidden = false; return; }
-  box.innerHTML = BUSCA_ARR.map((h,i)=>{ const r = rotuloEndereco(h);
-    return `<button type="button" onmousedown="event.preventDefault()" onclick="escolherEndereco(${i})">`
-         + `<div class="bres-main">${esc(r.main)}</div>` + (r.sub ? `<div class="bres-sub">${esc(r.sub)}</div>` : ``)
-         + `</button>`; }).join("");
-  box.hidden = false;
-}
-async function fetchBusca(q, limit){
-  const r = await fetch(urlBusca(q, limit), { headers: { "Accept": "application/json" } });
-  const arr = await r.json();
-  return Array.isArray(arr) ? arr : [];
-}
-// Autocomplete enquanto digita (com debounce — não martela o serviço).
-function buscaSugerir(){
-  const q = ($("lf-busca").value || "").trim();
-  if (BUSCA_T) clearTimeout(BUSCA_T);
-  if (q.length < 4){ fecharBusca(); return; }
-  const box = $("lf-busca-res");
-  if (box){ box.innerHTML = `<div class="bres-msg">Procurando…</div>`; box.hidden = false; }
-  const seq = ++BUSCA_SEQ;
-  BUSCA_T = setTimeout(async () => {
-    try { const arr = await fetchBusca(q, 6); if (seq === BUSCA_SEQ) renderBusca(arr); }
-    catch(e){ if (seq === BUSCA_SEQ && box){ box.innerHTML = `<div class="bres-msg">Sem conexão pra buscar agora.</div>`; } }
-  }, 420);
-}
-function escolherEndereco(i){
-  const hit = BUSCA_ARR[i]; if (!hit) return;
-  fecharBusca();
-  setPino(parseFloat(hit.lat), parseFloat(hit.lon), 17);
-  const r = rotuloEndereco(hit);
-  toast("📍 " + r.main + " — arraste o mapa se precisar afinar.");
-}
-// Botão "Buscar" / Enter: pega a 1ª sugestão já listada, ou busca na hora se ainda não há lista.
+// Busca por nome (cidade/bairro/endereço) via Nominatim (OpenStreetMap) — grátis, sem chave, só leitura.
 async function buscarEndereco(){
   const q = ($("lf-busca").value || "").trim();
   if (q.length < 3){ toast("Digite ao menos 3 letras."); return; }
-  if (BUSCA_ARR.length){ escolherEndereco(0); return; }
   const btn = $("lf-busca-btn"); if (btn) btn.disabled = true;
+  toast("Buscando endereço…");
   try {
-    const arr = await fetchBusca(q, 6);
-    if (!arr.length){ toast("Não encontrei esse endereço. Tente rua + cidade."); return; }
-    if (arr.length === 1){ BUSCA_ARR = arr; escolherEndereco(0); }
-    else renderBusca(arr);
-  } catch(e){ toast("Não consegui buscar agora. Confira a internet e tente de novo."); }
-  finally { if (btn) btn.disabled = false; }
+    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=0&countrycodes=br&accept-language=pt-BR&q=" + encodeURIComponent(q);
+    const r = await fetch(url, { headers: { "Accept": "application/json" } });
+    const arr = await r.json();
+    if (!Array.isArray(arr) || !arr.length){ toast("Não encontrei esse endereço. Tente ser mais específico (cidade + rua)."); return; }
+    const hit = arr[0];
+    setPino(parseFloat(hit.lat), parseFloat(hit.lon), 16);
+    const nome = hit.display_name ? hit.display_name.split(",").slice(0, 3).join(",") : "Local encontrado";
+    toast("📍 " + nome + " — ajuste o pino se precisar.");
+  } catch (e) {
+    toast("Não consegui buscar agora. Confira a internet e tente de novo.");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 function abrirColarCoord(){
   const lat0 = (LF && LF.lat != null) ? (+LF.lat).toFixed(6) : "";
@@ -1030,7 +960,6 @@ function phoneValido(idp){ // avisos amigáveis, trava só o que é claramente i
   return { ok:true, canonical: pais+local };
 }
 let CFGc = [], JOR3 = null, HORF = null;
-function toggleContadorCanal(){ const d = parseInt((($("cfg-ct-dia")||{}).value) || "0", 10); const w = $("cfg-ct-canal-wrap"); if (w) w.style.display = d > 0 ? "" : "none"; }
 async function carregarConfig(){
   $("cfg-loading").style.display = "block"; $("cfg-form").style.display = "none"; $("cfg-err").textContent = "";
   let d; try { d = await apiGet(EP.configLer); } catch(e){ return; }
@@ -1045,12 +974,6 @@ async function carregarConfig(){
   $("cfg-ct-esc").value = ct.escritorio || "";
   $("cfg-ct-email").value = ct.email || "";
   $("cfg-ct-wa").innerHTML = phoneFieldHTML('ctwa', ct.whatsapp || "");
-  // envio automático do fechamento pro contador: dia do mês + canal
-  const diaSel = $("cfg-ct-dia");
-  if (diaSel && diaSel.options.length <= 1){ for (let dd=1; dd<=28; dd++){ const o=document.createElement("option"); o.value=String(dd); o.textContent="Todo dia "+dd+" do mês"; diaSel.appendChild(o); } }
-  if (diaSel) diaSel.value = String(ct.envio_dia || 0);
-  $("cfg-ct-canal").value = ct.envio_canal || "email";
-  toggleContadorCanal();
   HORF = horarioToUI(CFG.horario_funcionamento); renderHorario();
   $("cfg-semloc").checked = CFG.permitir_sem_localizacao !== false;
   $("cfg-fora").checked = CFG.alerta_fora_raio !== false;
@@ -1162,14 +1085,7 @@ async function salvarConfig(){
   if (!ctWa.ok){ err.textContent = "WhatsApp do contador: " + ctWa.msg; return; }
   const ctEmail = $("cfg-ct-email").value.trim();
   if (ctEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctEmail)){ err.textContent = "E-mail do contador inválido."; return; }
-  const ctWaCanon = ctWa.canonical || "";
-  const envioDia = parseInt($("cfg-ct-dia").value, 10) || 0;
-  const envioCanal = $("cfg-ct-canal").value || "email";
-  if (envioDia > 0){
-    if ((envioCanal === "email" || envioCanal === "ambos") && !ctEmail){ err.textContent = "Pra enviar o fechamento por e-mail, cadastre o e-mail do contador."; return; }
-    if ((envioCanal === "whatsapp" || envioCanal === "ambos") && !ctWaCanon){ err.textContent = "Pra enviar o fechamento por WhatsApp, cadastre o WhatsApp do contador."; return; }
-  }
-  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWaCanon, envio_dia: envioDia, envio_canal: envioCanal };
+  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWa.canonical || "" };
   const tol = parseInt($("cfg-tol").value, 10);
   const extraH = parseFloat($("cfg-extra").value);
   const payload = {
