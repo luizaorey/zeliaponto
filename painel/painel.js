@@ -60,6 +60,34 @@ function cpfValido(c){ c = soDig(c);
   const dv = (base, p) => { let s = 0; for (let i = 0; i < base.length; i++) s += (+base[i]) * (p - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
   return dv(c.slice(0, 9), 10) === (+c[9]) && dv(c.slice(0, 10), 11) === (+c[10]); }
 
+/* ---------- Dinheiro (máscara R$ que formata enquanto digita) ---------- */
+// Os dígitos digitados são tratados como centavos: 1,6,2,1,0,0 -> "R$ 1.621,00"
+function moedaMascara(v){
+  let d = String(v == null ? "" : v).replace(/\D/g, "");   // só dígitos = centavos
+  d = d.replace(/^0+(?=\d)/, "");                           // tira zeros à esquerda
+  if (!d) return "";
+  while (d.length < 3) d = "0" + d;                         // garante ao menos 0,0X
+  const cent = d.slice(-2);
+  const reais = d.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return "R$ " + reais + "," + cent;
+}
+// "R$ 1.621,00" -> "1621.00" (string pro backend); vazio -> "" (vira null no banco)
+function moedaParaNumero(v){
+  const d = String(v == null ? "" : v).replace(/\D/g, "");
+  return d ? (parseInt(d, 10) / 100).toFixed(2) : "";
+}
+// número salvo (1621 / "1621.00") -> "R$ 1.621,00" pra pré-preencher a edição
+function numeroParaMoeda(n){
+  if (n === null || n === undefined || n === "") return "";
+  const num = Number(n); if (isNaN(num)) return "";
+  return moedaMascara(String(Math.round(num * 100)));
+}
+// liga a máscara num input de salário (formata a cada tecla)
+function ligarMascaraMoeda(id){
+  const el = $(id); if (!el) return;
+  el.addEventListener("input", () => { el.value = moedaMascara(el.value); });
+}
+
 /* ---------- fetch autenticado (trata 401) ---------- */
 async function apiGet(url){
   let r, d;
@@ -258,7 +286,7 @@ function abrirCadastro(){
     <div class="field"><label>WhatsApp <span class="muted">(pra Zélia falar com ele)</span></label>${phoneFieldHTML('c-wa','')}</div>
     <div class="field"><label>Data de admissão</label><input id="c-adm" class="txt" type="date"></div>
     <div class="field"><label>Sexo <span class="muted">(a Zélia usa em orientações trabalhistas)</span></label><select id="c-sexo" class="txt"><option value="">—</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option></select></div>
-    <div class="field"><label>Salário mensal (R$) <span class="muted">(a Zélia usa pra estimar rescisão)</span></label><input id="c-salario" class="txt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 1800.00"></div>
+    <div class="field"><label>Salário mensal <span class="muted">(a Zélia usa pra estimar rescisão)</span></label><input id="c-salario" class="txt" type="text" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00"></div>
     <div class="jorn-block">
       <label class="lbl-sm" style="display:block;font-weight:700;margin-bottom:2px"><b>Jornada do funcionário</b> <span class="req">*</span> <span class="muted">(dias e horários — obrigatório)</span></label>
       ${jornadaBlockHTML('c-', jornadaSimplesFromObj(null))}
@@ -276,6 +304,7 @@ function abrirCadastro(){
       <button class="btn" id="c-salvar" onclick="salvarFuncionario()">Cadastrar</button></div>`);
   const cpf = $("c-cpf");
   cpf.addEventListener("input", () => { cpf.value = mascaraCpf(cpf.value); });
+  ligarMascaraMoeda("c-salario");
   setTimeout(() => $("c-nome").focus(), 50);
 }
 async function salvarFuncionario(){
@@ -294,7 +323,7 @@ async function salvarFuncionario(){
   const tipo_contrato = $("c-contrato") ? $("c-contrato").value : "";
   const data_nascimento = $("c-nasc") ? $("c-nasc").value : "";
   const sexo = $("c-sexo") ? $("c-sexo").value : "";
-  const salario = $("c-salario") ? $("c-salario").value : "";
+  const salario = $("c-salario") ? moedaParaNumero($("c-salario").value) : "";
   const jb = jornadaBuild('c-');
   if (jb.error){ err.textContent = jb.error; return; }
   const carga = jb.carga_min;
@@ -376,7 +405,7 @@ function abrirFicha(id){
       <div class="field"><label>Data de admissão</label><input id="e-adm" class="txt" type="date" value="${esc(f.data_admissao||'')}"></div>
       <div class="field"><label>Data de nascimento</label><input id="e-nasc" class="txt" type="date" value="${esc(f.data_nascimento||'')}"></div>
       <div class="field"><label>Sexo <span class="muted">(orientações trabalhistas)</span></label><select id="e-sexo" class="txt">${opt("","—",f.sexo)}${opt("feminino","Feminino",f.sexo)}${opt("masculino","Masculino",f.sexo)}</select></div>
-      <div class="field"><label>Salário mensal (R$) <span class="muted">(estimar rescisão)</span></label><input id="e-salario" class="txt" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(f.salario||'')}" placeholder="Ex.: 1800.00"></div>
+      <div class="field"><label>Salário mensal <span class="muted">(estimar rescisão)</span></label><input id="e-salario" class="txt" type="text" inputmode="numeric" autocomplete="off" value="${esc(numeroParaMoeda(f.salario))}" placeholder="R$ 0,00"></div>
     </div>
     <div class="jorn-block">
       <label class="lbl-sm" style="display:block;font-weight:700;margin-bottom:2px"><b>Jornada do funcionário</b> <span class="req">*</span> <span class="muted">(dias e horários — obrigatório)</span></label>
@@ -387,6 +416,7 @@ function abrirFicha(id){
     <div class="modal-acts"><button class="btn ghost" onclick="closeModal()">Cancelar</button>
       <button class="btn" id="e-salvar" onclick="salvarEdicao('${f.id}')">Salvar</button></div>`);
   const cpf = $("e-cpf"); cpf.addEventListener("input", () => { cpf.value = mascaraCpf(cpf.value); });
+  ligarMascaraMoeda("e-salario");
 }
 async function salvarEdicao(id){
   const err = $("e-err"); err.textContent = "";
@@ -406,7 +436,7 @@ async function salvarEdicao(id){
     matricula: $("e-matricula").value.trim(), pis_nis: soDig($("e-pis").value),
     tipo_contrato: $("e-contrato").value, data_admissao: $("e-adm").value, data_nascimento: $("e-nasc").value,
     sexo: $("e-sexo") ? $("e-sexo").value : "",
-    salario: $("e-salario") ? $("e-salario").value : "",
+    salario: $("e-salario") ? moedaParaNumero($("e-salario").value) : "",
     carga_horaria_minutos: carga, jornada, ativo: $("e-status").value === "ativo",
   };
   $("e-salvar").disabled = true;
