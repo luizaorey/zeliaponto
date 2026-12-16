@@ -397,7 +397,7 @@ function abrirFicha(id){
     <div class="field"><label>WhatsApp <span class="muted">(pra Zélia falar com ele)</span></label>${phoneFieldHTML('e-wa', f.whatsapp||'')}</div>
     <div class="grid2">
       <div class="field"><label>Cargo / função</label><input id="e-cargo" class="txt" maxlength="60" value="${esc(f.cargo||'')}" placeholder="Ex.: Vendedor(a)"></div>
-      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Loja"></div>
+      <div class="field"><label>Setor / departamento</label><input id="e-setor" class="txt" maxlength="60" value="${esc(f.setor||'')}" placeholder="Ex.: Vendas"></div>
       <div class="field"><label>Matrícula</label><input id="e-matricula" class="txt" maxlength="40" value="${esc(f.matricula||'')}"></div>
       <div class="field"><label>PIS / NIS</label><input id="e-pis" class="txt" inputmode="numeric" maxlength="20" value="${esc(f.pis_nis||'')}"></div>
       <div class="field"><label>Tipo de contrato <span class="muted">(Sentinela)</span></label><select id="e-contrato" class="txt">
@@ -654,7 +654,7 @@ function initMap(){
       { maxZoom:19, attribution:"© OpenStreetMap" });
     const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { maxZoom:19, attribution:"Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics" });
-    sat.addTo(MAP); // default: satélite (o dono reconhece o telhado da loja)
+    sat.addTo(MAP); // default: satélite (o dono reconhece o telhado da empresa)
     L.control.layers({ "Satélite": sat, "Mapa": ruas }, null, { position:"topright", collapsed:false }).addTo(MAP);
     CIRCLE = L.circle([0,0], { radius:200, color:"#FF7A3C", fillColor:"#FF7A3C", fillOpacity:.14, weight:3 }).addTo(MAP);
     // modelo pino-central: o local é SEMPRE o centro do mapa; arrastar o mapa reposiciona.
@@ -1061,7 +1061,7 @@ function renderJornada(){
     </div>`; };
   $("cfg-jornada").innerHTML = row("uteis","Dias úteis (seg–sex)") + row("sab","Sábado") + row("dom","Domingo");
 }
-/* ---- Horário de funcionamento da loja (seg-sex, sábado, domingo) + carga calculada ---- */
+/* ---- Horário de funcionamento da empresa (seg-sex, sábado, domingo) + carga calculada ---- */
 function horarioToUI(h){
   const base = h && typeof h === "object";
   const g = (k,dde,date,dalm,dabre) => { const x = (base && h[k]) || {}; return {
