@@ -185,6 +185,102 @@
   footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:13px}
   footer b{color:var(--g3);font-family:'Poppins'}
   .heart{color:var(--orange-d)}
+
+  /* ======= TELAS DO APP (mockups do funcionário) ======= */
+  .shots{display:flex;gap:18px;overflow-x:auto;padding:24px 20px 8px;margin:14px -20px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  @media(min-width:720px){.shots{justify-content:center;overflow-x:visible;margin:14px 0 0;padding:24px 0 8px;flex-wrap:wrap}}
+  .shot{flex:0 0 auto;width:206px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+  .ph{width:206px;background:#0b1512;border-radius:34px;padding:8px;position:relative;box-shadow:0 26px 54px -24px rgba(12,75,53,.6),inset 0 0 0 2px #26332e}
+  .ph .nt{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:62px;height:5px;background:#26332e;border-radius:10px;z-index:5}
+  .scn{height:426px;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .shot .cap{font-family:'Poppins';font-weight:600;font-size:13px;color:var(--gink);margin-top:15px;text-align:center}
+  .shot .cap small{display:block;font-family:'Inter';font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .swipehint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px}
+  @media(min-width:720px){.swipehint{display:none}}
+
+  /* home / bater ponto */
+  .scn-home{background:radial-gradient(120% 80% at 15% 0%,#e6f5ee,#eef4f0 45%,#e9f2ec);padding:24px 15px 14px}
+  .az{display:flex;align-items:center;justify-content:space-between}
+  .az .zb{display:flex;align-items:center;gap:7px}
+  .az .zb i.d{width:19px;height:19px;border-radius:50%;background:conic-gradient(from 0deg,#14A673,#25D366,#14A673)}
+  .az .zb b{font-family:'Poppins';font-weight:700;font-size:15px;color:#0C4B35}
+  .az .zb b em{color:#F6A93B;font-style:normal}
+  .az .av{width:23px;height:23px;border-radius:50%;background:#cdd8d2}
+  .gr{font-family:'Poppins';font-weight:600;font-size:13px;color:#0C4B35;margin-top:14px}
+  .gr small{display:block;font-family:'Inter';font-weight:500;font-size:10px;color:#6B7B74;margin-top:1px}
+  .clk{text-align:center;margin-top:8px}
+  .clk .t{font-family:'Poppins';font-weight:600;font-size:38px;color:#0C4B35;line-height:1;letter-spacing:-.02em}
+  .clk .sp{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-family:'Inter';font-weight:700;font-size:9.5px;padding:5px 11px;border-radius:999px;background:#E6F5EE;color:#0f7a52}
+  .big{display:flex;flex-direction:column;align-items:center;margin-top:12px}
+  .big .btn{width:114px;height:114px;border-radius:50%;position:relative;display:grid;place-items:center}
+  .big .btn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2.5px dashed #14A673;opacity:.5}
+  .big .core{width:102px;height:102px;border-radius:50%;border:5px solid #fff;background:radial-gradient(120% 120% at 30% 20%,#1cc188,#14A673 60%,#0f8a5f);box-shadow:0 14px 30px -12px rgba(20,166,115,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+  .big .core svg{width:32px;height:32px;stroke:#fff}
+  .big .core b{font-family:'Poppins';font-weight:600;font-size:12px;margin-top:3px}
+  .big .loc{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#3a4a43;font-weight:600;margin-top:9px}
+  .big .loc svg{width:12px;height:12px;stroke:#14A673}
+  .jc{background:#fff;border:1px solid #E7ECE9;border-radius:15px;padding:12px 11px 13px;margin-top:13px;box-shadow:0 10px 22px -16px rgba(12,75,53,.4)}
+  .jch{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .jch b{font-family:'Poppins';font-weight:600;font-size:11px;color:#0C4B35}
+  .jch span{font-family:'Inter';font-size:9px;font-weight:700;color:#0f7a52;background:#E6F5EE;padding:3px 8px;border-radius:999px}
+  .trk{position:relative;display:flex}
+  .trk::before{content:"";position:absolute;left:12.5%;right:12.5%;top:14px;height:3px;background:#E2E9E5;border-radius:2px}
+  .trk .fl{position:absolute;left:12.5%;top:14px;height:3px;background:#14A673;border-radius:2px}
+  .stp{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .stp .c{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #E2E9E5;display:grid;place-items:center;color:#9fb0a8}
+  .stp .c svg{width:14px;height:14px}
+  .stp.done .c{background:#14A673;border-color:#14A673;color:#fff}
+  .stp.done .c svg{stroke:#fff}
+  .stp.now .c{background:#fff;border:2.5px solid #14A673;color:#14A673;box-shadow:0 0 0 4px #E6F5EE}
+  .stp.now .c svg{stroke:#14A673}
+  .stp .l{font-family:'Inter';font-size:8.5px;font-weight:700;color:#7a8a83}
+  .stp.done .l,.stp.now .l{color:#0C4B35}
+  .stp .tm{font-family:'Inter';font-size:9px;font-weight:800;color:#48564f}
+  .stp .tm.e{color:#c3ccc7}
+
+  /* camera facial */
+  .scn-cam{background:#0c1512;align-items:center;padding:16px 14px}
+  .ct{width:100%;display:flex;align-items:center;justify-content:space-between;color:#fff}
+  .ct .ci{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}
+  .ct .ci svg{width:15px;height:15px;stroke:#fff}
+  .ct b{font-family:'Poppins';font-weight:600;font-size:13.5px}
+  .cinst{color:#fff;font-family:'Poppins';font-weight:600;font-size:12px;text-align:center;margin-top:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .cfr{position:relative;width:150px;height:186px;margin:auto 0}
+  .cfr i{position:absolute;width:30px;height:30px;border:3px solid #F6A93B}
+  .cfr i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+  .cfr i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+  .cfr i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 8px}
+  .cfr i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 8px 0}
+  .cfr .face{position:absolute;inset:0;display:grid;place-items:center;opacity:.4}
+  .cfr .face svg{width:84px;height:84px;stroke:#cfe6db}
+  .cbtn{width:100%;background:#fff;color:#0C4B35;font-family:'Poppins';font-weight:600;font-size:13px;border-radius:12px;padding:12px;text-align:center}
+  .clink{color:#fff;font-size:10.5px;text-decoration:underline;margin-top:9px;text-align:center}
+
+  /* sucesso */
+  .scn-ok{background:linear-gradient(170deg,#17b07d,#14A673 45%,#0f8a5f);color:#fff;align-items:center;justify-content:center;text-align:center;padding:20px}
+  .okc{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:18px}
+  .okc svg{width:36px;height:36px;stroke:#fff;stroke-width:2.6;fill:none}
+  .scn-ok h4{font-family:'Poppins';font-weight:600;font-size:21px}
+  .okt{font-size:13px;opacity:.93;margin-top:7px}
+  .oktg{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .oktg span{background:rgba(255,255,255,.17);border-radius:999px;padding:5px 10px;font-size:10px;font-weight:600;font-family:'Inter'}
+
+  /* registros */
+  .scn-reg{background:radial-gradient(120% 80% at 15% 0%,#e6f5ee,#eef4f0 45%,#e9f2ec);padding:22px 14px 14px}
+  .rt{font-family:'Poppins';font-weight:600;font-size:16px;color:#0C4B35}
+  .rt small{display:block;font-family:'Inter';font-weight:500;font-size:10px;color:#6B7B74;margin-top:1px}
+  .rst{display:flex;gap:7px;margin-top:12px}
+  .rst .s{flex:1;background:#fff;border:1px solid #E7ECE9;border-radius:12px;padding:10px 7px;text-align:left}
+  .rst .s svg{width:16px;height:16px;stroke:#14A673;margin-bottom:5px}
+  .rst .s.w svg,.rst .s.p svg{stroke:#F6A93B}
+  .rst .s .v{font-family:'Poppins';font-weight:600;font-size:14px;color:#0C4B35;line-height:1}
+  .rst .s.w .v{color:#c98a12}.rst .s.p .v{color:#F6A93B}
+  .rst .s .l{font-family:'Inter';font-size:8px;color:#6B7B74;margin-top:3px}
+  .rday{background:#fff;border:1px solid #E7ECE9;border-radius:12px;padding:10px 12px;margin-top:9px;display:flex;align-items:center;justify-content:space-between}
+  .rday .dd{font-family:'Poppins';font-weight:600;font-size:12px;color:#0C4B35}
+  .rday .dd small{display:block;font-family:'Inter';font-weight:500;font-size:9px;color:#6B7B74;margin-top:1px}
+  .rday .dh{font-family:'Inter';font-size:9px;font-weight:700;color:#0f7a52;background:#E6F5EE;padding:4px 9px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -270,6 +366,116 @@
     </div>
     <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:14px;max-width:44ch;margin-left:auto;margin-right:auto">
       🔒 A foto do rosto <b>não fica guardada</b> — vira um código protegido no aparelho. E se faltar internet, o ponto é salvo no celular e sincroniza sozinho depois.
+    </p>
+  </div>
+</section>
+
+<!-- POR DENTRO DO APP -->
+<section class="block" style="padding-top:8px">
+  <div class="wrap reveal">
+    <span class="kicker">Mostre isso pro dono</span>
+    <h2 class="sec">É isso que o funcionário vê.</h2>
+    <p class="lead">Na hora de apresentar, abre essas telas no celular e desliza. Fala: "olha como é simples pro seu funcionário" — do bater ponto até ele ver as próprias horas.</p>
+
+    <div class="shots">
+
+      <!-- 1 · BATER PONTO -->
+      <div class="shot">
+        <div class="ph">
+          <div class="nt"></div>
+          <div class="scn scn-home">
+            <div class="az">
+              <div class="zb"><i class="d"></i><b>Zélia<em>.</em></b></div>
+              <div class="av"></div>
+            </div>
+            <div class="gr">Oi, João 👋<small>Terça, 16 de dezembro</small></div>
+            <div class="clk">
+              <div class="t">17:32</div>
+              <span class="sp">✓ Trabalhando · entrou 08:01</span>
+            </div>
+            <div class="big">
+              <div class="btn">
+                <div class="core">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="11" r="2.2"/><path d="M8.3 16.2c.6-1.5 2-2.4 3.7-2.4s3.1.9 3.7 2.4"/></svg>
+                  <b>Bater ponto</b>
+                </div>
+              </div>
+              <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> Na empresa</div>
+            </div>
+            <div class="jc">
+              <div class="jch"><b>Sua jornada de hoje</b><span>8h00 trabalhadas</span></div>
+              <div class="trk">
+                <div class="fl" style="width:50%"></div>
+                <div class="stp done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></div><div class="l">Entrada</div><div class="tm">08:01</div></div>
+                <div class="stp done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a2 2 0 0 0 4 0V3"/><path d="M7 9v12"/><path d="M17 3c-1.6 0-3 2-3 5s1.4 4 3 4"/><path d="M17 3v18"/></svg></div><div class="l">Almoço</div><div class="tm">12:00</div></div>
+                <div class="stp done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10L4 15l5 5"/><path d="M20 4v6a5 5 0 0 1-5 5H4"/></svg></div><div class="l">Retorno</div><div class="tm">13:00</div></div>
+                <div class="stp now"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></div><div class="l">Saída</div><div class="tm e">--:--</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">Bater o ponto<small>Um toque. Entrada, almoço e saída.</small></div>
+      </div>
+
+      <!-- 2 · RECONHECIMENTO FACIAL -->
+      <div class="shot">
+        <div class="ph">
+          <div class="nt"></div>
+          <div class="scn scn-cam">
+            <div class="ct">
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+              <b>Ponto Facial</b>
+              <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+            </div>
+            <div class="cinst">Posicione o rosto no quadro</div>
+            <div class="cfr">
+              <i></i><i></i><i></i><i></i>
+              <div class="face"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+            </div>
+            <div class="cbtn">Registrar ponto</div>
+            <div class="clink">Não reconheceu? Bater com selfie</div>
+          </div>
+        </div>
+        <div class="cap">Só olhar pra câmera<small>O rosto confere e pronto. Sem senha, sem fraude.</small></div>
+      </div>
+
+      <!-- 3 · PONTO REGISTRADO -->
+      <div class="shot">
+        <div class="ph">
+          <div class="nt"></div>
+          <div class="scn scn-ok">
+            <div class="okc"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>Ponto registrado!</h4>
+            <div class="okt">Entrada · 08:01</div>
+            <div class="oktg"><span>🤳 rosto confere</span><span>📍 na empresa</span></div>
+          </div>
+        </div>
+        <div class="cap">Confirmado na hora<small>Ele vê que deu certo — e o dono também.</small></div>
+      </div>
+
+      <!-- 4 · REGISTROS / ESPELHO -->
+      <div class="shot">
+        <div class="ph">
+          <div class="nt"></div>
+          <div class="scn scn-reg">
+            <div class="rt">Registros<small>Seu espelho de ponto</small></div>
+            <div class="rst">
+              <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14l-2.5-3h-9z"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg><div class="v">+2h30</div><div class="l">Banco de horas</div></div>
+              <div class="s w"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg><div class="v">1h20</div><div class="l">Horas extras</div></div>
+              <div class="s p"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.7L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div class="v">0</div><div class="l">Pendências</div></div>
+            </div>
+            <div class="rday"><div class="dd">Seg · 15 dez<small>08:00 · 12:00 · 13:00 · 18:02</small></div><span class="dh">8h02</span></div>
+            <div class="rday"><div class="dd">Sex · 12 dez<small>08:05 · 12:00 · 13:00 · 17:30</small></div><span class="dh">7h25</span></div>
+            <div class="rday"><div class="dd">Qui · 11 dez<small>07:58 · 12:00 · 13:00 · 18:30</small></div><span class="dh">8h32</span></div>
+          </div>
+        </div>
+        <div class="cap">As próprias horas<small>Jornada, extras e banco — transparente.</small></div>
+      </div>
+
+    </div>
+    <p class="swipehint">← deslize pra ver as telas →</p>
+    <p style="text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px;max-width:46ch;margin-left:auto;margin-right:auto">
+      Dica de venda: <b>mostrar o app funcionando</b> convence mais que qualquer explicação. Deixa o dono deslizar no seu celular.
     </p>
   </div>
 </section>
