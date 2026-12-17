@@ -173,6 +173,7 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
     <div class="nav-i active" data-s="overview"><span class="ni">📊</span> Visão Geral</div>
     <div class="nav-i" data-s="clientes"><span class="ni">🏪</span> Clientes <span class="tag" id="tag-cli">–</span></div>
     <div class="nav-i" data-s="vendedores"><span class="ni">🤝</span> Vendedores <span class="tag" id="tag-vend">–</span></div>
+    <div class="nav-i" onclick="openVenda()"><span class="ni">💵</span> Nova venda</div>
     <div class="nav-i" onclick="openCortesia()"><span class="ni">🎁</span> Nova degustação</div>
     <div class="nav-i" onclick="openPrecos()"><span class="ni">🧮</span> Tabela de preços</div>
     <div class="nav-i" onclick="abrirSimulador()"><span class="ni">🎬</span> Simulador</div>
@@ -246,6 +247,26 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
       <div class="modal-actions"><button class="mbtn-cancel" onclick="closeModal('modal-cortesia')">Cancelar</button><button class="mbtn-ok" id="cort-ok" onclick="doCortesia()">Criar degustação</button></div>
     </div>
     <div id="cort-result" style="display:none"></div>
+  </div>
+</div>
+
+<!-- MODAL NOVA VENDA -->
+<div class="modal" id="modal-venda">
+  <div class="modal-card">
+    <h3>💵 Nova venda direta</h3>
+    <p>Fechou um cliente? Gere aqui o link de cobrança (assinatura mensal, 15 dias grátis antes da 1ª cobrança). Quando ele pagar, a conta é criada e ativada sozinha.</p>
+    <div class="auth-err" id="venda-err"></div>
+    <div id="venda-form">
+      <label class="fld">Nome da empresa<input id="venda-emp" maxlength="120" placeholder="Ex.: Padaria do João"></label>
+      <label class="fld">Nome do dono<input id="venda-dono" maxlength="80" placeholder="Ex.: João Silva"></label>
+      <label class="fld">WhatsApp do dono<input id="venda-wa" inputmode="numeric" placeholder="(71) 99999-9999"></label>
+      <label class="fld">E-mail <small style="color:var(--cinza)">(pra cobrança no Mercado Pago)</small><input id="venda-email" type="email" placeholder="joao@email.com"></label>
+      <label class="fld">Quantos funcionários?<input id="venda-func" type="number" min="1" inputmode="numeric" placeholder="Ex.: 8" oninput="vendaPreco()"></label>
+      <div id="venda-preco" style="font-family:Nunito;font-weight:900;font-size:22px;color:var(--verde-esc);margin:-4px 0 12px">—</div>
+      <label class="fld">Valor por mês <small style="color:var(--cinza)">(opcional — vazio usa a tabela)</small><input id="venda-valor" inputmode="decimal" placeholder="R$ (automático)"></label>
+      <div class="modal-actions"><button class="mbtn-cancel" onclick="closeModal('modal-venda')">Cancelar</button><button class="mbtn-ok" id="venda-ok" onclick="doVenda()">Gerar link de cobrança</button></div>
+    </div>
+    <div id="venda-result" style="display:none"></div>
   </div>
 </div>
 
@@ -627,6 +648,55 @@ async function doCortesia(){
       +'<div class="modal-actions"><button class="mbtn-ok" onclick="closeModal(\'modal-cortesia\');loaded.clientes=false;loaded.overview=false;toast(\'Degustação criada 🎁\')">Fechar</button></div></div>';
   }catch(err){e.textContent='Não consegui conectar.';e.classList.add('on');}
   finally{b.disabled=false;b.textContent='Criar degustação';}
+}
+// ---------- NOVA VENDA DIRETA ----------
+function openVenda(){
+  document.getElementById('venda-err').classList.remove('on');
+  ['venda-emp','venda-dono','venda-wa','venda-email','venda-func','venda-valor'].forEach(function(i){document.getElementById(i).value='';});
+  document.getElementById('venda-preco').textContent='—';
+  document.getElementById('venda-form').style.display='';
+  document.getElementById('venda-result').style.display='none';
+  document.getElementById('modal-venda').classList.add('on');
+}
+function vendaPreco(){
+  var n=parseInt(document.getElementById('venda-func').value,10),out=document.getElementById('venda-preco');
+  if(!(n>0)){out.textContent='—';return;}
+  if(n>100){out.innerHTML='<small style="font-weight:600;color:var(--cinza);font-size:13px">Acima de 100 func — digite o valor combinado abaixo</small>';return;}
+  var tier=n<=5?'até 5 = R$49 fixo':(n<=30?'R$9,99/func':(n<=50?'R$8,99/func':'R$7,99/func'));
+  out.innerHTML=fmtBRL(calcPrecoFront(n))+'<small style="font-weight:600;color:var(--cinza);font-size:12px"> / mês · '+n+' func · '+tier+'</small>';
+}
+function copiarVendaLink(){var i=document.getElementById('venda-link');if(!i)return;i.select();try{document.execCommand('copy');}catch(e){}if(navigator.clipboard){navigator.clipboard.writeText(i.value).catch(function(){});}toast('Link copiado 📋');}
+async function doVenda(){
+  var b=document.getElementById('venda-ok'),e=document.getElementById('venda-err');e.classList.remove('on');
+  var emp=document.getElementById('venda-emp').value.trim(),dono=document.getElementById('venda-dono').value.trim();
+  var wa=document.getElementById('venda-wa').value.replace(/\D/g,''),email=document.getElementById('venda-email').value.trim();
+  var func=parseInt(document.getElementById('venda-func').value,10);
+  var valorRaw=document.getElementById('venda-valor').value.replace(/[^\d,.]/g,'').replace(',','.');
+  var valor=valorRaw?parseFloat(valorRaw):null;
+  if(!emp||!dono){e.textContent='Informe a empresa e o nome do dono.';e.classList.add('on');return;}
+  if(wa.length<10){e.textContent='WhatsApp inválido.';e.classList.add('on');return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){e.textContent='Informe um e-mail válido pra cobrança.';e.classList.add('on');return;}
+  if(!(func>0)&&!(valor>0)){e.textContent='Informe o número de funcionários (ou um valor manual).';e.classList.add('on');return;}
+  b.disabled=true;b.innerHTML='<span class="spin"></span>';
+  try{
+    var j=await api('admin-nova-venda',{empresa_nome:emp,dono_nome:dono,whatsapp:wa,email:email,qtd_funcionarios:(func>0?func:null),valor:(valor>0?valor:'')});
+    if(!j.ok||!j.init_point){
+      e.textContent=j.motivo==='sessao_ou_dados'?'Confira os dados (empresa, dono, WhatsApp, e-mail e valor).':('Não consegui gerar o link agora'+(j.erro?' ('+j.erro+')':'')+'. Tenta de novo.');
+      e.classList.add('on');return;
+    }
+    var link=j.init_point;
+    var wafull=wa.startsWith('55')?wa:(wa.length<=11?'55'+wa:wa);
+    var msg='Oi! 💚 Aqui é a ativação da sua Zélia. É só abrir este link pra escolher o plano — os primeiros 15 dias são grátis antes da 1ª cobrança 👇\n\n'+link;
+    var waLink='https://wa.me/'+wafull+'?text='+encodeURIComponent(msg);
+    document.getElementById('venda-form').style.display='none';
+    var r=document.getElementById('venda-result');r.style.display='';
+    r.innerHTML='<div class="panel" style="background:#E9F7F1;border-color:#14A673"><div class="att-title">✅ Link gerado — '+esc(emp)+'</div>'
+      +'<p style="margin:6px 0 10px">Valor: <b>'+fmtBRL(j.valor)+'/mês</b> · 15 dias grátis antes da 1ª cobrança. Mande o link pro cliente — quando ele pagar, a conta é criada e ativada sozinha.</p>'
+      +'<label class="fld">Link de cobrança<input id="venda-link" readonly onclick="this.select()" value="'+esc(link)+'" style="font-size:12px"></label>'
+      +'<div class="modal-actions"><button class="mbtn-cancel" onclick="copiarVendaLink()">Copiar link</button><a class="mbtn-ok" style="text-decoration:none;text-align:center;line-height:1.4" href="'+waLink+'" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>'
+      +'<div class="modal-actions" style="margin-top:8px"><button class="mbtn-ok" onclick="closeModal(\'modal-venda\');loaded.clientes=false;loaded.funil=false;loaded.overview=false;toast(\'Link de cobrança gerado 💵\')">Fechar</button></div></div>';
+  }catch(err){e.textContent='Não consegui conectar.';e.classList.add('on');}
+  finally{b.disabled=false;b.textContent='Gerar link de cobrança';}
 }
 // ---------- TABELA DE PREÇOS ----------
 function calcPrecoFront(n){n=parseInt(n,10)||0;if(n<1)return null;if(n<=5)return 49;var u=n<=30?9.99:(n<=50?8.99:7.99);return Math.round(n*u*100)/100;}
