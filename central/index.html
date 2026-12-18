@@ -260,7 +260,8 @@ tbody tr.clk{cursor:pointer;transition:background .12s}tbody tr.clk:hover{backgr
       <label class="fld">Nome da empresa<input id="venda-emp" maxlength="120" placeholder="Ex.: Padaria do João"></label>
       <label class="fld">Nome do dono<input id="venda-dono" maxlength="80" placeholder="Ex.: João Silva"></label>
       <label class="fld">WhatsApp do dono<input id="venda-wa" inputmode="numeric" placeholder="(71) 99999-9999"></label>
-      <label class="fld">E-mail <small style="color:var(--cinza)">(pra cobrança no Mercado Pago)</small><input id="venda-email" type="email" placeholder="joao@email.com"></label>
+      <label class="fld">E-mail <small style="color:var(--cinza)">(a conta do Mercado Pago do cliente — ele paga logado nela)</small><input id="venda-email" type="email" placeholder="joao@email.com"></label>
+      <p style="margin:-4px 0 8px;font-size:12px;color:var(--cinza)">⚠️ Pergunte ao cliente qual e-mail ele usa no Mercado Pago. O pagamento só passa se ele pagar logado com <b>esse mesmo e-mail</b>.</p>
       <label class="fld">Quantos funcionários?<input id="venda-func" type="number" min="1" inputmode="numeric" placeholder="Ex.: 8" oninput="vendaPreco()"></label>
       <div id="venda-preco" style="font-family:Nunito;font-weight:900;font-size:22px;color:var(--verde-esc);margin:-4px 0 12px">—</div>
       <label class="fld">Valor por mês <small style="color:var(--cinza)">(opcional — vazio usa a tabela)</small><input id="venda-valor" inputmode="decimal" placeholder="R$ (automático)"></label>
@@ -686,12 +687,13 @@ async function doVenda(){
     }
     var link=j.init_point;
     var wafull=wa.startsWith('55')?wa:(wa.length<=11?'55'+wa:wa);
-    var msg='Oi! 💚 Aqui é a ativação da sua Zélia. É só abrir este link pra escolher o plano — os primeiros 15 dias são grátis antes da 1ª cobrança 👇\n\n'+link;
+    var msg='Oi! 💚 Aqui é a ativação da sua Zélia.\n\nPra ativar, abra o link abaixo e faça o pagamento entrando no Mercado Pago com o e-mail *'+email+'* (se ainda não tiver conta, dá pra criar na hora com esse mesmo e-mail). Os primeiros 15 dias são grátis antes da 1ª cobrança 👇\n\n'+link;
     var waLink='https://wa.me/'+wafull+'?text='+encodeURIComponent(msg);
     document.getElementById('venda-form').style.display='none';
     var r=document.getElementById('venda-result');r.style.display='';
     r.innerHTML='<div class="panel" style="background:#E9F7F1;border-color:#14A673"><div class="att-title">✅ Link gerado — '+esc(emp)+'</div>'
-      +'<p style="margin:6px 0 10px">Valor: <b>'+fmtBRL(j.valor)+'/mês</b> · 15 dias grátis antes da 1ª cobrança. Mande o link pro cliente — quando ele pagar, a conta é criada e ativada sozinha.</p>'
+      +'<p style="margin:6px 0 10px">Valor: <b>'+fmtBRL(j.valor)+'/mês</b> · 15 dias grátis antes da 1ª cobrança. Quando ele pagar, a conta é criada e ativada sozinha.</p>'
+      +'<p style="margin:0 0 10px;font-size:12px;background:#FFF7E6;border:1px solid #F0C36D;border-radius:8px;padding:8px 10px">⚠️ O cliente precisa pagar <b>logado no Mercado Pago com o e-mail '+esc(email)+'</b>. A mensagem do WhatsApp já explica isso pra ele.</p>'
       +'<label class="fld">Link de cobrança<input id="venda-link" readonly onclick="this.select()" value="'+esc(link)+'" style="font-size:12px"></label>'
       +'<div class="modal-actions"><button class="mbtn-cancel" onclick="copiarVendaLink()">Copiar link</button><a class="mbtn-ok" style="text-decoration:none;text-align:center;line-height:1.4" href="'+waLink+'" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>'
       +'<div class="modal-actions" style="margin-top:8px"><button class="mbtn-ok" onclick="closeModal(\'modal-venda\');loaded.clientes=false;loaded.funil=false;loaded.overview=false;toast(\'Link de cobrança gerado 💵\')">Fechar</button></div></div>';
