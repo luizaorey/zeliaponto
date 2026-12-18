@@ -256,11 +256,17 @@
 
         <div class="cfg-sec">
           <h3>Contador</h3>
-          <p class="cfg-hint">Opcional. Com o contato salvo, você pede em linguagem natural ("Zélia, avisa o contador que…") e ela despacha por você.</p>
+          <p class="cfg-hint">Com o <b>e-mail</b> preenchido, a Zélia manda o <b>fechamento do mês direto pro contador</b> (PDF + planilha), com cópia pra você. Você também pode pedir em linguagem natural ("Zélia, avisa o contador que…").</p>
           <div class="field"><label>Nome do contador</label><input id="cfg-ct-nome" class="txt" maxlength="60" placeholder="Nome"></div>
           <div class="field"><label>Escritório <span class="muted">(opcional)</span></label><input id="cfg-ct-esc" class="txt" maxlength="60" placeholder="Nome do escritório"></div>
           <div class="field"><label>E-mail</label><input id="cfg-ct-email" class="txt" type="email" inputmode="email" placeholder="contador@escritorio.com"></div>
           <div class="field"><label>WhatsApp</label><div id="cfg-ct-wa"></div></div>
+          <div class="field"><label>Quando enviar o relatório pro contador</label>
+            <select id="cfg-ct-dia" class="txt"></select>
+            <small class="muted" style="display:block;margin-top:5px">A Zélia envia o fechamento do mês pro e-mail do contador nesse dia, automaticamente.</small></div>
+          <div class="field" style="margin-top:4px">
+            <button type="button" class="btn small ghost" id="cfg-ct-agora" onclick="enviarAgoraContador()">📨 Enviar agora pro contador</button>
+            <small class="muted" style="display:block;margin-top:5px">Reenvia na hora o último fechamento fechado — útil se o contador disser que não recebeu.</small></div>
         </div>
 
         <div class="cfg-sec">

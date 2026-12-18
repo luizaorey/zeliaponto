@@ -18,6 +18,7 @@ const EP = {
   localOff: WB + "/zelia-local-desativar", localOn: WB + "/zelia-local-reativar",
   aprovacoes: WB + "/zelia-aprovacoes-lista", decidir: WB + "/zelia-aprovacao-decidir",
   relatorio: WB + "/zelia-relatorio-mes", fechamentos: WB + "/zelia-fechamentos-lista",
+  fechAgora: WB + "/zelia-fechamento-enviar",
   cancelar: WB + "/zelia-dono-cancelar",
 };
 const LS_TOKEN = "zelia_painel_token", LS_NOME = "zelia_painel_nome", LS_EMPRESA = "zelia_painel_empresa";
@@ -1004,6 +1005,14 @@ async function carregarConfig(){
   $("cfg-ct-esc").value = ct.escritorio || "";
   $("cfg-ct-email").value = ct.email || "";
   $("cfg-ct-wa").innerHTML = phoneFieldHTML('ctwa', ct.whatsapp || "");
+  const ctSel = $("cfg-ct-dia");
+  if (ctSel){
+    let opts = '<option value="0">Automático (quando o mês fecha)</option>';
+    for (let dd = 1; dd <= 28; dd++) opts += '<option value="'+dd+'">Todo dia '+dd+'</option>';
+    ctSel.innerHTML = opts;
+    const ed = parseInt(ct.envio_dia, 10);
+    ctSel.value = (ed >= 1 && ed <= 28) ? String(ed) : "0";
+  }
   HORF = horarioToUI(CFG.horario_funcionamento); renderHorario();
   $("cfg-semloc").checked = CFG.permitir_sem_localizacao !== false;
   $("cfg-fora").checked = CFG.alerta_fora_raio !== false;
@@ -1097,6 +1106,17 @@ function renderHorario(){
     </div>`; };
   $("cfg-horario").innerHTML = row("seg_sex","Segunda a sexta") + row("sabado","Sábado") + row("domingo","Domingo");
 }
+async function enviarAgoraContador(){
+  const email = ($("cfg-ct-email") ? $("cfg-ct-email").value.trim() : "");
+  if (!email){ toast("Preencha o e-mail do contador e salve antes de enviar."); return; }
+  if (!await confirmar({ titulo: "Enviar agora pro contador", texto: `Reenviar o <b>último fechamento fechado</b> para <b>${esc(email)}</b> agora?`, ok: "Enviar", cor: "verde" })) return;
+  const btn = $("cfg-ct-agora"); if (btn) btn.disabled = true;
+  let d; try { d = await apiPost(EP.fechAgora, {}); } catch(e){ d = null; } finally { if (btn) btn.disabled = false; }
+  if (d && d.ok){ toast("Fechamento enviado pro contador (" + (d.email || email) + ")."); return; }
+  const motivos = { sem_fechamento: "Ainda não há um fechamento fechado pra enviar — o primeiro sai quando o mês virar.", sem_email_contador: "Preencha o e-mail do contador e salve antes.", sessao_invalida: "Sua sessão expirou. Entre de novo." };
+  toast((d && motivos[d.motivo]) || "Não consegui enviar agora. Tenta de novo.");
+}
+
 async function salvarConfig(){
   const err = $("cfg-err"); err.textContent = "";
   const contatos = [];
@@ -1115,7 +1135,9 @@ async function salvarConfig(){
   if (!ctWa.ok){ err.textContent = "WhatsApp do contador: " + ctWa.msg; return; }
   const ctEmail = $("cfg-ct-email").value.trim();
   if (ctEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctEmail)){ err.textContent = "E-mail do contador inválido."; return; }
-  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWa.canonical || "" };
+  const ctDiaEl = $("cfg-ct-dia");
+  const ctDia = ctDiaEl ? (parseInt(ctDiaEl.value, 10) || 0) : (CFG.contador && CFG.contador.envio_dia) || 0;
+  const contador = { nome: $("cfg-ct-nome").value.trim(), escritorio: $("cfg-ct-esc").value.trim(), email: ctEmail, whatsapp: ctWa.canonical || "", envio_dia: ctDia, envio_canal: "email" };
   const tol = parseInt($("cfg-tol").value, 10);
   const extraH = parseFloat($("cfg-extra").value);
   const payload = {
