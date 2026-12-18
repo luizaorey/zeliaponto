@@ -682,7 +682,8 @@ async function doVenda(){
   try{
     var j=await api('admin-nova-venda',{empresa_nome:emp,dono_nome:dono,whatsapp:wa,email:email,qtd_funcionarios:(func>0?func:null),valor:(valor>0?valor:'')});
     if(!j.ok||!j.init_point){
-      e.textContent=j.motivo==='sessao_ou_dados'?'Confira os dados (empresa, dono, WhatsApp, e-mail e valor).':('Não consegui gerar o link agora'+(j.erro?' ('+j.erro+')':'')+'. Tenta de novo.');
+      if(j.motivo==='sessao'){e.textContent='Sua sessão expirou (por segurança). Vou te levar pro login — entre de novo e gere o link, os dados continuam certos.';e.classList.add('on');setTimeout(logout,2200);return;}
+      e.textContent=(j.motivo==='dados'||j.motivo==='sessao_ou_dados')?'Confira os dados (empresa, dono, WhatsApp, e-mail e valor).':('Não consegui gerar o link agora'+(j.erro?' ('+j.erro+')':'')+'. Tenta de novo.');
       e.classList.add('on');return;
     }
     var link=j.init_point;
