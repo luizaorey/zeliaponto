@@ -152,7 +152,7 @@ h1{font-family:"Poppins";font-weight:600;font-size:27px;color:var(--z-verde-esc)
     <div class="cam-top">
       <button class="cam-ic" onclick="cancelarCam()">‹</button>
       <div class="cam-ttl" id="cam-ttl">Bater ponto</div>
-      <div style="width:40px"></div>
+      <button class="cam-ic" id="mutebtn" onclick="toggleMudo()" aria-label="Som">🔊</button>
     </div>
     <div class="oval" id="oval"><span></span><span></span><span></span><span></span></div>
     <div class="hint" id="hint">Carregando…</div>
@@ -176,6 +176,15 @@ var human=null, FUNCS=[], camStream=null, camMode=null, enrollFid=null, enrollNo
 var THRESH=0.52, MARGEM=0.04;
 function $(id){return document.getElementById(id);}
 function go(s){ document.querySelectorAll('.scr').forEach(function(e){e.classList.remove('on');}); $(s).classList.add('on'); }
+/* ---- voz (guia falada) + botão de mudo (lembrado no aparelho) ---- */
+var LS_MUDO='zelia_fixo_mudo';
+var _vozOK=("speechSynthesis" in window), _ultimaFala="";
+function mudo(){ try{return localStorage.getItem(LS_MUDO)==='1';}catch(e){return false;} }
+function falar(t){ if(!_vozOK||mudo()||!t||t===_ultimaFala) return; _ultimaFala=t; try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="pt-BR"; u.rate=1.0; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }
+function pararVoz(){ try{ _ultimaFala=""; _vozOK&&speechSynthesis.cancel(); }catch(e){} }
+function destravarVoz(){ try{ if(_vozOK && !mudo()){ speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } }catch(e){} }  // iOS: só fala após um gesto
+function atualizarBtnMudo(){ var b=$('mutebtn'); if(b){ b.textContent=mudo()?'🔇':'🔊'; b.setAttribute('aria-label', mudo()?'Som desligado':'Som ligado'); } }
+function toggleMudo(){ try{ localStorage.setItem(LS_MUDO, mudo()?'0':'1'); }catch(e){} if(mudo()){ pararVoz(); } else { destravarVoz(); } atualizarBtnMudo(); }
 function dev(){ try{return localStorage.getItem(LS_DEV)||"";}catch(e){return "";} }
 function devId(){ try{ var d=localStorage.getItem(LS_DID); if(!d){ d='fx'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); localStorage.setItem(LS_DID,d);} return d; }catch(e){return 'fx0';} }
 function post(path,body,timeoutMs){ var ctrl=("AbortController" in window)?new AbortController():null; var t=ctrl?setTimeout(function(){try{ctrl.abort();}catch(e){}}, timeoutMs||5000):0;
@@ -244,14 +253,15 @@ async function abrirCam(){
   camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
   var v=$('cam'); v.srcObject=camStream; await v.play().catch(function(){});
 }
-function fecharCam(){ try{camStream&&camStream.getTracks().forEach(function(t){t.stop();});}catch(e){} camStream=null; camMode=null; }
+function fecharCam(){ try{camStream&&camStream.getTracks().forEach(function(t){t.stop();});}catch(e){} camStream=null; camMode=null; pararVoz(); }
 function cancelarCam(){ fecharCam(); go(enrollFid?'s-lista':'s-home'); enrollFid=null; }
 
 /* ---- CADASTRO de rosto (3 fotos) ---- */
 var enrollEmbs=[], enrollStep=0, enrollBlink=false, enrollStable=0, enrollCool=0;
 async function cadastrarRosto(fid,nome){
   enrollFid=fid; enrollNome=nome; enrollEmbs=[]; enrollStep=0; enrollBlink=false; enrollStable=0; enrollCool=0;
-  camMode='enroll'; $('cam-ttl').textContent="Cadastrar: "+nome; go('s-cam'); $('hint').textContent="Carregando câmera…"; $('oval').className="oval";
+  camMode='enroll'; destravarVoz(); _ultimaFala=""; falar("Vamos cadastrar o rosto de "+(nome||"").split(" ")[0]+". Olhe de frente para a câmera.");
+  $('cam-ttl').textContent="Cadastrar: "+nome; go('s-cam'); atualizarBtnMudo(); $('hint').textContent="Carregando câmera…"; $('oval').className="oval";
   try{ await abrirCam(); await loadHuman(); }catch(e){ $('hint').textContent="Não consegui abrir a câmera/modelo."; return; }
   enrollLoop();
 }
@@ -260,17 +270,18 @@ async function enrollLoop(){
   var v=$('cam');
   try{
     var r=await human.detect(v); var f=r.face&&r.face[0]; var hint=$('hint'), oval=$('oval');
-    if(r.face&&r.face.length>1){ oval.className="oval bad"; hint.textContent="Só um rosto por vez"; }
-    else if(!f||!f.embedding||!f.embedding.length){ oval.className="oval"; hint.textContent="Olhe pra câmera…"; }
+    if(r.face&&r.face.length>1){ oval.className="oval bad"; hint.textContent="Só um rosto por vez"; falar("Só um rosto por vez, por favor."); }
+    else if(!f||!f.embedding||!f.embedding.length){ oval.className="oval"; hint.textContent="Olhe pra câmera…"; falar("Olhe de frente para a câmera."); }
     else{
       var score=f.faceScore||f.score||0;
-      if(score<0.5){ oval.className="oval bad"; hint.textContent="Aproxime o rosto"; }
+      if(score<0.5){ oval.className="oval bad"; hint.textContent="Aproxime o rosto"; falar("Chegue um pouco mais perto."); }
       else{
         oval.className="oval good";
         if(Date.now()>=enrollCool){
           enrollEmbs.push(Array.from(f.embedding)); enrollStep++;
           try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}
           hint.textContent="Capturando… "+enrollStep+"/3";
+          falar(enrollStep<3?("Guardei. Foto "+enrollStep+" de 3."):"Última guardada.");
           enrollCool=Date.now()+300;
           if(enrollStep>=3){ return salvarRosto(); }
         }
@@ -294,7 +305,8 @@ async function iniciarBatida(){
   var matchers=FUNCS.filter(function(f){return f.vetor;});
   if(!matchers.length){ alert("Nenhum rosto cadastrado ainda. Cadastre os rostos primeiro."); return; }
   camMode='punch'; punchStable=0; punchBest=null; punchDone=false;
-  $('cam-ttl').textContent="Bater ponto"; go('s-cam'); $('hint').textContent="Carregando câmera…"; $('oval').className="oval";
+  destravarVoz(); _ultimaFala=""; falar("Olhe para a câmera pra bater o ponto.");
+  $('cam-ttl').textContent="Bater ponto"; go('s-cam'); atualizarBtnMudo(); $('hint').textContent="Carregando câmera…"; $('oval').className="oval";
   try{ await abrirCam(); await loadHuman(); }catch(e){ $('hint').textContent="Não consegui abrir a câmera/modelo."; return; }
   punchLoop();
 }
@@ -303,18 +315,24 @@ async function punchLoop(){
   var v=$('cam');
   try{
     var r=await human.detect(v); var f=r.face&&r.face[0]; var hint=$('hint'), oval=$('oval');
-    if(!f||!f.embedding||!f.embedding.length){ punchStable=0; oval.className="oval"; hint.textContent="Olhe pra câmera…"; }
+    if(!f||!f.embedding||!f.embedding.length){ punchStable=0; oval.className="oval"; hint.textContent="Olhe pra câmera…"; falar("Olhe pra câmera."); }
     else{
       var live=(typeof f.live==="number"?f.live:1), real=(typeof f.real==="number"?f.real:1), vivo=live>0.6&&real>0.5;
+      var wr=(f.boxRaw&&f.boxRaw[2])||((f.box&&f.box[2]&&v.videoWidth)?f.box[2]/v.videoWidth:0);
+      var br=f.boxRaw||null, cx=br?(br[0]+br[2]/2):0.5, cy=br?(br[1]+br[3]/2):0.5;
+      var fora=br&&(cx<0.30||cx>0.70||cy<0.25||cy>0.75);
       var e=l2norm(Array.from(f.embedding));
       var m=melhorMatch(e);  // {id,nome,sim,sim2}
-      if(!vivo){ punchStable=0; oval.className="oval bad"; hint.textContent="Rosto não parece vivo (foto?)"; }
+      if(wr && wr<0.18){ punchStable=0; punchBest=null; oval.className="oval bad"; hint.textContent="Chegue um pouco mais perto 🙂"; falar("Chegue um pouco mais perto."); }
+      else if(wr && wr>0.85){ punchStable=0; punchBest=null; oval.className="oval bad"; hint.textContent="Afaste um pouquinho"; falar("Afaste um pouquinho."); }
+      else if(!vivo){ punchStable=0; oval.className="oval bad"; hint.textContent="Rosto não parece vivo (foto?)"; falar("Olhe direto para a câmera."); }
       else if(m.sim>=THRESH && (m.sim-m.sim2)>=MARGEM){
         oval.className="oval good";
         if(punchBest && punchBest.id===m.id) punchStable++; else { punchBest=m; punchStable=1; }
         hint.textContent="Reconhecendo "+m.nome.split(" ")[0]+"… "+(m.sim*100).toFixed(0)+"%";
         if(punchStable>=3){ punchDone=true; return baterPonto(m); }
-      } else { punchStable=0; punchBest=null; oval.className="oval"; hint.textContent="Reconhecendo…"; }
+      } else if(fora){ punchStable=0; punchBest=null; oval.className="oval"; hint.textContent="Centralize o rosto na tela 🙂"; falar("Centralize o rosto na tela."); }
+      else { punchStable=0; punchBest=null; oval.className="oval"; hint.textContent="Reconhecendo…"; }
     }
   }catch(e){}
   requestAnimationFrame(punchLoop);
@@ -381,6 +399,7 @@ function mostrarRes(tipo,ttl,sub){
     ? '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
     : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
   $('res-ttl').textContent=ttl; $('res-sub').textContent=sub;
+  _ultimaFala=""; falar(tipo==='ok' ? (ttl+" "+sub) : (ttl+". "+sub));
   setTimeout(function(){ if(s.classList.contains('on')){ s.className='scr'; go('s-home'); carregarFuncs(); } }, 3200);
 }
 

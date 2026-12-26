@@ -449,7 +449,7 @@ async function iniciarRegistro(tipo){
     const v=document.getElementById("cam-video"); v.srcObject=stream; v.style.display="block"; document.getElementById("cam-capturar").style.display="block";
   }catch(e){ document.getElementById("cam-video").style.display="none"; document.getElementById("cam-capturar").style.display="none"; document.getElementById("cam-fallback").click(); }
 }
-function pararCamera(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+function pararCamera(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } try{ pararVoz(); }catch(e){} }
 function cancelarCamera(){ pararCamera(); tipoPendente=null; voltarHome(); }
 function flipCam(){ const t=tipoPendente||SEL_TIPO||"entrada"; pararCamera(); iniciarRegistro(t); }   // reinicia a câmera (refresh seguro)
 function pegarGPS(){
@@ -499,8 +499,13 @@ async function fetchTemplate(){
   FACE_TEMPLATE=l2v(arr.map(Number));
   return FACE_TEMPLATE;
 }
+var _vozOK=("speechSynthesis" in window), _ultimaFala="";
+function falar(t){ if(!_vozOK||!t||t===_ultimaFala) return; _ultimaFala=t; try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="pt-BR"; u.rate=1.0; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){} }
+function pararVoz(){ try{ _ultimaFala=""; _vozOK&&speechSynthesis.cancel(); }catch(e){} }
 async function iniciarRegistroFacial(tipo){
   tipoPendente=tipo; recog=false;
+  try{ if(_vozOK){ speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } }catch(e){}  // destrava a voz no gesto (iOS)
+  _ultimaFala=""; falar("Olhe para a câmera pra bater o ponto.");
   document.getElementById("cam-titulo").textContent="Ponto Facial";
   document.getElementById("cam-hint").textContent="Olhe para a câmera 🙂";
   document.getElementById("cam-capturar").style.display="none";
@@ -529,12 +534,15 @@ async function reconhecerLoop(){
         var vivo = live>0.6 && real>0.5;
         // distância pelo tamanho do rosto (largura relativa ao vídeo) — guia "chegue perto / afaste"
         var wr = (f.boxRaw && f.boxRaw[2]) || ((f.box && f.box[2] && v.videoWidth) ? f.box[2]/v.videoWidth : 0);
-        if(wr && wr < 0.18){ okFrames=0; hint.textContent="Chegue um pouco mais perto 🙂"; }
-        else if(wr && wr > 0.85){ okFrames=0; hint.textContent="Afaste um pouquinho"; }
+        var br=f.boxRaw||null, cx=br?(br[0]+br[2]/2):0.5, cy=br?(br[1]+br[3]/2):0.5;
+        var fora = br && (cx<0.30||cx>0.70||cy<0.25||cy>0.75);
+        if(wr && wr < 0.18){ okFrames=0; hint.textContent="Chegue um pouco mais perto 🙂"; falar("Chegue um pouco mais perto."); }
+        else if(wr && wr > 0.85){ okFrames=0; hint.textContent="Afaste um pouquinho"; falar("Afaste um pouquinho."); }
         else if(sim>=FACE_THRESH && vivo){ okFrames++; hint.textContent="Reconhecendo você…"; if(okFrames>=2){ recog=true; return baterReconhecido(v); } }
-        else if(sim>=FACE_THRESH && !vivo){ okFrames=0; hint.textContent="Olhe direto para a câmera"; }
+        else if(sim>=FACE_THRESH && !vivo){ okFrames=0; hint.textContent="Olhe direto para a câmera"; falar("Olhe direto para a câmera."); }
+        else if(fora){ okFrames=0; hint.textContent="Centralize o rosto na tela 🙂"; falar("Centralize o rosto na tela."); }
         else { okFrames=0; hint.textContent="Reconhecendo você…"; }
-      } else { okFrames=0; document.getElementById("cam-hint").textContent="Mostre o rosto para bater o ponto"; }
+      } else { okFrames=0; document.getElementById("cam-hint").textContent="Mostre o rosto para bater o ponto"; falar("Mostre o rosto pra bater o ponto."); }
     }catch(e){}
     if(Date.now()-t0>8000 && !recog) mostrarSelfieFallback();
     requestAnimationFrame(step);
@@ -543,7 +551,7 @@ async function reconhecerLoop(){
 }
 async function baterReconhecido(v){
   try{ if(navigator.vibrate) navigator.vibrate(80); }catch(e){}
-  document.getElementById("cam-hint").textContent="✅ Reconhecido! Batendo ponto…";
+  document.getElementById("cam-hint").textContent="✅ Reconhecido! Batendo ponto…"; falar("Reconheci você! Batendo o seu ponto.");
   // LGPD: batida por rosto NÃO sobe imagem — o reconhecimento (on-device) já provou quem é.
   var agora=new Date(); var gps=await pegarGPS();
   if(!gps && !PERMITE_SEM_LOC){ pararCamera(); bloqueioSemGps(); voltarHome(); return; }   // dono EXIGE localização
