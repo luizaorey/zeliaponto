@@ -101,6 +101,12 @@
   var WEBHOOK="https://giantfalcon-n8n.cloudfy.live/webhook";
   var human=null, video=document.getElementById("v"), embs=[], step=0, blinkSeen=false, MODEL_VERSION="", DIM=0, busy=false, stable=0, cool=0;
   function log(m){ var el=document.getElementById("log"); el.textContent=("• "+m+"\n")+el.textContent; }
+  var rodando=false, ultimaFala="", vozOK=(typeof window!=="undefined" && "speechSynthesis" in window);
+  function falar(t){
+    if(!vozOK || !t || t===ultimaFala) return;
+    ultimaFala=t;
+    try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="pt-BR"; u.rate=1.0; u.pitch=1.05; window.speechSynthesis.speak(u); }catch(e){}
+  }
   function tok(){ try{ return localStorage.getItem("zelia_token")||""; }catch(e){ return ""; } }
   function nome(){ try{ return (localStorage.getItem("zelia_nome")||"").split(" ")[0]; }catch(e){ return ""; } }
   if(nome()){ document.getElementById("quem").textContent = "Cadastrar rosto"; }
@@ -108,6 +114,7 @@
 
   async function comecar(){
     if(busy) return; busy=true; document.getElementById("btn-comecar").disabled=true;
+    try{ if(vozOK){ window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } }catch(e){}  // destrava a voz no gesto do clique (iOS)
     var st=document.getElementById("load-st");
     try{
       if(typeof Human==="undefined"){ st.textContent="Biblioteca não carregou (internet?)."; busy=false; return; }
@@ -124,6 +131,7 @@
       document.getElementById("etapa-intro").style.display="none";
       document.getElementById("etapa-cam").style.display="block";
       var fl=document.getElementById("foto-lb"); if(fl) fl.textContent="Foto 1 de 3";
+      rodando=true; falar("Vamos lá. Olhe de frente para a câmera e pisque os olhos.");
       loop();
     }catch(e){ st.textContent="Não consegui abrir a câmera: "+(e&&e.message?e.message:e); busy=false; document.getElementById("btn-comecar").disabled=false; }
   }
@@ -131,37 +139,44 @@
   var lastFace=null;
   async function loop(){
     async function tick(){
+      if(!rodando) return;
       try{
         var r=await human.detect(video);
         var f=r.face && r.face[0]; lastFace=null;
-        var oval=document.getElementById("oval"), hint=document.getElementById("hint"), btn=document.getElementById("btn-cap");
+        var oval=document.getElementById("oval"), hint=document.getElementById("hint");
         var gestures=(r.gesture||[]).map(function(g){return (g.gesture||"")}).join(",");
         if(/blink|piscad|eye/i.test(gestures)) { if(!blinkSeen){ blinkSeen=true; log("piscada detectada ✓"); } }
-        if(r.face && r.face.length>1){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Só um rosto por vez"; }
-        else if(!f){ stable=0; oval.className="oval"; hint.className="hint"; hint.textContent="Posicione o rosto no oval…"; }
+        var fala="";
+        if(r.face && r.face.length>1){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Só um rosto por vez"; fala="Só um rosto por vez, por favor."; }
+        else if(!f){ stable=0; oval.className="oval"; hint.className="hint"; hint.textContent="Posicione o rosto no oval…"; fala="Coloque o rosto dentro do círculo."; }
         else{
           var score=f.faceScore||f.score||0, live=(typeof f.live==="number"?f.live:1), real=(typeof f.real==="number"?f.real:1);
           var emb=f.embedding; if(emb&&emb.length){ DIM=emb.length; }
+          var bw=(f.boxRaw&&f.boxRaw.length>2)?f.boxRaw[2]:((f.box&&f.box.length>2&&video.videoWidth)?f.box[2]/video.videoWidth:0);
           var bomRosto = score>0.6 && emb && emb.length>0;
           var vivo = live>0.6 && real>0.5;
-          if(!bomRosto){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Aproxime e ilumine o rosto"; }
-          else if(!blinkSeen){ stable=0; oval.className="oval"; hint.className="hint"; hint.textContent="Pisque os olhos 👀 (é você mesmo?)"; }
-          else if(!vivo){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Rosto não parece vivo (foto?) — olhe pra câmera"; }
+          if(bw>0 && bw<0.26){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Chegue mais perto 🙂"; fala="Chegue mais perto."; }
+          else if(bw>0.85){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Afaste um pouquinho 🙂"; fala="Afaste um pouquinho."; }
+          else if(!bomRosto){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Centralize e ilumine o rosto"; fala="Centralize o rosto e procure um lugar mais claro."; }
+          else if(!blinkSeen){ stable=0; oval.className="oval"; hint.className="hint"; hint.textContent="Pisque os olhos 👀 (é você mesmo?)"; fala="Pisque os olhos."; }
+          else if(!vivo){ stable=0; oval.className="oval bad"; hint.className="hint bad"; hint.textContent="Rosto não parece vivo (foto?) — olhe pra câmera"; fala="Olhe direto para a câmera."; }
           else{
             oval.className="oval good"; hint.className="hint ok"; lastFace={emb:Array.from(emb), live:live, real:real};
-            if(Date.now()<cool){ hint.textContent="✓ guardei! "+(step<3?("agora "+PROMPTS[step]):""); }
-            else { stable++; var falta=Math.max(1, 3-Math.floor(stable/4)); hint.textContent=PROMPTS[step]+" — segura… "+falta;
+            if(Date.now()<cool){ hint.textContent="✓ guardei! "+(step<3?("agora "+PROMPTS[step]):""); fala=(step<3?("Guardei. Agora, "+FALAS[step]):"Guardei."); }
+            else { stable++; var falta=Math.max(1, 3-Math.floor(stable/4)); hint.textContent=PROMPTS[step]+" — segura… "+falta; fala=FALAS[step]+". Segura assim.";
               if(stable>=12){ stable=0; cool=Date.now()+1800; try{navigator.vibrate&&navigator.vibrate(60);}catch(e){} capturar(); } }
           }
           document.getElementById("st").textContent="nitidez "+score.toFixed(2)+" · vivo "+live.toFixed(2)+" · real "+real.toFixed(2)+(blinkSeen?" · piscada ✓":"");
         }
+        falar(fala);
       }catch(e){ log("erro: "+(e&&e.message?e.message:e)); }
-      requestAnimationFrame(tick);
+      if(rodando) requestAnimationFrame(tick);
     }
     tick();
   }
 
   var PROMPTS=["olhe de frente 🙂","continue olhando 🙂","última, bem de frente 🙂"];
+  var FALAS=["Olhe de frente","Continue olhando","Última, bem de frente"];
   function capturar(){
     if(!lastFace){ return; }
     embs.push(lastFace.emb);
@@ -176,6 +191,8 @@
   function media(vs){ var n=vs[0].length, out=new Array(n).fill(0); vs.forEach(function(v){ for(var i=0;i<n;i++) out[i]+=v[i]; }); for(var i=0;i<n;i++) out[i]/=vs.length; return l2norm(out); }
 
   async function enviar(){
+    rodando=false; ultimaFala=""; try{ vozOK && window.speechSynthesis.cancel(); }catch(e){}
+    falar("Prontinho! Só um instante, guardando o seu rosto.");
     document.getElementById("hint").textContent="Guardando o padrão do seu rosto…";
     document.getElementById("btn-cap").disabled=true;
     // fecha a câmera — a imagem morre aqui, nunca sai do aparelho
@@ -185,11 +202,13 @@
       var r=await fetch(WEBHOOK+"/zelia-face-enroll",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({ token:tok(), template:template, model_version:MODEL_VERSION, dim:template.length })});
       var d=await r.json().catch(function(){return {};});
-      if(d.ok){ document.getElementById("etapa-cam").style.display="none"; document.getElementById("etapa-fim").style.display="flex"; return; }
+      if(d.ok){ falar("Tudo certo! Rosto cadastrado. Agora é só olhar pra câmera pra bater o ponto."); document.getElementById("etapa-cam").style.display="none"; document.getElementById("etapa-fim").style.display="flex"; return; }
       falhou(d.motivo||("erro "+r.status));
     }catch(e){ falhou("sem conexão"); }
   }
   function falhou(m){
+    rodando=false; ultimaFala=""; try{ vozOK && window.speechSynthesis.cancel(); }catch(e){}
+    falar("Não consegui salvar. Vamos tentar de novo.");
     document.getElementById("hint").className="hint bad";
     document.getElementById("hint").textContent="Não consegui salvar ("+m+"). Tente de novo.";
     embs=[]; step=0; blinkSeen=false; for(var i=0;i<3;i++) document.getElementById("d"+i).className="dot";
