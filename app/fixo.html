@@ -127,6 +127,7 @@ h1{font-family:"Poppins";font-weight:600;font-size:27px;color:var(--z-verde-esc)
   <button class="topbtn" onclick="desparear()">Desativar</button>
   <div class="clock-h" id="home-hora">--:--</div>
   <div class="clock-d" id="home-data"></div>
+  <div id="recesso-banner-fixo" style="display:none;margin:16px auto;max-width:460px;padding:18px 20px;border-radius:18px;background:#e8f5ec;border:1px solid #bfe3cb;color:#1b5e32;text-align:center;line-height:1.5;font-size:1.1rem"><b>🌴 Hoje é recesso</b><br><span style="font-size:.95rem">A empresa está fechada — não precisa bater o ponto.</span></div>
   <div class="bigwrap">
     <button class="bigbtn" onclick="iniciarBatida()">
       <span class="ring"></span>
@@ -212,6 +213,8 @@ function desparear(){ if(!confirm("Desativar o ponto fixo neste aparelho?")) ret
 
 /* ---- funcionários + templates ---- */
 var TIPO_MAP={};
+var RECESSO_FIXO=false;   // dono marcou hoje como recesso → trava a batida no aparelho fixo
+function renderRecessoFixo(){ var b=$('recesso-banner-fixo'); if(b) b.style.display=RECESSO_FIXO?'block':'none'; }
 function salvarCache(){ try{ localStorage.setItem('zelia_fixo_funcs', JSON.stringify(FUNCS.map(function(f){return {id:f.id,nome:f.nome,tem_rosto:f.tem_rosto,vetor:f.vetor};}))); localStorage.setItem('zelia_fixo_tipos', JSON.stringify(TIPO_MAP)); }catch(e){} }
 function carregarCache(){ try{ var f=JSON.parse(localStorage.getItem('zelia_fixo_funcs')||'[]'); FUNCS=f.map(function(x){return {id:x.id,nome:x.nome,tem_rosto:x.tem_rosto,vetor:x.vetor};}); TIPO_MAP=JSON.parse(localStorage.getItem('zelia_fixo_tipos')||'{}'); }catch(e){ FUNCS=[]; TIPO_MAP={}; } }
 async function carregarFuncs(){
@@ -220,11 +223,12 @@ async function carregarFuncs(){
     if(d && d.ok){
       FUNCS=(d.funcionarios||[]).map(function(f){ return {id:f.id, nome:f.nome, tem_rosto:f.tem_rosto, vetor:f.vetor? l2norm(f.vetor.map(Number)):null}; });
       (d.funcionarios||[]).forEach(function(f){ if(f.ultimo_tipo) TIPO_MAP[f.id]=f.ultimo_tipo; });
+      RECESSO_FIXO=(d.em_recesso===true);
       salvarCache();
     } else if(d && d.motivo==='device_invalido'){ desparearSilencioso(); return; }
     else { carregarCache(); }
   }catch(e){ carregarCache(); }   // sem internet → usa o cache do aparelho
-  atualizarBtnCadastro(); atualizarFilaInfo(); sincronizarFila();
+  atualizarBtnCadastro(); atualizarFilaInfo(); renderRecessoFixo(); sincronizarFila();
 }
 function atualizarBtnCadastro(){ var pend=FUNCS.filter(function(f){return !f.tem_rosto;}); var btn=$('btn-cadastrar'); if(btn) btn.textContent = pend.length? ("Cadastrar rostos ("+pend.length+")") : "Cadastrar / atualizar rostos"; }
 function atualizarFilaInfo(){ var n=filaAll().length; var el=$('fila-info'); if(el) el.textContent = n? ("⏳ "+n+" batida"+(n>1?"s":"")+" aguardando internet") : ""; }
@@ -302,6 +306,7 @@ async function salvarRosto(){
 /* ---- BATIDA (1-pra-todos) ---- */
 var punchStable=0, punchBest=null, punchDone=false;
 async function iniciarBatida(){
+  if(RECESSO_FIXO){ destravarVoz(); _ultimaFala=""; falar("Hoje é recesso. A empresa está fechada, não precisa bater o ponto."); mostrarRes("ok","Hoje é recesso 🌴","A empresa está fechada — não precisa bater o ponto."); return; }
   var matchers=FUNCS.filter(function(f){return f.vetor;});
   if(!matchers.length){ alert("Nenhum rosto cadastrado ainda. Cadastre os rostos primeiro."); return; }
   camMode='punch'; punchStable=0; punchBest=null; punchDone=false;

@@ -76,6 +76,7 @@ function ic(name,cls){ return '<span class="ic'+(cls?' '+cls:'')+'">'+(SVG[name]
 const TRILHA_ICON = { entrada:ic('login'), pausa:ic('utensils'), retorno:ic('back'), saida:ic('logout') };
 let BATIDAS_HOJE = { entrada:null, pausa:null, retorno:null, saida:null };
 let PROX_TIPO = "entrada", SEL_TIPO = "entrada", DIA_COMPLETO = false;
+let RECESSO_HOJE = false;   // dono marcou hoje como recesso (empresa fechada) → trava a batida
 let PERFIL = { cargo:null, local:null, empresa:null };  // best-effort (se o status trouxer)
 let GPS_STATUS = "buscando";        // buscando | ok | falha
 let GPS_CACHE = null;               // {latitude,longitude,accuracy,ts,fetchedAt} — reusa no capturar se fresco
@@ -212,6 +213,7 @@ async function carregarEstadoHome(){
       if(r.ok){ const d=await r.json()||{};
         PERMITE_SEM_LOC = d.permitir_sem_localizacao !== false; try{localStorage.setItem("zelia_semloc", PERMITE_SEM_LOC?"1":"0");}catch(e){}
         BIO_ATIVA = d.biometria_ativa===true; ROSTO_OK = d.rosto_cadastrado===true;
+        RECESSO_HOJE = d.em_recesso===true;
         PERFIL.cargo = d.cargo || d.funcao || PERFIL.cargo;          // best-effort (se o backend mandar)
         PERFIL.local = d.nome_local || d.local_nome || PERFIL.local;
         PERFIL.empresa = d.empresa_nome || d.empresa || PERFIL.empresa;
@@ -225,6 +227,8 @@ async function carregarEstadoHome(){
   PROX_TIPO = DIA_COMPLETO ? "entrada" : (SEQ[ultimo]||"entrada");
   SEL_TIPO = PROX_TIPO;                 // sugestão padrão; o funcionário pode trocar tocando na trilha
   renderTrilha(); renderStatusPill(ultimo); renderWorked();
+  const rb=document.getElementById("recesso-banner"); if(rb) rb.style.display = RECESSO_HOJE ? "block" : "none";
+  atualizarBotao();
 }
 /* funcionário toca numa etapa da trilha pra escolher qual batida está fazendo */
 function selecionarTipo(t){
@@ -293,6 +297,8 @@ function atualizarBotao(){
   const btn=document.getElementById("big-btn"), core=document.getElementById("big-core"),
         cam=document.getElementById("big-cam"), lb=document.getElementById("big-lb"), loc=document.getElementById("loc-txt");
   if(!btn) return;
+  if(RECESSO_HOJE){ btn.classList.add("off"); btn.dataset.ready="0"; core.className="core locked";
+    cam.innerHTML="🌴"; lb.textContent="Recesso"; loc.innerHTML='🌴 <span class="ok">Hoje é recesso — empresa fechada</span>'; return; }
   if(GPS_STATUS==="buscando"){ btn.classList.add("off"); btn.dataset.ready="0"; core.className="core locked";
     cam.innerHTML=ic('pin'); lb.textContent="Localizando…"; loc.innerHTML=ic('pin')+' Buscando sua localização…'; return; }
   if(GPS_STATUS==="falha" && !PERMITE_SEM_LOC){ btn.classList.add("off"); btn.dataset.ready="retry"; core.className="core locked";
@@ -305,6 +311,7 @@ function atualizarBotao(){
   else loc.innerHTML=ic('pin')+' <span class="warn">Sem GPS — você ainda pode bater</span>';
 }
 function tocarPonto(){
+  if(RECESSO_HOJE){ toast("Hoje é recesso 🌴 — a empresa está fechada, não precisa bater."); return; }
   const btn=document.getElementById("big-btn"); const st=btn&&btn.dataset.ready;
   if(st==="retry"){ iniciarGPSHome(); return; }   // tentar localizar de novo
   if(st!=="1") return;                             // travado: ignora o toque
