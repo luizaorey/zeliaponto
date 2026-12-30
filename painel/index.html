@@ -70,6 +70,9 @@
         <button class="navcard" onclick="irLocais()">
           <div class="ic ic-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div class="nc-t">Locais</div><div class="nc-d">Mapa, raio, avisar/travar</div></button>
+        <button class="navcard" onclick="irRecesso()">
+          <div class="ic ic-recesso"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div class="nc-t">Recesso</div><div class="nc-d">Dias em que a empresa fecha</div></button>
         <button class="navcard" onclick="irAprovacoes()">
           <span id="aprov-badge" class="cbadge" style="display:none"></span>
           <div class="ic ic-aprov"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div>
@@ -155,6 +158,20 @@
       </div>
       <div id="loc-loading" class="muted" style="padding:20px 4px">Carregando…</div>
       <div id="loc-lista"></div>
+    </div>
+  </section>
+
+  <!-- RECESSO -->
+  <section id="s-recesso" class="screen painel">
+    <div class="wrap">
+      <div class="toolbar">
+        <button class="linkbtn back" onclick="irHome()">‹ Início</button>
+        <h2>Recesso</h2>
+        <button class="btn small" onclick="abrirRecessoForm()">+ Novo recesso</button>
+      </div>
+      <p class="muted" style="margin:0 0 12px;line-height:1.5">Nos dias de recesso a empresa está fechada: ninguém bate ponto, a Zélia não cobra falta, e no fechamento do mês esses dias aparecem como <b>recesso</b>.</p>
+      <div id="rec-loading" class="muted" style="padding:20px 4px">Carregando…</div>
+      <div id="rec-lista"></div>
     </div>
   </section>
 

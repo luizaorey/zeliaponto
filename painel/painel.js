@@ -20,6 +20,7 @@ const EP = {
   relatorio: WB + "/zelia-relatorio-mes", fechamentos: WB + "/zelia-fechamentos-lista",
   fechAgora: WB + "/zelia-fechamento-enviar",
   cancelar: WB + "/zelia-dono-cancelar",
+  recesso: WB + "/zelia-recesso",
 };
 const LS_TOKEN = "zelia_painel_token", LS_NOME = "zelia_painel_nome", LS_EMPRESA = "zelia_painel_empresa";
 
@@ -48,7 +49,7 @@ function togglePw(btn){
 function go(id){
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $(id).classList.add("active");
-  const logged = (id === "s-home" || id === "s-funcionarios" || id === "s-dia" || id === "s-locais" || id === "s-local-form" || id === "s-aprovacoes" || id === "s-relatorios" || id === "s-config" || id === "s-conversas");
+  const logged = (id === "s-home" || id === "s-funcionarios" || id === "s-dia" || id === "s-locais" || id === "s-local-form" || id === "s-recesso" || id === "s-aprovacoes" || id === "s-relatorios" || id === "s-config" || id === "s-conversas");
   $("topbar").style.display = logged ? "flex" : "none";
 }
 
@@ -633,6 +634,63 @@ function renderLocais(){
         <div style="display:flex;gap:6px">${modo}${st}</div></div>
       <div class="acoes">${acoes}</div></div>`;
   }).join("");
+}
+
+/* ---------- RECESSO ---------- */
+let RECESSOS = [];
+function irRecesso(){ go("s-recesso"); carregarRecesso(); }
+async function carregarRecesso(){
+  $("rec-loading").style.display = "block"; $("rec-lista").innerHTML = "";
+  let d; try { d = await apiPost(EP.recesso, { acao:"listar" }); } catch(e){ return; }
+  $("rec-loading").style.display = "none";
+  if (!d || !d.ok){ toast("Não foi possível carregar."); return; }
+  RECESSOS = d.recessos || []; renderRecesso();
+}
+function fmtDataBR(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || ""); }
+function renderRecesso(){
+  if (!RECESSOS.length){ $("rec-lista").innerHTML = `<p class="muted" style="padding:14px 4px">Nenhum recesso cadastrado. Clique em <b>+ Novo recesso</b> pra escolher os dias em que a empresa fecha.</p>`; return; }
+  $("rec-lista").innerHTML = RECESSOS.map(r => {
+    const umDia = r.data_inicio === r.data_fim;
+    const periodo = umDia ? fmtDataBR(r.data_inicio) : `${fmtDataBR(r.data_inicio)} até ${fmtDataBR(r.data_fim)}`;
+    return `<div class="loc-card">
+      <div class="r1"><div><div class="nm">${esc(r.descricao || "Recesso")}</div>
+        <div class="meta">🌴 ${periodo}</div></div></div>
+      <div class="acoes"><button class="act red" onclick="excluirRecesso('${r.id}')">Excluir</button></div></div>`;
+  }).join("");
+}
+function abrirRecessoForm(){
+  const hoje = new Date().toISOString().slice(0, 10);
+  const lbl = "display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px";
+  const fld = "display:block;margin:0 0 12px";
+  openModal(`
+    <h3 style="margin:0 0 4px">Novo recesso</h3>
+    <p class="muted" style="margin:0 0 14px;font-size:13px">A empresa fica fechada nesses dias — ninguém bate ponto.</p>
+    <label style="${fld}"><span style="${lbl}">Começa em</span><input type="date" id="rec-ini" class="txt" value="${hoje}"></label>
+    <label style="${fld}"><span style="${lbl}">Termina em</span><input type="date" id="rec-fim" class="txt" value="${hoje}"></label>
+    <label style="${fld}"><span style="${lbl}">Nome (opcional)</span><input type="text" id="rec-desc" class="txt" maxlength="80" placeholder="Ex.: Recesso de fim de ano"></label>
+    <div id="rec-err" class="err"></div>
+    <div class="modal-acts">
+      <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn" id="rec-salvar" onclick="salvarRecesso()">Salvar</button>
+    </div>`);
+}
+async function salvarRecesso(){
+  const di = $("rec-ini").value, df = $("rec-fim").value, desc = ($("rec-desc").value || "").trim();
+  const err = $("rec-err"); err.textContent = "";
+  if (!di || !df){ err.textContent = "Escolha as duas datas."; return; }
+  if (df < di){ err.textContent = "A data de fim não pode ser antes do início."; return; }
+  $("rec-salvar").disabled = true;
+  let d; try { d = await apiPost(EP.recesso, { acao:"salvar", data_inicio:di, data_fim:df, descricao:desc }); }
+  catch(e){ const b=$("rec-salvar"); if(b) b.disabled=false; return; }
+  const b=$("rec-salvar"); if(b) b.disabled=false;
+  if (!d || !d.ok){ err.textContent = "Não consegui salvar. Tente de novo."; return; }
+  RECESSOS = d.recessos || []; renderRecesso(); closeModal(); toast("Recesso salvo.");
+}
+async function excluirRecesso(id){
+  if (!confirm("Tirar esse recesso? A empresa volta a funcionar normalmente nesses dias.")) return;
+  let d; try { d = await apiPost(EP.recesso, { acao:"excluir", id }); } catch(e){ return; }
+  if (!d || !d.ok){ toast("Não consegui excluir."); return; }
+  RECESSOS = d.recessos || []; renderRecesso(); toast("Recesso removido.");
 }
 
 function abrirLocalForm(id){

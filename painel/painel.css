@@ -234,6 +234,7 @@ h1{font-size:25px;font-weight:700} h2{font-size:21px;font-weight:700}
 
 /* ---------- CONFIGURAÇÕES ---------- */
 .navcard .ic-cfg{background:var(--navy)}
+.navcard .ic-recesso{background:var(--amber)}
 .wrap.narrow{max-width:620px}
 .cfg-sec{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:16px}
 .cfg-sec h3{font-size:16px;margin-bottom:4px}
